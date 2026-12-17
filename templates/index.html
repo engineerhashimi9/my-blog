@@ -4,27 +4,27 @@
 
 <style>
   /* ==========================================================================
-     Portfolio Home — Cohesive Dark Obsidian & Glassmorphic Design System
+     Portfolio Home — Refined Editorial Obsidian & Glassmorphic Design
      ========================================================================== */
   :root {
     --port-violet: #7c3aed;
-    --port-violet-light: #9061f9;
+    --port-violet-light: #a78bfa;
     --port-cyan: #06b6d4;
     --port-emerald: #10b981;
     --port-blue: #3b82f6;
-    --port-surface: rgba(18, 18, 38, 0.72);
-    --port-surface-card: rgba(18, 18, 38, 0.65);
-    --port-surface-hover: rgba(26, 26, 54, 0.9);
+    --port-surface: rgba(16, 16, 34, 0.78);
+    --port-surface-card: rgba(16, 16, 34, 0.68);
+    --port-surface-hover: rgba(24, 24, 48, 0.92);
     --port-border: rgba(148, 163, 184, 0.12);
-    --port-border-hover: rgba(124, 58, 237, 0.45);
+    --port-border-hover: rgba(124, 58, 237, 0.42);
     --port-text: #f8fafc;
     --port-text-muted: #94a3b8;
     --port-text-subtle: #64748b;
   }
 
   html.theme-light {
-    --port-surface: rgba(255, 255, 255, 0.9);
-    --port-surface-card: rgba(255, 255, 255, 0.92);
+    --port-surface: rgba(255, 255, 255, 0.92);
+    --port-surface-card: rgba(255, 255, 255, 0.94);
     --port-surface-hover: rgba(255, 255, 255, 1);
     --port-border: rgba(15, 23, 42, 0.08);
     --port-border-hover: rgba(124, 58, 237, 0.35);
@@ -33,9 +33,8 @@
     --port-text-subtle: #64748b;
   }
 
-  /* Shared Typography & Utilities */
   .text-gradient {
-    background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 55%, #38bdf8 100%);
+    background: linear-gradient(135deg, #a78bfa 0%, #22d3ee 60%, #60a5fa 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -51,13 +50,13 @@
   .section-tag-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
     margin-bottom: 0.85rem;
   }
 
   .section-tag-line {
     display: inline-block;
-    width: 24px;
+    width: 22px;
     height: 2px;
     background: #7c3aed;
     border-radius: 2px;
@@ -65,7 +64,7 @@
 
   .section-tag-text {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
@@ -77,33 +76,79 @@
   }
 
   .section-heading-lg {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: clamp(1.95rem, 4vw, 2.75rem);
+    font-family: var(--hb-font-display);
+    font-size: clamp(1.9rem, 3.8vw, 2.65rem);
     font-weight: 800;
     color: var(--port-text);
     line-height: 1.18;
     letter-spacing: -0.03em;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.7rem;
   }
 
   .section-subtitle-text {
-    font-size: 1.04rem;
+    font-size: 1.02rem;
     color: var(--port-text-muted);
-    max-width: 660px;
+    max-width: 640px;
     line-height: 1.65;
   }
 
+  /* Buttons */
+  .btn-port-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.82rem 1.7rem;
+    font-size: 0.93rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    border: 1px solid rgba(124, 58, 237, 0.55);
+    box-shadow: 0 6px 24px -6px rgba(124, 58, 237, 0.55);
+    text-decoration: none;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .btn-port-primary:hover {
+    box-shadow: 0 10px 30px -6px rgba(124, 58, 237, 0.7);
+    transform: translateY(-2px);
+    color: #ffffff !important;
+  }
+
+  .btn-port-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.82rem 1.65rem;
+    font-size: 0.93rem;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    color: var(--port-text) !important;
+    background: var(--port-surface-card);
+    border: 1px solid var(--port-border);
+    backdrop-filter: blur(14px);
+    text-decoration: none;
+    transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+  }
+
+  .btn-port-glass:hover {
+    border-color: rgba(124, 58, 237, 0.45);
+    background: var(--port-surface-hover);
+    transform: translateY(-2px);
+  }
+
   /* ==========================================================================
-     1. HERO SECTION
+     1. SPLIT EDITORIAL HERO
      ========================================================================== */
   .hero-portfolio {
     position: relative;
-    min-height: 92vh;
+    min-height: 90vh;
     display: flex;
     align-items: center;
-    justify-content: center;
     overflow: hidden;
-    padding: 7.5rem 0 5rem;
+    padding: 7.5rem 0 4.5rem;
     background: var(--hb-bg, #050510);
   }
 
@@ -120,22 +165,21 @@
     position: absolute;
     inset: 0;
     background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-    background-size: 32px 32px;
-    opacity: 0.75;
-    z-index: 1;
+    background-size: 30px 30px;
+    opacity: 0.65;
   }
 
   .hero-glow-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(110px);
-    opacity: 0.4;
+    filter: blur(120px);
+    opacity: 0.34;
     animation: orbFloatAnim 18s ease-in-out infinite alternate;
   }
 
   .hero-glow-orb--1 {
-    width: 500px;
-    height: 500px;
+    width: 480px;
+    height: 480px;
     background: #7c3aed;
     top: -15%;
     left: -10%;
@@ -145,64 +189,37 @@
     width: 440px;
     height: 440px;
     background: #06b6d4;
-    bottom: -15%;
-    right: -10%;
+    bottom: -18%;
+    right: -8%;
     animation-delay: -6s;
-  }
-
-  .hero-glow-orb--3 {
-    width: 340px;
-    height: 340px;
-    background: #3b82f6;
-    top: 30%;
-    left: 58%;
-    opacity: 0.22;
-    animation-delay: -11s;
   }
 
   @keyframes orbFloatAnim {
     0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(40px, -30px) scale(1.07); }
-    100% { transform: translate(-25px, 25px) scale(0.95); }
+    100% { transform: translate(35px, -25px) scale(1.06); }
   }
 
   html.theme-light .hero-glow-orb {
-    opacity: 0.16;
+    opacity: 0.14;
   }
 
-  .hero-edge-mask-bottom {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 120px;
-    background: linear-gradient(to top, var(--hb-bg, #050510) 0%, transparent 100%);
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .hero-content-wrap {
+  .hero-inner {
     position: relative;
-    z-index: 3;
-    text-align: center;
-    max-width: 880px;
-    margin: 0 auto;
+    z-index: 2;
   }
 
   .hero-status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.44rem 1.1rem;
+    gap: 0.55rem;
+    padding: 0.4rem 0.95rem;
     border-radius: 9999px;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    background: rgba(16, 185, 129, 0.09);
+    border: 1px solid rgba(16, 185, 129, 0.28);
     color: #34d399;
     font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    backdrop-filter: blur(12px);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
   }
 
   html.theme-light .hero-status-pill {
@@ -241,282 +258,247 @@
   }
 
   .hero-greeting {
-    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    font-size: 1.08rem;
     font-weight: 500;
     color: var(--port-text-muted);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
   }
 
-  .hero-greeting-name {
+  .hero-greeting strong {
     color: var(--port-text);
-    font-weight: 700;
   }
 
   .hero-main-title {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: clamp(2.3rem, 5.6vw, 4.15rem);
+    font-family: var(--hb-font-display);
+    font-size: clamp(2.15rem, 4.4vw, 3.65rem);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -0.035em;
     color: var(--port-text);
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.2rem;
   }
 
   .hero-description {
-    font-size: clamp(1.02rem, 1.9vw, 1.2rem);
+    font-size: 1.06rem;
     color: var(--port-text-muted);
-    max-width: 700px;
-    margin: 0 auto 2.15rem;
     line-height: 1.72;
+    max-width: 580px;
+    margin-bottom: 1.9rem;
+  }
+
+  .hero-description strong {
+    color: var(--port-text);
   }
 
   .hero-actions {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1rem;
+    gap: 0.9rem;
     flex-wrap: wrap;
-    margin-bottom: 2.25rem;
-  }
-
-  .btn-port-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    padding: 0.85rem 1.8rem;
-    font-size: 0.94rem;
-    font-weight: 600;
-    border-radius: 0.75rem;
-    color: #ffffff !important;
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-    border: 1px solid rgba(124, 58, 237, 0.55);
-    box-shadow: 0 0 25px rgba(124, 58, 237, 0.38);
-    text-decoration: none;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .btn-port-primary:hover {
-    box-shadow: 0 0 34px rgba(124, 58, 237, 0.6);
-    transform: translateY(-2px);
-    color: #ffffff !important;
-  }
-
-  .btn-port-glass {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    padding: 0.85rem 1.8rem;
-    font-size: 0.94rem;
-    font-weight: 600;
-    border-radius: 0.75rem;
-    color: var(--port-text) !important;
-    background: rgba(18, 18, 38, 0.65);
-    border: 1px solid var(--port-border);
-    backdrop-filter: blur(16px);
-    text-decoration: none;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  html.theme-light .btn-port-glass {
-    background: rgba(255, 255, 255, 0.88);
-    color: #0f172a !important;
-  }
-
-  .btn-port-glass:hover {
-    border-color: rgba(124, 58, 237, 0.45);
-    background: rgba(26, 26, 54, 0.92);
-    transform: translateY(-2px);
-  }
-
-  html.theme-light .btn-port-glass:hover {
-    background: #ffffff;
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    margin-bottom: 1.85rem;
   }
 
   .hero-meta-strip {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 1.15rem;
+    gap: 1rem;
     flex-wrap: wrap;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     color: var(--port-text-muted);
-    margin-bottom: 1.85rem;
-  }
-
-  .hero-location-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
   }
 
   .hero-meta-divider {
-    display: inline-block;
     width: 1px;
     height: 14px;
     background: var(--port-border);
-  }
-
-  .hero-social-links {
-    display: inline-flex;
-    align-items: center;
-    gap: 1rem;
   }
 
   .hero-social-link {
     color: var(--port-text-muted);
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.2s ease, transform 0.2s ease;
+    transition: color 0.2s ease;
   }
 
   .hero-social-link:hover {
-    color: #a78bfa;
-    transform: translateY(-1px);
+    color: var(--port-violet-light);
   }
 
-  .hero-tech-strip {
+  /* Interactive Code Console Card */
+  .hero-console-card {
+    position: relative;
+    background: rgba(10, 10, 24, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6), 0 0 1px 1px rgba(124, 58, 237, 0.22);
+    animation: consoleFloat 6.5s ease-in-out infinite;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .hero-console-card:hover {
+    animation-play-state: paused;
+    border-color: rgba(124, 58, 237, 0.45);
+    box-shadow: 0 30px 70px -15px rgba(124, 58, 237, 0.28), 0 0 1px 1px rgba(6, 182, 212, 0.3);
+  }
+
+  html.theme-light .hero-console-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(15, 23, 42, 0.1);
+    box-shadow: 0 25px 50px -15px rgba(15, 23, 42, 0.12);
+  }
+
+  .console-top-bar {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--port-border);
+    background: rgba(255, 255, 255, 0.02);
     gap: 0.5rem;
     flex-wrap: wrap;
-    font-size: 0.8rem;
   }
 
-  .hero-tech-label {
-    color: var(--port-text-subtle);
-    margin-right: 0.25rem;
+  html.theme-light .console-top-bar {
+    background: rgba(15, 23, 42, 0.03);
   }
 
-  .tech-badge-pill {
+  .console-dots {
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
-    padding: 0.34rem 0.78rem;
-    border-radius: 9999px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    background: rgba(26, 26, 54, 0.65);
-    border: 1px solid var(--port-border);
+    gap: 0.4rem;
+  }
+
+  .console-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .console-dots span:nth-child(1) { background: #ef4444; }
+  .console-dots span:nth-child(2) { background: #f59e0b; }
+  .console-dots span:nth-child(3) { background: #10b981; }
+
+  .console-tabs {
+    display: inline-flex;
+    gap: 0.3rem;
+    background: rgba(148, 163, 184, 0.08);
+    padding: 0.22rem;
+    border-radius: 0.6rem;
+  }
+
+  .console-tab-btn {
+    border: none;
+    background: transparent;
     color: var(--port-text-muted);
-    backdrop-filter: blur(10px);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.28rem 0.62rem;
+    border-radius: 0.45rem;
+    cursor: pointer;
     transition: all 0.2s ease;
   }
 
-  html.theme-light .tech-badge-pill {
-    background: rgba(241, 245, 249, 0.9);
+  .console-tab-btn.is-active {
+    background: rgba(124, 58, 237, 0.22);
+    color: #e9d5ff;
   }
 
-  .tech-badge-pill:hover {
-    border-color: rgba(124, 58, 237, 0.45);
-    color: var(--port-text);
-    transform: translateY(-2px);
-  }
-
-  .hero-scroll-indicator {
-    position: absolute;
-    bottom: 1.75rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .hero-scroll-text {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: var(--port-text-subtle);
-    font-weight: 600;
-  }
-
-  .hero-scroll-mouse {
-    width: 20px;
-    height: 32px;
-    border-radius: 9999px;
-    border: 1.5px solid var(--port-border);
-    display: flex;
-    justify-content: center;
-    padding-top: 5px;
-  }
-
-  .hero-scroll-dot {
-    width: 4px;
-    height: 7px;
-    border-radius: 9999px;
+  html.theme-light .console-tab-btn.is-active {
     background: #7c3aed;
-    animation: mouseScrollDot 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    color: #ffffff;
   }
 
-  @keyframes mouseScrollDot {
-    0% { transform: translateY(0); opacity: 1; }
-    50% { transform: translateY(10px); opacity: 0.35; }
-    100% { transform: translateY(0); opacity: 1; }
+  .console-body {
+    padding: 1.35rem 1.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.72;
+    min-height: 255px;
+    color: #e2e8f0;
   }
 
-  @media (max-width: 767px) {
-    .hero-scroll-indicator {
-      display: none;
-    }
+  html.theme-light .console-body {
+    color: #1e293b;
+  }
+
+  .console-pane {
+    display: none;
+  }
+
+  .console-pane.is-active {
+    display: block;
+    animation: tabFadeSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .tok-kw { color: #c084fc; }
+  .tok-cls { color: #38bdf8; }
+  .tok-key { color: #94a3b8; }
+  .tok-str { color: #34d399; }
+  .tok-cm { color: #64748b; font-style: italic; }
+
+  html.theme-light .tok-kw { color: #7c3aed; }
+  html.theme-light .tok-cls { color: #0284c7; }
+  html.theme-light .tok-key { color: #475569; }
+  html.theme-light .tok-str { color: #059669; }
+
+  .console-footer {
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--port-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  .console-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.22rem 0.58rem;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--port-border);
+    color: var(--port-text-muted);
   }
 
   /* ==========================================================================
-     2. CORE PILLARS STRIP (Verified Highlights)
+     2. CORE PILLARS STRIP
      ========================================================================== */
   .highlights-strip-section {
     position: relative;
-    padding: 3rem 0;
+    padding: 2.75rem 0;
     background: var(--hb-bg, #050510);
-  }
-
-  .strip-divider-top,
-  .strip-divider-bottom {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.45) 50%, transparent);
-  }
-
-  .strip-divider-top { top: 0; }
-  .strip-divider-bottom {
-    bottom: 0;
-    background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.45) 50%, transparent);
+    border-top: 1px solid var(--port-border);
+    border-bottom: 1px solid var(--port-border);
   }
 
   .highlight-pillar-card {
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    border-radius: 1.1rem;
-    padding: 1.35rem 1.25rem;
+    border-radius: 1rem;
+    padding: 1.25rem;
     height: 100%;
     display: flex;
     align-items: flex-start;
-    gap: 1rem;
-    backdrop-filter: blur(14px);
+    gap: 0.9rem;
     transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
   .highlight-pillar-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: var(--port-border-hover);
   }
 
   .pillar-icon-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 0.85rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 0.78rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     flex-shrink: 0;
   }
 
@@ -532,14 +514,14 @@
 
   .pillar-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: var(--port-text);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
   }
 
   .pillar-sub {
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     color: var(--port-text-muted);
     line-height: 1.45;
     margin: 0;
@@ -550,8 +532,8 @@
      ========================================================================== */
   .about-me-section {
     position: relative;
-    padding: 5.75rem 0;
-    background: rgba(18, 18, 38, 0.35);
+    padding: 5.5rem 0;
+    background: rgba(18, 18, 38, 0.3);
   }
 
   html.theme-light .about-me-section {
@@ -559,10 +541,10 @@
   }
 
   .about-bio-text {
-    font-size: 1.03rem;
+    font-size: 1.01rem;
     color: var(--port-text-muted);
     line-height: 1.78;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.1rem;
   }
 
   .about-bio-text strong {
@@ -572,117 +554,161 @@
   .domain-mini-card {
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(14px);
     border-radius: 1.1rem;
-    padding: 1.4rem;
+    padding: 1.35rem;
     height: 100%;
     transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
   .domain-mini-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: var(--port-border-hover);
   }
 
   .domain-mini-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: var(--port-text);
-    margin: 0.85rem 0 0.4rem;
+    margin: 0.8rem 0 0.35rem;
   }
 
   .domain-mini-desc {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--port-text-muted);
     line-height: 1.55;
     margin: 0;
   }
 
   /* ==========================================================================
-     4. FEATURED PROJECTS SECTION
+     4. FEATURED PROJECTS & PAYAMZONE SPOTLIGHT
      ========================================================================== */
   .projects-section {
     position: relative;
-    padding: 5.75rem 0;
+    padding: 5.5rem 0;
     background: var(--hb-bg, #050510);
   }
 
+  .spotlight-card {
+    position: relative;
+    background: linear-gradient(145deg, rgba(124, 58, 237, 0.08) 0%, var(--port-surface-card) 55%, rgba(6, 182, 212, 0.06) 100%);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 1.35rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(18px);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #7c3aed 30%, #06b6d4 70%, transparent);
+  }
+
+  .spotlight-card:hover {
+    border-color: rgba(124, 58, 237, 0.55);
+    box-shadow: 0 24px 48px -14px rgba(124, 58, 237, 0.2);
+  }
+
+  .arch-flow-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.15rem 0 1.25rem;
+  }
+
+  .arch-node {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.32rem 0.68rem;
+    border-radius: 0.5rem;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--port-border);
+    color: var(--port-text);
+  }
+
+  .arch-arrow {
+    color: var(--port-cyan);
+    font-size: 0.72rem;
+  }
+
+  /* Standard Project Cards (Understated & Crisp) */
   .project-card-glass {
     position: relative;
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    backdrop-filter: blur(16px);
-    border-radius: 1.25rem;
-    overflow: hidden;
+    backdrop-filter: blur(14px);
+    border-radius: 1.2rem;
+    padding: 1.6rem;
     height: 100%;
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+  }
+
+  .project-card-glass::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.4), transparent);
   }
 
   .project-card-glass:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
     border-color: var(--port-border-hover);
-    box-shadow: 0 20px 40px -12px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 20px 40px -14px rgba(124, 58, 237, 0.18);
   }
 
-  .project-banner-header {
-    height: 112px;
-    position: relative;
-    overflow: hidden;
+  .project-card-top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    padding: 1.15rem 1.35rem;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
   }
 
-  .project-watermark-num {
-    position: absolute;
-    top: 0.35rem;
-    right: 1rem;
+  .project-num-pill {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 3.85rem;
-    font-weight: 800;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.08);
-    user-select: none;
-    pointer-events: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #a78bfa;
   }
 
-  html.theme-light .project-watermark-num {
-    color: rgba(15, 23, 42, 0.08);
+  html.theme-light .project-num-pill {
+    color: #6d28d9;
   }
 
   .project-cat-badge {
-    position: relative;
-    z-index: 2;
     font-size: 0.7rem;
     font-weight: 600;
-    padding: 0.26rem 0.68rem;
+    padding: 0.22rem 0.65rem;
     border-radius: 9999px;
-    background: rgba(5, 5, 16, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #e2e8f0;
-    backdrop-filter: blur(8px);
-  }
-
-  html.theme-light .project-cat-badge {
-    background: rgba(255, 255, 255, 0.85);
-    border-color: rgba(15, 23, 42, 0.12);
-    color: #0f172a;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid var(--port-border);
+    color: var(--port-text-muted);
   }
 
   .project-star-badge {
-    position: relative;
-    z-index: 2;
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    padding: 0.24rem 0.6rem;
+    gap: 0.28rem;
+    padding: 0.2rem 0.55rem;
     border-radius: 9999px;
-    background: rgba(245, 158, 11, 0.18);
-    border: 1px solid rgba(245, 158, 11, 0.38);
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.3);
     color: #fbbf24;
     font-size: 0.7rem;
     font-weight: 700;
@@ -690,38 +716,15 @@
 
   html.theme-light .project-star-badge {
     color: #b45309;
-    background: rgba(245, 158, 11, 0.14);
-  }
-
-  .grad-violet-blue { background: linear-gradient(135deg, rgba(124, 58, 237, 0.28) 0%, rgba(59, 130, 246, 0.25) 100%); }
-  .grad-cyan-emerald { background: linear-gradient(135deg, rgba(6, 182, 212, 0.26) 0%, rgba(16, 185, 129, 0.25) 100%); }
-  .grad-blue-cyan { background: linear-gradient(135deg, rgba(59, 130, 246, 0.28) 0%, rgba(6, 182, 212, 0.24) 100%); }
-  .grad-emerald-violet { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(124, 58, 237, 0.26) 100%); }
-  .grad-violet-pink { background: linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(236, 72, 153, 0.22) 100%); }
-  .grad-pink-blue { background: linear-gradient(135deg, rgba(236, 72, 153, 0.22) 0%, rgba(59, 130, 246, 0.26) 100%); }
-
-  .project-card-body {
-    padding: 1.55rem;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
   }
 
   .project-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.16rem;
+    font-size: 1.14rem;
     font-weight: 700;
     color: var(--port-text);
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.55rem;
     line-height: 1.35;
-  }
-
-  .project-card-glass:hover .project-title {
-    color: #a78bfa;
-  }
-
-  html.theme-light .project-card-glass:hover .project-title {
-    color: #6d28d9;
   }
 
   .project-desc {
@@ -735,32 +738,28 @@
   .project-tech-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.38rem;
-    margin-bottom: 1.25rem;
+    gap: 0.36rem;
+    margin-bottom: 1.2rem;
   }
 
   .project-tech-tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 500;
-    padding: 0.2rem 0.58rem;
+    padding: 0.2rem 0.56rem;
     border-radius: 9999px;
-    background: rgba(148, 163, 184, 0.08);
+    background: rgba(148, 163, 184, 0.07);
     border: 1px solid var(--port-border);
     color: var(--port-text-muted);
-  }
-
-  html.theme-light .project-tech-tag {
-    background: rgba(15, 23, 42, 0.04);
   }
 
   .project-links-strip {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.9rem;
     margin-top: auto;
-    padding-top: 0.95rem;
+    padding-top: 0.9rem;
     border-top: 1px solid var(--port-border);
   }
 
@@ -768,16 +767,21 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     font-weight: 600;
     color: var(--port-text);
     text-decoration: none;
-    transition: color 0.2s ease, transform 0.2s ease;
+    padding: 0.32rem 0.7rem;
+    border-radius: 0.5rem;
+    background: rgba(148, 163, 184, 0.07);
+    border: 1px solid var(--port-border);
+    transition: all 0.2s ease;
   }
 
   .project-link-item:hover {
-    color: #22d3ee;
-    transform: translateX(2px);
+    border-color: rgba(124, 58, 237, 0.45);
+    color: #c4b5fd;
+    background: rgba(124, 58, 237, 0.12);
   }
 
   html.theme-light .project-link-item:hover {
@@ -792,72 +796,82 @@
     gap: 0.4rem;
   }
 
-  .btn-all-projects {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.8rem 1.75rem;
-    border-radius: 0.75rem;
-    background: rgba(124, 58, 237, 0.08);
-    color: #c4b5fd;
-    border: 1.5px solid rgba(124, 58, 237, 0.4);
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.25s ease;
-  }
-
-  html.theme-light .btn-all-projects {
-    color: #6d28d9;
-  }
-
-  .btn-all-projects:hover {
-    background: rgba(124, 58, 237, 0.16);
-    border-color: #7c3aed;
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.22);
-    transform: translateY(-2px);
-  }
-
   /* ==========================================================================
-     5. SKILLS MATRIX SECTION
+     5. INTERACTIVE SKILLS TABS SECTION
      ========================================================================== */
   .skills-section {
     position: relative;
-    padding: 5.75rem 0;
-    background: rgba(18, 18, 38, 0.35);
+    padding: 5.5rem 0;
+    background: rgba(18, 18, 38, 0.3);
   }
 
   html.theme-light .skills-section {
     background: rgba(241, 245, 249, 0.55);
   }
 
+  .skills-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .skill-tab-btn {
+    padding: 0.48rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid var(--port-border);
+    background: var(--port-surface-card);
+    color: var(--port-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .skill-tab-btn:hover {
+    border-color: rgba(124, 58, 237, 0.45);
+    color: var(--port-text);
+  }
+
+  .skill-tab-btn.is-active {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    border-color: rgba(124, 58, 237, 0.6);
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+  }
+
+  .skill-group-col.is-hidden {
+    display: none !important;
+  }
+
   .skill-group-card {
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    backdrop-filter: blur(16px);
-    border-radius: 1.25rem;
-    padding: 1.85rem;
+    backdrop-filter: blur(14px);
+    border-radius: 1.2rem;
+    padding: 1.65rem;
     height: 100%;
     transition: border-color 0.25s ease, transform 0.25s ease;
   }
 
   .skill-group-card:hover {
     border-color: var(--port-border-hover);
-    transform: translateY(-4px);
+    transform: translateY(-3px);
   }
 
   .skill-group-header {
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    padding-bottom: 1rem;
-    margin-bottom: 1.1rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
     border-bottom: 1px solid var(--port-border);
   }
 
   .skill-group-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     font-weight: 700;
     color: var(--port-text);
     margin: 0;
@@ -866,19 +880,16 @@
   .skill-group-sub {
     font-size: 0.78rem;
     color: var(--port-text-muted);
-    margin: 0.15rem 0 0;
+    margin: 0.12rem 0 0;
   }
 
   .skill-row-list {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.6rem;
   }
 
   .skill-row-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
     padding: 0.55rem 0.75rem;
     border-radius: 0.65rem;
     background: rgba(148, 163, 184, 0.05);
@@ -891,23 +902,25 @@
   }
 
   .skill-row-name {
-    font-size: 0.88rem;
+    display: block;
+    font-size: 0.87rem;
     font-weight: 600;
     color: var(--port-text);
   }
 
   .skill-row-meta {
-    font-size: 0.78rem;
+    display: block;
+    font-size: 0.77rem;
     color: var(--port-text-muted);
     line-height: 1.45;
   }
 
   /* ==========================================================================
-     6. LATEST BLOG POSTS SECTION
+     6. LATEST BLOG POSTS & CTA
      ========================================================================== */
   .blog-posts-section {
     position: relative;
-    padding: 5.75rem 0;
+    padding: 5.5rem 0;
     background: var(--hb-bg, #050510);
   }
 
@@ -919,10 +932,10 @@
     gap: 1rem;
     background: var(--port-surface-card);
     border: 1px solid rgba(124, 58, 237, 0.4);
-    border-radius: 1.1rem;
-    padding: 1.1rem 1.6rem;
-    margin-bottom: 3rem;
-    backdrop-filter: blur(16px);
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2.5rem;
+    backdrop-filter: blur(14px);
   }
 
   .featured-post-card {
@@ -930,17 +943,15 @@
     grid-template-columns: 1fr;
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    border-radius: 1.4rem;
+    border-radius: 1.3rem;
     overflow: hidden;
-    backdrop-filter: blur(16px);
-    margin-bottom: 3rem;
-    box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.35);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(14px);
+    margin-bottom: 2.5rem;
+    transition: border-color 0.25s ease;
   }
 
   .featured-post-card:hover {
     border-color: rgba(6, 182, 212, 0.45);
-    box-shadow: 0 25px 55px -12px rgba(6, 182, 212, 0.16);
   }
 
   @media (min-width: 992px) {
@@ -951,7 +962,7 @@
 
   .featured-img-frame {
     position: relative;
-    min-height: 290px;
+    min-height: 270px;
     overflow: hidden;
   }
 
@@ -960,25 +971,21 @@
     height: 100%;
     background-size: cover;
     background-position: center;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.6s ease;
   }
 
   .featured-post-card:hover .featured-img-bg {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 
   .featured-img-tint {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(5, 5, 16, 0.12) 0%, rgba(5, 5, 16, 0.78) 100%);
-  }
-
-  html.theme-light .featured-img-tint {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(241, 245, 249, 0.75) 100%);
+    background: linear-gradient(180deg, rgba(5, 5, 16, 0.1) 0%, rgba(5, 5, 16, 0.72) 100%);
   }
 
   .featured-content-side {
-    padding: 2.35rem 2rem;
+    padding: 2.15rem 1.9rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -988,17 +995,17 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: #22d3ee;
     background: rgba(6, 182, 212, 0.12);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-    padding: 0.28rem 0.75rem;
+    border: 1px solid rgba(6, 182, 212, 0.28);
+    padding: 0.26rem 0.7rem;
     border-radius: 9999px;
     align-self: flex-start;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
   }
 
   html.theme-light .featured-pill-badge {
@@ -1007,10 +1014,10 @@
 
   .featured-article-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+    font-size: clamp(1.38rem, 2.5vw, 1.95rem);
     font-weight: 700;
-    line-height: 1.25;
-    margin-bottom: 0.85rem;
+    line-height: 1.26;
+    margin-bottom: 0.8rem;
   }
 
   .featured-article-title a {
@@ -1019,54 +1026,48 @@
   }
 
   .featured-article-title a:hover {
-    color: #a78bfa;
+    color: var(--port-violet-light);
   }
 
   .featured-article-desc {
     color: var(--port-text-muted);
-    font-size: 0.96rem;
-    line-height: 1.65;
-    margin-bottom: 1.35rem;
+    font-size: 0.95rem;
+    line-height: 1.62;
+    margin-bottom: 1.25rem;
   }
 
   .blog-meta-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     color: var(--port-text-muted);
-    padding-top: 1rem;
+    padding-top: 0.95rem;
     border-top: 1px solid var(--port-border);
     flex-wrap: wrap;
     gap: 0.5rem;
   }
 
-  .author-badge-text {
-    font-weight: 600;
-    color: var(--port-text);
-  }
-
   .blog-grid-card {
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    backdrop-filter: blur(16px);
-    border-radius: 1.25rem;
+    backdrop-filter: blur(14px);
+    border-radius: 1.2rem;
     overflow: hidden;
     height: 100%;
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
   .blog-grid-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(124, 58, 237, 0.45);
-    box-shadow: 0 20px 45px -12px rgba(124, 58, 237, 0.18);
+    transform: translateY(-5px);
+    border-color: var(--port-border-hover);
   }
 
   .blog-card-media {
     position: relative;
-    height: 185px;
+    height: 180px;
     overflow: hidden;
     display: block;
   }
@@ -1076,56 +1077,26 @@
     height: 100%;
     background-size: cover;
     background-position: center;
-    transition: transform 0.5s ease;
+    transition: transform 0.45s ease;
   }
 
   .blog-grid-card:hover .blog-card-img {
-    transform: scale(1.06);
-  }
-
-  .blog-card-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(18, 18, 38, 0.9) 0%, rgba(18, 18, 38, 0.15) 60%, transparent 100%);
-  }
-
-  html.theme-light .blog-card-overlay {
-    background: linear-gradient(to top, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.15) 60%, transparent 100%);
+    transform: scale(1.05);
   }
 
   .blog-card-body {
-    padding: 1.45rem;
+    padding: 1.4rem;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
   }
 
-  .blog-card-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.68rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
-    background: rgba(6, 182, 212, 0.12);
-    border: 1px solid rgba(6, 182, 212, 0.28);
-    color: #22d3ee;
-  }
-
-  html.theme-light .blog-card-tag {
-    color: #0891b2;
-  }
-
   .blog-card-title {
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: 1.14rem;
+    font-size: 1.1rem;
     font-weight: 700;
     line-height: 1.35;
-    margin-top: 0.8rem;
-    margin-bottom: 0.45rem;
+    margin: 0.7rem 0 0.45rem;
   }
 
   .blog-card-title a {
@@ -1134,36 +1105,28 @@
   }
 
   .blog-card-title a:hover {
-    color: #a78bfa;
+    color: var(--port-violet-light);
   }
 
   .blog-card-excerpt {
     color: var(--port-text-muted);
-    font-size: 0.87rem;
+    font-size: 0.86rem;
     line-height: 1.58;
-    margin-bottom: 1.15rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    margin-bottom: 1rem;
   }
 
   .blog-empty-glass {
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    border-radius: 1.4rem;
-    padding: 4rem 2rem;
+    border-radius: 1.3rem;
+    padding: 3.5rem 2rem;
     text-align: center;
-    backdrop-filter: blur(14px);
   }
 
-  /* ==========================================================================
-     7. CTA SECTION
-     ========================================================================== */
   .cta-section {
     position: relative;
-    padding: 5.5rem 0 3rem;
-    background: rgba(18, 18, 38, 0.35);
+    padding: 5rem 0 2.5rem;
+    background: rgba(18, 18, 38, 0.3);
   }
 
   html.theme-light .cta-section {
@@ -1172,19 +1135,13 @@
 
   .cta-glass-card {
     position: relative;
-    background: linear-gradient(145deg, rgba(124, 58, 237, 0.12) 0%, rgba(18, 18, 38, 0.88) 100%);
-    border: 1px solid rgba(124, 58, 237, 0.35);
-    border-radius: 1.65rem;
-    padding: 4rem 2rem;
+    background: linear-gradient(145deg, rgba(124, 58, 237, 0.1) 0%, var(--port-surface-card) 100%);
+    border: 1px solid rgba(124, 58, 237, 0.32);
+    border-radius: 1.5rem;
+    padding: 3.75rem 2rem;
     text-align: center;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 25px 60px -15px rgba(124, 58, 237, 0.22);
+    backdrop-filter: blur(18px);
     overflow: hidden;
-  }
-
-  html.theme-light .cta-glass-card {
-    background: linear-gradient(145deg, rgba(124, 58, 237, 0.08) 0%, rgba(255, 255, 255, 0.96) 100%);
-    box-shadow: 0 20px 45px rgba(124, 58, 237, 0.1);
   }
 
   .cta-top-glow-bar {
@@ -1194,82 +1151,75 @@
     right: 20%;
     height: 2px;
     background: linear-gradient(90deg, transparent, #7c3aed 50%, transparent);
-    box-shadow: 0 0 15px #7c3aed;
   }
 
   .cta-headline {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    font-size: clamp(1.85rem, 4.2vw, 2.9rem);
+    font-family: var(--hb-font-display);
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
     font-weight: 800;
     color: var(--port-text);
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
     letter-spacing: -0.025em;
   }
 
   .cta-desc {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     color: var(--port-text-muted);
-    max-width: 600px;
-    margin: 0 auto 2.25rem;
+    max-width: 580px;
+    margin: 0 auto 2rem;
     line-height: 1.65;
   }
 </style>
 
 <!-- ========================================================================
-     1. HERO SECTION
+     1. SPLIT HERO SECTION
      ======================================================================== -->
 <section class="hero-portfolio" id="hero">
   <div class="hero-mesh-canvas" aria-hidden="true">
     <span class="hero-glow-orb hero-glow-orb--1"></span>
     <span class="hero-glow-orb hero-glow-orb--2"></span>
-    <span class="hero-glow-orb hero-glow-orb--3"></span>
   </div>
 
-  <div class="hero-edge-mask-bottom" aria-hidden="true"></div>
-
-  <div class="container position-relative px-4 px-lg-5">
-    <div class="hero-content-wrap">
-      <div data-reveal>
-        <div class="hero-status-pill">
+  <div class="container px-4 px-lg-5 hero-inner">
+    <div class="row align-items-center g-5">
+      <!-- Left Editorial Pitch -->
+      <div class="col-12 col-lg-7">
+        <div class="hero-status-pill" data-reveal>
           <span class="status-ping-wrap" aria-hidden="true">
             <span class="status-ping"></span>
             <span class="status-dot"></span>
           </span>
           Open to AI &amp; Software Engineering Collaborations
         </div>
-      </div>
 
-      <div data-reveal>
-        <div class="hero-greeting">
-          Hi, I'm <span class="hero-greeting-name">{{ profile.name }}</span>
-        </div>
-        <h1 class="hero-main-title">
+        <p class="hero-greeting" data-reveal>
+          Hi, I'm <strong>{{ profile.name }}</strong>
+        </p>
+
+        <h1 class="hero-main-title" data-reveal>
           Computer Science Student &amp; <span class="text-gradient">Aspiring AI Engineer</span>
         </h1>
-      </div>
 
-      <p class="hero-description" data-reveal>
-        Focused on combining Artificial Intelligence with practical software applications — building reliable Python backends with <strong>Django</strong>, <strong>FastAPI</strong>, and <strong>Flask</strong>, cross-platform <strong>Flutter</strong> mobile apps, and <strong>Machine Learning</strong> foundations.
-      </p>
+        <p class="hero-description" data-reveal>
+          Combining Artificial Intelligence with practical software applications — specializing in Python backend systems (<strong>Django</strong>, <strong>DRF</strong>, <strong>FastAPI</strong>, <strong>Flask</strong>), cross-platform <strong>Flutter</strong> apps, and <strong>Machine Learning</strong> foundations.
+        </p>
 
-      <div class="hero-actions" data-reveal>
-        <a href="{{ url_for('projects') }}" class="btn-port-primary">
-          <span>Explore Projects</span>
-          <i class="fas fa-arrow-right" aria-hidden="true"></i>
-        </a>
-        <a href="{{ url_for('contact') }}" class="btn-port-glass">
-          <i class="far fa-paper-plane text-accent" aria-hidden="true"></i>
-          <span>Get in Touch</span>
-        </a>
-      </div>
+        <div class="hero-actions" data-reveal>
+          <a href="{{ url_for('projects') }}" class="btn-port-primary">
+            <span>Explore Projects</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn-port-glass">
+            <i class="far fa-paper-plane text-info" aria-hidden="true"></i>
+            <span>Get in Touch</span>
+          </a>
+        </div>
 
-      <div class="hero-meta-strip" data-reveal>
-        <span class="hero-location-item">
-          <i class="fas fa-map-marker-alt text-accent" aria-hidden="true"></i>
-          <span>{{ profile.location }}</span>
-        </span>
-        <span class="hero-meta-divider" aria-hidden="true"></span>
-        <div class="hero-social-links">
+        <div class="hero-meta-strip" data-reveal>
+          <span>
+            <i class="fas fa-map-marker-alt text-info me-1" aria-hidden="true"></i>{{ profile.location }}
+          </span>
+          <span class="hero-meta-divider" aria-hidden="true"></span>
           <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="hero-social-link">
             <i class="fab fa-github me-1" aria-hidden="true"></i>GitHub
           </a>
@@ -1279,23 +1229,63 @@
         </div>
       </div>
 
-      <div class="hero-tech-strip" data-reveal>
-        <span class="hero-tech-label">Core stack:</span>
-        <span class="tech-badge-pill"><i class="fab fa-python text-warning" aria-hidden="true"></i> Python</span>
-        <span class="tech-badge-pill"><i class="fas fa-layer-group text-success" aria-hidden="true"></i> Django &amp; DRF</span>
-        <span class="tech-badge-pill"><i class="fas fa-bolt text-info" aria-hidden="true"></i> FastAPI</span>
-        <span class="tech-badge-pill"><i class="fas fa-pepper-hot text-danger" aria-hidden="true"></i> Flask</span>
-        <span class="tech-badge-pill"><i class="fas fa-mobile-screen-button text-primary" aria-hidden="true"></i> Flutter</span>
-        <span class="tech-badge-pill"><i class="fas fa-brain text-warning" aria-hidden="true"></i> TensorFlow</span>
-        <span class="tech-badge-pill"><i class="fas fa-database text-info" aria-hidden="true"></i> PostgreSQL</span>
-      </div>
-    </div>
-  </div>
+      <!-- Right Interactive System Snapshot Card -->
+      <div class="col-12 col-lg-5" data-reveal>
+        <div class="hero-console-card">
+          <div class="console-top-bar">
+            <div class="console-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="console-tabs" role="tablist" aria-label="Developer snapshot tabs">
+              <button type="button" class="console-tab-btn is-active" data-console-tab="profile">profile.py</button>
+              <button type="button" class="console-tab-btn" data-console-tab="backend">backend.py</button>
+              <button type="button" class="console-tab-btn" data-console-tab="ai">ai_ml.py</button>
+            </div>
+          </div>
 
-  <div class="hero-scroll-indicator" aria-hidden="true">
-    <span class="hero-scroll-text">Scroll</span>
-    <div class="hero-scroll-mouse">
-      <div class="hero-scroll-dot"></div>
+          <div class="console-body">
+            <div class="console-pane is-active" data-console-pane="profile">
+              <div><span class="tok-cm"># Sayed Mohammad Hashimi — Engineering Profile</span></div>
+              <div><span class="tok-kw">class</span> <span class="tok-cls">EngineerProfile</span>:</div>
+              <div>&nbsp;&nbsp;<span class="tok-key">field</span> = <span class="tok-str">"CS · Software Engineering"</span></div>
+              <div>&nbsp;&nbsp;<span class="tok-key">goal</span> = <span class="tok-str">"AI Engineer"</span></div>
+              <div>&nbsp;&nbsp;<span class="tok-key">primary_language</span> = <span class="tok-str">"Python (~2 yrs)"</span></div>
+              <div>&nbsp;&nbsp;<span class="tok-key">strongest_area</span> = <span class="tok-str">"Backend Architecture"</span></div>
+              <div>&nbsp;&nbsp;<span class="tok-key">mobile</span> = [<span class="tok-str">"Flutter"</span>, <span class="tok-str">"Dart"</span>]</div>
+              <div>&nbsp;&nbsp;<span class="tok-key">location</span> = <span class="tok-str">"Kabul, Afghanistan"</span></div>
+            </div>
+
+            <div class="console-pane" data-console-pane="backend">
+              <div><span class="tok-cm"># Backend &amp; Real-Time Systems</span></div>
+              <div><span class="tok-key">backend_stack</span> = {</div>
+              <div>&nbsp;&nbsp;<span class="tok-str">"frameworks"</span>: [<span class="tok-str">"Django"</span>, <span class="tok-str">"DRF"</span>, <span class="tok-str">"FastAPI"</span>, <span class="tok-str">"Flask"</span>],</div>
+              <div>&nbsp;&nbsp;<span class="tok-str">"realtime"</span>: [<span class="tok-str">"Django Channels"</span>, <span class="tok-str">"WebSockets"</span>, <span class="tok-str">"Socket.IO"</span>],</div>
+              <div>&nbsp;&nbsp;<span class="tok-str">"auth"</span>: [<span class="tok-str">"JWT"</span>, <span class="tok-str">"Access &amp; Refresh Tokens"</span>],</div>
+              <div>&nbsp;&nbsp;<span class="tok-str">"databases"</span>: [<span class="tok-str">"PostgreSQL"</span>, <span class="tok-str">"MySQL"</span>, <span class="tok-str">"SQLAlchemy"</span>],</div>
+              <div>}</div>
+            </div>
+
+            <div class="console-pane" data-console-pane="ai">
+              <div><span class="tok-cm"># AI, Machine Learning &amp; Math Track</span></div>
+              <div><span class="tok-key">ai_track</span> = {</div>
+              <div>&nbsp;&nbsp;<span class="tok-str">"focus"</span>: [<span class="tok-str">"ML"</span>, <span class="tok-str">"Deep Learning"</span>, <span class="tok-str">"NLP"</span>],</div>
+              <div>&nbsp;&nbsp;<span class="tok-str">"libraries"</span>: [<span class="tok-str">"TensorFlow"</span>, <span class="tok-str">"NumPy"</span>, <span class="tok-str">"Pandas"</span>, <span class="tok-str">"SciPy"</span>],</div>
+              <div>&nbsp;&nbsp;<span class="tok-str">"math"</span>: [<span class="tok-str">"Linear Algebra"</span>, <span class="tok-str">"Calculus"</span>, <span class="tok-str">"Probability"</span>],</div>
+              <div>&nbsp;&nbsp;<span class="tok-str">"coursework"</span>: <span class="tok-str">"Andrew Ng ML Spec. (Coursera)"</span>,</div>
+              <div>}</div>
+            </div>
+          </div>
+
+          <div class="console-footer">
+            <span class="console-chip">Python</span>
+            <span class="console-chip">Django · DRF</span>
+            <span class="console-chip">FastAPI</span>
+            <span class="console-chip">Flask</span>
+            <span class="console-chip">Flutter</span>
+            <span class="console-chip">TensorFlow</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1304,9 +1294,6 @@
      2. CORE TECHNICAL PILLARS STRIP
      ======================================================================== -->
 <section class="highlights-strip-section" aria-label="Core Technical Focus">
-  <div class="strip-divider-top" aria-hidden="true"></div>
-  <div class="strip-divider-bottom" aria-hidden="true"></div>
-
   <div class="container px-4 px-lg-5">
     <div class="row g-3 g-lg-4">
       {% for item in highlights %}
@@ -1340,13 +1327,13 @@
         <h2 class="section-heading-lg">Bridging Software Engineering &amp; <span class="text-gradient">Artificial Intelligence</span></h2>
 
         <p class="about-bio-text">
-          I am a Computer Science student specializing in <strong>Software Engineering</strong> with a clear long-term goal: becoming an <strong>AI Engineer</strong> who turns machine learning concepts into reliable, practical software products.
+          I am a Computer Science student specializing in <strong>Software Engineering</strong> with a clear long-term goal: becoming an <strong>AI Engineer</strong> who combines machine learning with reliable, real-world software systems.
         </p>
         <p class="about-bio-text">
-          My strongest engineering background is in <strong>Python backend development</strong> — designing REST APIs, real-time WebSocket services, JWT authentication, and relational databases with <strong>Django</strong>, <strong>DRF</strong>, <strong>FastAPI</strong>, and <strong>Flask</strong>, alongside cross-platform <strong>Flutter</strong> mobile apps connected to Python servers.
+          My strongest engineering focus is <strong>Python backend development</strong> — designing REST APIs, real-time WebSocket architectures, JWT authentication, and relational databases with <strong>Django</strong>, <strong>DRF</strong>, <strong>FastAPI</strong>, and <strong>Flask</strong>, and connecting <strong>Flutter</strong> mobile apps to Python servers.
         </p>
         <p class="about-bio-text">
-          I have completed the three courses of <strong>Andrew Ng's Machine Learning Specialization</strong> on Coursera and continue building deeper foundations in Deep Learning, NLP, Algorithms, and Mathematics for ML.
+          I have completed the three courses of <strong>Andrew Ng's Machine Learning Specialization</strong> on Coursera and continue building foundations in Deep Learning, NLP, Algorithms, and Mathematics for ML.
         </p>
 
         <div class="mt-4 d-flex flex-wrap gap-3">
@@ -1365,49 +1352,33 @@
         <div class="row g-3">
           <div class="col-sm-6" data-reveal>
             <div class="domain-mini-card">
-              <div class="pillar-icon-box tone-violet" aria-hidden="true">
-                <i class="fas fa-server"></i>
-              </div>
+              <div class="pillar-icon-box tone-violet" aria-hidden="true"><i class="fas fa-server"></i></div>
               <h3 class="domain-mini-title">Backend Architecture</h3>
-              <p class="domain-mini-desc">
-                Django, DRF, FastAPI, Flask, Django Channels, WebSockets, JWT auth, PostgreSQL &amp; MySQL.
-              </p>
+              <p class="domain-mini-desc">Django, DRF, FastAPI, Flask, Django Channels, WebSockets, JWT auth, PostgreSQL &amp; MySQL.</p>
             </div>
           </div>
 
           <div class="col-sm-6" data-reveal>
             <div class="domain-mini-card">
-              <div class="pillar-icon-box tone-cyan" aria-hidden="true">
-                <i class="fas fa-brain"></i>
-              </div>
+              <div class="pillar-icon-box tone-cyan" aria-hidden="true"><i class="fas fa-brain"></i></div>
               <h3 class="domain-mini-title">AI, ML &amp; Deep Learning</h3>
-              <p class="domain-mini-desc">
-                Neural networks, backpropagation, CNNs, XGBoost, TensorFlow, NumPy, Pandas &amp; intro NLP.
-              </p>
+              <p class="domain-mini-desc">Neural networks, backpropagation, CNNs, XGBoost, TensorFlow, NumPy, Pandas &amp; intro NLP.</p>
             </div>
           </div>
 
           <div class="col-sm-6" data-reveal>
             <div class="domain-mini-card">
-              <div class="pillar-icon-box tone-emerald" aria-hidden="true">
-                <i class="fas fa-mobile-screen-button"></i>
-              </div>
+              <div class="pillar-icon-box tone-emerald" aria-hidden="true"><i class="fas fa-mobile-screen-button"></i></div>
               <h3 class="domain-mini-title">Flutter &amp; Frontend</h3>
-              <p class="domain-mini-desc">
-                Flutter &amp; Dart (Provider, MultiProvider, REST integration), React, HTML, CSS &amp; Bootstrap.
-              </p>
+              <p class="domain-mini-desc">Flutter &amp; Dart (Provider, MultiProvider, REST integration), React, HTML, CSS &amp; Bootstrap.</p>
             </div>
           </div>
 
           <div class="col-sm-6" data-reveal>
             <div class="domain-mini-card">
-              <div class="pillar-icon-box tone-blue" aria-hidden="true">
-                <i class="fas fa-square-root-variable"></i>
-              </div>
+              <div class="pillar-icon-box tone-blue" aria-hidden="true"><i class="fas fa-square-root-variable"></i></div>
               <h3 class="domain-mini-title">Algorithms &amp; Math</h3>
-              <p class="domain-mini-desc">
-                A* Search, Genetic Algorithms, Backtracking, Linear Algebra, Calculus, Probability &amp; Hyperplanes.
-              </p>
+              <p class="domain-mini-desc">A* Search, Genetic Algorithms, Backtracking, Linear Algebra, Calculus, Probability &amp; Hyperplanes.</p>
             </div>
           </div>
         </div>
@@ -1417,86 +1388,124 @@
 </section>
 
 <!-- ========================================================================
-     4. FEATURED PROJECTS SECTION
+     4. FEATURED PROJECTS SECTION (PAYAMZONE SPOTLIGHT + GRID)
      ======================================================================== -->
 <section class="projects-section" id="projects">
   <div class="container px-4 px-lg-5">
-    <div class="text-center mb-5" data-reveal>
-      <div class="section-tag-pill">
-        <span class="section-tag-line" aria-hidden="true"></span>
-        <span class="section-tag-text">Selected Work</span>
-        <span class="section-tag-line" aria-hidden="true"></span>
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-5" data-reveal>
+      <div>
+        <div class="section-tag-pill">
+          <span class="section-tag-line" aria-hidden="true"></span>
+          <span class="section-tag-text">Selected Work</span>
+        </div>
+        <h2 class="section-heading-lg mb-1">Featured Engineering Projects</h2>
+        <p class="section-subtitle-text mb-0">
+          Substantial backend, web, and mobile systems built with Django, FastAPI, Flask, React, and Flutter.
+        </p>
       </div>
-      <h2 class="section-heading-lg">Featured Engineering Projects</h2>
-      <p class="section-subtitle-text mx-auto">
-        Real-world applications spanning real-time chat backends, Django web portals, e-library platforms, and Flutter clients.
-      </p>
+      <a href="{{ url_for('projects') }}" class="btn-port-glass flex-shrink-0">
+        <span>All {{ total_projects }} Projects</span>
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
     </div>
 
+    <!-- Flagship Spotlight Card (Payamzone) -->
+    {% for project in featured_projects if project.spotlight %}
+    <article class="spotlight-card" data-reveal>
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+            <span class="project-num-pill">{{ project.number }} · FLAGSHIP SYSTEM</span>
+            <span class="project-cat-badge">{{ project.category_label }}</span>
+            {% if project.stars > 0 %}
+            <span class="project-star-badge"><i class="fas fa-star" aria-hidden="true"></i> {{ project.stars }}</span>
+            {% endif %}
+          </div>
+          <h3 class="h3 fw-bold mb-2">{{ project.title }}</h3>
+          <p class="project-desc mb-3">{{ project.summary }}</p>
+
+          {% if project.architecture %}
+          <div class="arch-flow-strip" aria-label="System Architecture Flow">
+            {% for node in project.architecture %}
+              <span class="arch-node">{{ node }}</span>
+              {% if not loop.last %}<i class="fas fa-arrow-right arch-arrow" aria-hidden="true"></i>{% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="col-lg-5">
+          <div class="project-tech-tags mb-3">
+            {% for tag in project.tech %}
+            <span class="project-tech-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <div class="project-links-strip pt-3">
+            {% for link in project.links %}
+            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="project-link-item">
+              <i class="{{ link.icon }}" aria-hidden="true"></i>
+              <span>{{ link.label }}</span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+
+    <!-- Remaining Featured Projects Grid -->
     <div class="row g-4">
-      {% for project in featured_projects %}
+      {% for project in featured_projects if not project.spotlight %}
       <div class="col-md-6 col-lg-4 d-flex">
         <article class="project-card-glass w-100" data-reveal>
-          <div class="project-banner-header {{ project.gradient }}">
-            <span class="project-cat-badge">{{ project.category_label }}</span>
+          <div class="project-card-top">
+            <div class="d-flex align-items-center gap-2">
+              <span class="project-num-pill">{{ project.number }}</span>
+              <span class="project-cat-badge">{{ project.category_label }}</span>
+            </div>
             {% if project.stars > 0 %}
             <span class="project-star-badge" title="GitHub Stars">
               <i class="fas fa-star" aria-hidden="true"></i> {{ project.stars }}
             </span>
             {% endif %}
-            <span class="project-watermark-num" aria-hidden="true">{{ project.number }}</span>
           </div>
 
-          <div class="project-card-body">
-            <h3 class="project-title">{{ project.title }}</h3>
-            <p class="project-desc">{{ project.summary }}</p>
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-desc">{{ project.summary }}</p>
 
-            <div class="project-tech-tags">
-              {% for tag in project.tech[:6] %}
-              <span class="project-tech-tag">{{ tag }}</span>
+          <div class="project-tech-tags">
+            {% for tag in project.tech[:6] %}
+            <span class="project-tech-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="project-links-strip">
+            {% if project.links %}
+              {% for link in project.links %}
+              <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="project-link-item">
+                <i class="{{ link.icon }}" aria-hidden="true"></i>
+                <span>{{ link.label }}</span>
+              </a>
               {% endfor %}
-            </div>
-
-            <div class="project-links-strip">
-              {% if project.links %}
-                {% for link in project.links %}
-                <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="project-link-item">
-                  <i class="{{ link.icon }}" aria-hidden="true"></i>
-                  <span>{{ link.label }}</span>
-                </a>
-                {% endfor %}
-              {% else %}
-                <span class="project-private-note">
-                  <i class="fas fa-layer-group" aria-hidden="true"></i> Documented Engineering Project
-                </span>
-              {% endif %}
-            </div>
+            {% else %}
+              <span class="project-private-note">
+                <i class="fas fa-layer-group" aria-hidden="true"></i> Documented Engineering Project
+              </span>
+            {% endif %}
           </div>
         </article>
       </div>
       {% endfor %}
     </div>
-
-    <div class="text-center mt-5 d-flex justify-content-center gap-3 flex-wrap" data-reveal>
-      <a href="{{ url_for('projects') }}" class="btn-all-projects">
-        <i class="fas fa-grid-2" aria-hidden="true"></i>
-        <span>View All {{ total_projects }} Projects</span>
-        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-      </a>
-      <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="btn-port-glass">
-        <i class="fab fa-github" aria-hidden="true"></i>
-        <span>Browse GitHub</span>
-      </a>
-    </div>
   </div>
 </section>
 
 <!-- ========================================================================
-     5. TECHNICAL SKILLS OVERVIEW SECTION
+     5. INTERACTIVE SKILLS SECTION
      ======================================================================== -->
 <section class="skills-section" id="skills">
   <div class="container px-4 px-lg-5">
-    <div class="text-center mb-5" data-reveal>
+    <div class="text-center mb-4" data-reveal>
       <div class="section-tag-pill">
         <span class="section-tag-line" aria-hidden="true"></span>
         <span class="section-tag-text">Capabilities</span>
@@ -1504,13 +1513,20 @@
       </div>
       <h2 class="section-heading-lg">Technical Skills &amp; Stack</h2>
       <p class="section-subtitle-text mx-auto">
-        Structured overview of my backend engineering stack, AI/ML study topics, mobile tooling, and development environment.
+        Filter by domain to explore my backend engineering stack, AI/ML study topics, mobile tooling, and environment.
       </p>
     </div>
 
-    <div class="row g-4">
+    <div class="skills-filter-bar" role="tablist" aria-label="Filter technical skill domains" data-reveal>
+      <button type="button" class="skill-tab-btn is-active" data-skill-filter="all">All Domains</button>
       {% for group in skill_groups %}
-      <div class="col-12 col-lg-6 d-flex">
+      <button type="button" class="skill-tab-btn" data-skill-filter="{{ group.id }}">{{ group.title }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4" id="skillsGrid">
+      {% for group in skill_groups %}
+      <div class="col-12 col-lg-6 d-flex skill-group-col" data-skill-group="{{ group.id }}">
         <div class="skill-group-card w-100" data-reveal>
           <div class="skill-group-header">
             <div class="pillar-icon-box tone-{{ group.tone }}" aria-hidden="true">
@@ -1542,16 +1558,21 @@
      ======================================================================== -->
 <section class="blog-posts-section" id="blog">
   <div class="container px-4 px-lg-5">
-    <div class="text-center mb-5" data-reveal>
-      <div class="section-tag-pill">
-        <span class="section-tag-line" aria-hidden="true"></span>
-        <span class="section-tag-text">Writing &amp; Notes</span>
-        <span class="section-tag-line" aria-hidden="true"></span>
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-5" data-reveal>
+      <div>
+        <div class="section-tag-pill">
+          <span class="section-tag-line" aria-hidden="true"></span>
+          <span class="section-tag-text">Writing &amp; Notes</span>
+        </div>
+        <h2 class="section-heading-lg mb-1">Latest Articles</h2>
+        <p class="section-subtitle-text mb-0">
+          Notes on software architecture, Python backend engineering, and Machine Learning studies.
+        </p>
       </div>
-      <h2 class="section-heading-lg">Latest Articles</h2>
-      <p class="section-subtitle-text mx-auto">
-        Notes on software engineering, Python backend architecture, and my journey toward AI Engineering.
-      </p>
+      <a href="{{ url_for('blog') }}" class="btn-port-glass flex-shrink-0">
+        <span>All Articles</span>
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
     </div>
 
     {% if current_user.is_authenticated and current_user.is_author == 1 %}
@@ -1570,69 +1591,61 @@
     {% if posts_list %}
     {% set featured = posts_list[0] %}
 
-    <!-- Featured Post -->
-    <div class="row justify-content-center">
-      <div class="col-xl-11">
-        <article class="featured-post-card" data-reveal>
-          <div class="featured-img-frame">
-            <div class="featured-img-bg" style="background-image: url('{{ featured.img_url }}');"></div>
-            <div class="featured-img-tint"></div>
-          </div>
-          <div class="featured-content-side">
-            <span class="featured-pill-badge">
-              <i class="fas fa-bolt" aria-hidden="true"></i> Latest Story
-            </span>
-            <h3 class="featured-article-title">
-              <a href="{{ url_for('show_post', post_id=featured.id) }}">{{ featured.title }}</a>
-            </h3>
-            <p class="featured-article-desc">{{ featured.subtitle }}</p>
-
-            <div class="blog-meta-footer mb-4">
-              <span>By <span class="author-badge-text">{{ featured.author.name }}</span> &bull; {{ featured.date }}</span>
-              <span><i class="far fa-eye me-1 text-accent" aria-hidden="true"></i> {{ featured.views or 0 }} Views</span>
-            </div>
-
-            <div class="d-flex align-items-center flex-wrap gap-3">
-              <a class="btn btn-primary" href="{{ url_for('show_post', post_id=featured.id) }}">
-                Read full article <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
-              </a>
-              {% if current_user.is_authenticated and current_user.is_admin == 1 %}
-              <a
-                class="btn btn-outline-danger btn-sm"
-                href="{{ url_for('delete_post', post_id=featured.id) }}"
-                onclick="return confirm('Are you sure you want to delete this featured post?');"
-              >
-                <i class="fas fa-trash-alt me-1" aria-hidden="true"></i> Delete
-              </a>
-              {% endif %}
-            </div>
-          </div>
-        </article>
+    <article class="featured-post-card" data-reveal>
+      <div class="featured-img-frame">
+        <div class="featured-img-bg" style="background-image: url('{{ featured.img_url }}');"></div>
+        <div class="featured-img-tint"></div>
       </div>
-    </div>
+      <div class="featured-content-side">
+        <span class="featured-pill-badge">
+          <i class="fas fa-bolt" aria-hidden="true"></i> Latest Story
+        </span>
+        <h3 class="featured-article-title">
+          <a href="{{ url_for('show_post', post_id=featured.id) }}">{{ featured.title }}</a>
+        </h3>
+        <p class="featured-article-desc">{{ featured.subtitle }}</p>
+
+        <div class="blog-meta-footer mb-4">
+          <span>By <strong>{{ featured.author.name }}</strong> &bull; {{ featured.date }}</span>
+          <span><i class="far fa-eye me-1 text-info" aria-hidden="true"></i> {{ featured.views or 0 }} Views</span>
+        </div>
+
+        <div class="d-flex align-items-center flex-wrap gap-3">
+          <a class="btn btn-primary" href="{{ url_for('show_post', post_id=featured.id) }}">
+            Read full article <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
+          {% if current_user.is_authenticated and current_user.is_admin == 1 %}
+          <a
+            class="btn btn-outline-danger btn-sm"
+            href="{{ url_for('delete_post', post_id=featured.id) }}"
+            onclick="return confirm('Are you sure you want to delete this featured post?');"
+          >
+            <i class="fas fa-trash-alt me-1" aria-hidden="true"></i> Delete
+          </a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
 
     {% if posts_list|length > 1 %}
-    <div class="row g-4 justify-content-center">
+    <div class="row g-4">
       {% for post in posts_list[1:4] %}
       <div class="col-md-6 col-lg-4 d-flex">
         <article class="blog-grid-card w-100" data-reveal>
           <a href="{{ url_for('show_post', post_id=post.id) }}" class="blog-card-media" aria-label="{{ post.title }}">
             <div class="blog-card-img" style="background-image: url('{{ post.img_url }}');"></div>
-            <div class="blog-card-overlay"></div>
           </a>
           <div class="blog-card-body">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-              <span class="blog-card-tag"><i class="fas fa-code me-1" aria-hidden="true"></i> Article</span>
+            <div class="d-flex align-items-center justify-content-between">
+              <span class="badge bg-primary bg-opacity-10 text-info border border-info border-opacity-25">Article</span>
               <small class="text-muted"><i class="far fa-eye me-1" aria-hidden="true"></i>{{ post.views or 0 }}</small>
             </div>
             <h4 class="blog-card-title">
               <a href="{{ url_for('show_post', post_id=post.id) }}">{{ post.title }}</a>
             </h4>
             <p class="blog-card-excerpt flex-grow-1">{{ post.subtitle }}</p>
-            <div class="blog-meta-footer mt-auto pt-3">
-              <span class="small">
-                <span class="author-badge-text">{{ post.author.name }}</span> &bull; {{ post.date }}
-              </span>
+            <div class="blog-meta-footer mt-auto">
+              <span><strong>{{ post.author.name }}</strong> &bull; {{ post.date }}</span>
               <a class="btn-read" href="{{ url_for('show_post', post_id=post.id) }}">
                 Read <i class="fas fa-arrow-right" aria-hidden="true"></i>
               </a>
@@ -1640,7 +1653,7 @@
             {% if current_user.is_authenticated and current_user.is_admin == 1 %}
             <div class="pt-2 mt-2 border-top text-end">
               <a
-                class="delete-link text-danger small text-decoration-none"
+                class="text-danger small text-decoration-none"
                 href="{{ url_for('delete_post', post_id=post.id) }}"
                 onclick="return confirm('Are you sure you want to delete this post?');"
               >
@@ -1655,30 +1668,18 @@
     </div>
     {% endif %}
 
-    <div class="text-center mt-5" data-reveal>
-      <a href="{{ url_for('blog') }}" class="btn-all-projects">
-        <i class="fas fa-book-open" aria-hidden="true"></i>
-        <span>Browse All Articles ({{ posts_list|length }})</span>
-        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-      </a>
-    </div>
-
     {% else %}
-    <div class="row justify-content-center py-4">
-      <div class="col-lg-8">
-        <div class="blog-empty-glass" data-reveal>
-          <i class="fas fa-feather-alt fa-3x text-primary mb-3" aria-hidden="true"></i>
-          <h3 class="h4 mb-2">No Articles Published Yet</h3>
-          <p class="text-muted mb-4">
-            Technical guides and reflections on Python, software architecture, and AI will appear here soon.
-          </p>
-          {% if current_user.is_authenticated and current_user.is_author == 1 %}
-          <a class="btn btn-primary" href="{{ url_for('add_new_post') }}">
-            <i class="fas fa-plus me-1" aria-hidden="true"></i> Write the first post
-          </a>
-          {% endif %}
-        </div>
-      </div>
+    <div class="blog-empty-glass" data-reveal>
+      <i class="fas fa-feather-alt fa-3x text-primary mb-3" aria-hidden="true"></i>
+      <h3 class="h4 mb-2">No Articles Published Yet</h3>
+      <p class="text-muted mb-4">
+        Technical guides and reflections on Python, software architecture, and AI will appear here soon.
+      </p>
+      {% if current_user.is_authenticated and current_user.is_author == 1 %}
+      <a class="btn btn-primary" href="{{ url_for('add_new_post') }}">
+        <i class="fas fa-plus me-1" aria-hidden="true"></i> Write the first post
+      </a>
+      {% endif %}
     </div>
     {% endif %}
   </div>
@@ -1693,21 +1694,17 @@
       <div class="col-xl-9 col-lg-10">
         <div class="cta-glass-card" data-reveal>
           <div class="cta-top-glow-bar" aria-hidden="true"></div>
-
           <div class="section-tag-pill justify-content-center">
             <span class="section-tag-line" aria-hidden="true"></span>
             <span class="section-tag-text">Collaborate</span>
             <span class="section-tag-line" aria-hidden="true"></span>
           </div>
-
           <h2 class="cta-headline">
             Interested in Building <span class="text-gradient">Intelligent Software?</span>
           </h2>
-
           <p class="cta-desc">
-            I enjoy collaborating with small teams and fellow engineers—especially on Python backends, Flutter apps, educational technology, and practical AI products.
+            I enjoy collaborating with small teams and fellow developers on Python backends, Flutter apps, educational technology, and practical AI products.
           </p>
-
           <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap">
             <a href="{{ url_for('contact') }}" class="btn-port-primary">
               <i class="far fa-envelope" aria-hidden="true"></i>
@@ -1723,5 +1720,34 @@
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    // Hero Interactive Console Tabs
+    const consoleBtns = document.querySelectorAll("[data-console-tab]");
+    const consolePanes = document.querySelectorAll("[data-console-pane]");
+    consoleBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-console-tab");
+        consoleBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        consolePanes.forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-console-pane") === key));
+      });
+    });
+
+    // Interactive Skills Filter Tabs
+    const skillBtns = document.querySelectorAll("[data-skill-filter]");
+    const skillCols = document.querySelectorAll(".skill-group-col");
+    skillBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-skill-filter");
+        skillBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        skillCols.forEach((col) => {
+          const group = col.getAttribute("data-skill-group");
+          col.classList.toggle("is-hidden", target !== "all" && group !== target);
+        });
+      });
+    });
+  })();
+</script>
 
 {% include "footer.html" %}

@@ -42,11 +42,18 @@ CORE_HIGHLIGHTS = [
 PROJECTS = [
     {
         "number": "01",
-        "slug": "veylo-payamzone",
-        "title": "Veylo (Payamzone) — Real-Time Chat App",
+        "slug": "payamzone",
+        "title": "Payamzone — Real-Time Chat Application",
         "category": "mobile",
         "category_label": "Mobile & Real-Time Backend",
         "featured": True,
+        "spotlight": True,
+        "architecture": [
+            "Flutter & Dart Client",
+            "WebSockets / Socket.IO",
+            "Django Channels & FastAPI",
+            "JWT + SQLite + Redis",
+        ],
         "summary": (
             "Cross-platform Flutter messaging application designed for real-time communication "
             "across intermittent connections, featuring an offline-first SQLite queue, automatic "

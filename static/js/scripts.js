@@ -238,7 +238,7 @@
   }
 
   /* ==========================================================================
-     Unified Scroll Reveal Animations
+     Unified Scroll Reveal Animations (with subtle grid stagger)
      ========================================================================== */
   function initScrollReveal() {
     const revealTargets = document.querySelectorAll("[data-reveal], .reveal");
@@ -255,10 +255,14 @@
 
     const observer = new IntersectionObserver(
       (entries, obs) => {
+        let batchIdx = 0;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            const delay = Math.min(batchIdx * 65, 260);
+            entry.target.style.transitionDelay = delay + "ms";
             showElement(entry.target);
             obs.unobserve(entry.target);
+            batchIdx += 1;
           }
         });
       },
@@ -268,13 +272,37 @@
       }
     );
 
-    revealTargets.forEach((el) => {
+    revealTargets.forEach((el, idx) => {
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.92) {
+        el.style.transitionDelay = Math.min(idx * 50, 200) + "ms";
         showElement(el);
       } else {
         observer.observe(el);
       }
+    });
+  }
+
+  /* ==========================================================================
+     Cursor-Tracking Radial Spotlight on Glass Cards
+     ========================================================================== */
+  function initCardSpotlight() {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const cards = document.querySelectorAll(
+      ".spotlight-card, .project-card-glass, .highlight-pillar-card, .domain-mini-card, .skill-group-card, .glass-card, .blog-grid-card, .contact-glass-card"
+    );
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mouse-x", x + "px");
+        card.style.setProperty("--mouse-y", y + "px");
+      });
     });
   }
 
@@ -436,6 +464,7 @@
     initContactCopy();
     initSmoothAnchors();
     initScrollReveal();
+    initCardSpotlight();
     initParticleCanvas();
   });
 })();

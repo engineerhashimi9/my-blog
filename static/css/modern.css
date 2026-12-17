@@ -94,8 +94,8 @@
   --hb-radius-full: 9999px;
 
   /* Typography Stacks */
-  --hb-font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --hb-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hb-font-display: "Space Grotesk", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --hb-font-body: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --hb-font-mono: "JetBrains Mono", "Fira Code", monospace;
 
   /* Navigation Specific */
@@ -326,7 +326,7 @@ body.modern-blog pre {
    ========================================================================== */
 
 body.modern-blog #mainNav {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -350,30 +350,26 @@ body.modern-blog #mainNav .container-fluid {
   justify-content: space-between;
 }
 
-/* Brand Logo */
+/* Brand Logo — allow child spans to style their own colors cleanly */
 body.modern-blog #mainNav .navbar-brand {
   font-family: var(--hb-font-display);
   font-weight: 800;
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   letter-spacing: -0.02em;
-  background: var(--hb-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--hb-text);
   padding: 0.25rem 0;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   position: relative;
-  transition: transform var(--hb-transition-fast), filter var(--hb-transition-fast);
+  transition: transform var(--hb-transition-fast);
 }
 
 body.modern-blog #mainNav .navbar-brand:hover {
-  transform: translateY(-1px) scale(1.02);
-  filter: drop-shadow(0 0 12px rgba(124, 58, 237, 0.45));
+  transform: translateY(-1px);
 }
 
-/* Nav Links */
+/* Nav Links — clean pill active indicator managed by header.html */
 body.modern-blog #mainNav .navbar-nav {
   display: flex;
   align-items: center;
@@ -383,52 +379,29 @@ body.modern-blog #mainNav .navbar-nav {
 body.modern-blog #mainNav .nav-link {
   font-family: var(--hb-font-body);
   font-weight: 500;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   letter-spacing: 0.01em;
   color: var(--hb-muted) !important;
-  padding: 0.5rem 0.9rem !important;
+  padding: 0.46rem 0.85rem !important;
   border-radius: var(--hb-radius-sm);
   position: relative;
   transition: color var(--hb-transition-fast), background-color var(--hb-transition-fast);
-}
-
-body.modern-blog #mainNav .nav-link::after {
-  content: "";
-  position: absolute;
-  bottom: 0.2rem;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: var(--hb-gradient);
-  border-radius: var(--hb-radius-full);
-  transform: translateX(-50%);
-  transition: width var(--hb-transition-smooth);
 }
 
 body.modern-blog #mainNav .nav-link:hover,
 body.modern-blog #mainNav .nav-link:focus,
 body.modern-blog #mainNav .nav-link.active {
   color: var(--hb-text) !important;
-  background: rgba(255, 255, 255, 0.03);
 }
 
-body.modern-blog #mainNav .nav-link:hover::after,
-body.modern-blog #mainNav .nav-link.active::after {
-  width: calc(100% - 1.8rem);
-}
-
-/* Fixed & Visible States */
+/* Keep fixed-top navbar cleanly pinned */
 body.modern-blog #mainNav.is-fixed {
   position: fixed;
-  top: -100px;
+  top: 0;
   background: var(--hb-nav-bg-fixed);
   box-shadow: var(--hb-shadow);
   border-bottom: 1px solid var(--hb-border);
-  padding: 0.65rem 0;
-}
-
-body.modern-blog #mainNav.is-visible {
-  transform: translateY(100px);
+  padding: 0.58rem 0;
 }
 
 /* Navbar Toggler */
@@ -2165,6 +2138,146 @@ body.modern-blog footer .copyright {
 [data-reveal].is-revealed {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ==========================================================================
+   PRO ANIMATIONS, CURSOR SPOTLIGHT & BUTTON SHEEN
+   ========================================================================== */
+@keyframes gradientTextFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes consoleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes tabFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text-gradient,
+.gradient-heading,
+.gradient-text {
+  background-size: 220% auto !important;
+  animation: gradientTextFlow 8s ease-in-out infinite;
+}
+
+/* Cursor-following radial spotlight on glass cards */
+.spotlight-card,
+.project-card-glass,
+.highlight-pillar-card,
+.domain-mini-card,
+.skill-group-card,
+.glass-card,
+.blog-grid-card,
+.contact-glass-card {
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  position: relative;
+}
+
+.spotlight-card::after,
+.project-card-glass::after,
+.highlight-pillar-card::after,
+.domain-mini-card::after,
+.skill-group-card::after,
+.glass-card::after,
+.blog-grid-card::after,
+.contact-glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x) var(--mouse-y),
+    rgba(124, 58, 237, 0.13),
+    rgba(6, 182, 212, 0.06) 40%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.spotlight-card:hover::after,
+.project-card-glass:hover::after,
+.highlight-pillar-card:hover::after,
+.domain-mini-card:hover::after,
+.skill-group-card:hover::after,
+.glass-card:hover::after,
+.blog-grid-card:hover::after,
+.contact-glass-card:hover::after {
+  opacity: 1;
+}
+
+.spotlight-card > *,
+.project-card-glass > *,
+.highlight-pillar-card > *,
+.domain-mini-card > *,
+.skill-group-card > *,
+.glass-card > *,
+.blog-grid-card > *,
+.contact-glass-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Primary button light-sweep sheen */
+.btn-port-primary,
+.btn-gradient-primary,
+.btn-submit-contact,
+.auth-submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-port-primary::after,
+.btn-gradient-primary::after,
+.btn-submit-contact::after,
+.auth-submit-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-port-primary:hover::after,
+.btn-gradient-primary:hover::after,
+.btn-submit-contact:hover::after,
+.auth-submit-btn:hover::after {
+  left: 145%;
+}
+
+.btn-port-primary i,
+.btn-gradient-primary i {
+  transition: transform 0.22s ease;
+}
+
+.btn-port-primary:hover i,
+.btn-gradient-primary:hover i {
+  transform: translateX(3px);
 }
 
 @media (min-width: 992px) {

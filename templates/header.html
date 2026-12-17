@@ -49,7 +49,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
@@ -446,10 +446,11 @@
               </a>
             {% else %}
               <a class="nav-pill-btn" href="{{ url_for('login') }}">
-                <span>Login</span>
+                <i class="far fa-user" aria-hidden="true"></i>
+                <span>Sign In</span>
               </a>
-              <a class="nav-pill-btn nav-pill-btn--primary" href="{{ url_for('register') }}">
-                <span>Join</span>
+              <a class="nav-pill-btn nav-pill-btn--primary" href="{{ url_for('contact') }}">
+                <span>Let's Talk</span>
               </a>
             {% endif %}
 
