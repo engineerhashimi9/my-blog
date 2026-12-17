@@ -1,18 +1,17 @@
+{% set page_title = profile.name ~ " — CS Student & Aspiring AI Engineer" %}
+{% set page_description = "Portfolio and technical blog of Sayed Mohammad Hashimi — Computer Science student & aspiring AI Engineer specializing in Python, Django, FastAPI, Flask, Flutter, and Machine Learning." %}
 {% include "header.html" %}
 
 <style>
   /* ==========================================================================
-     Portfolio & Blog Theme — Scoped Styles (Dark/Light Responsive)
+     Portfolio Home — Cohesive Dark Obsidian & Glassmorphic Design System
      ========================================================================== */
-
   :root {
     --port-violet: #7c3aed;
     --port-violet-light: #9061f9;
-    --port-violet-glow: rgba(124, 58, 237, 0.45);
     --port-cyan: #06b6d4;
-    --port-cyan-glow: rgba(6, 182, 212, 0.45);
     --port-emerald: #10b981;
-    --port-emerald-glow: rgba(16, 185, 129, 0.45);
+    --port-blue: #3b82f6;
     --port-surface: rgba(18, 18, 38, 0.72);
     --port-surface-card: rgba(18, 18, 38, 0.65);
     --port-surface-hover: rgba(26, 26, 54, 0.9);
@@ -24,7 +23,7 @@
   }
 
   html.theme-light {
-    --port-surface: rgba(255, 255, 255, 0.88);
+    --port-surface: rgba(255, 255, 255, 0.9);
     --port-surface-card: rgba(255, 255, 255, 0.92);
     --port-surface-hover: rgba(255, 255, 255, 1);
     --port-border: rgba(15, 23, 42, 0.08);
@@ -34,36 +33,21 @@
     --port-text-subtle: #64748b;
   }
 
-  /* Text Gradients */
+  /* Shared Typography & Utilities */
   .text-gradient {
-    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 50%, #8b5cf6 100%);
+    background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 55%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .text-gradient-hero {
-    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 40%, #cbd5e1 100%);
+  html.theme-light .text-gradient {
+    background: linear-gradient(135deg, #6d28d9 0%, #0891b2 65%, #2563eb 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  html.theme-light .text-gradient-hero {
-    background: linear-gradient(135deg, #0f172a 0%, #334155 50%, #64748b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .text-gradient-accent {
-    background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Section Headers with Tag lines */
   .section-tag-pill {
     display: inline-flex;
     align-items: center;
@@ -80,11 +64,12 @@
   }
 
   .section-tag-text {
-    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    color: #7c3aed;
+    letter-spacing: 0.16em;
+    color: #a78bfa;
   }
 
   html.theme-light .section-tag-text {
@@ -92,20 +77,20 @@
   }
 
   .section-heading-lg {
-    font-family: var(--hb-font-display, "Playfair Display", serif);
-    font-size: clamp(2rem, 4vw, 2.85rem);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.95rem, 4vw, 2.75rem);
     font-weight: 800;
     color: var(--port-text);
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
     margin-bottom: 0.75rem;
   }
 
   .section-subtitle-text {
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     color: var(--port-text-muted);
-    max-width: 650px;
-    line-height: 1.6;
+    max-width: 660px;
+    line-height: 1.65;
   }
 
   /* ==========================================================================
@@ -113,12 +98,12 @@
      ========================================================================== */
   .hero-portfolio {
     position: relative;
-    min-height: 94vh;
+    min-height: 92vh;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    padding: 8rem 0 5rem;
+    padding: 7.5rem 0 5rem;
     background: var(--hb-bg, #050510);
   }
 
@@ -140,18 +125,17 @@
     z-index: 1;
   }
 
-  /* Floating glow orbs */
   .hero-glow-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.45;
+    filter: blur(110px);
+    opacity: 0.4;
     animation: orbFloatAnim 18s ease-in-out infinite alternate;
   }
 
   .hero-glow-orb--1 {
-    width: 520px;
-    height: 520px;
+    width: 500px;
+    height: 500px;
     background: #7c3aed;
     top: -15%;
     left: -10%;
@@ -167,32 +151,31 @@
   }
 
   .hero-glow-orb--3 {
-    width: 360px;
-    height: 360px;
-    background: #ec4899;
-    top: 35%;
-    left: 55%;
-    opacity: 0.25;
+    width: 340px;
+    height: 340px;
+    background: #3b82f6;
+    top: 30%;
+    left: 58%;
+    opacity: 0.22;
     animation-delay: -11s;
   }
 
   @keyframes orbFloatAnim {
     0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(45px, -35px) scale(1.08); }
-    100% { transform: translate(-30px, 30px) scale(0.94); }
+    50% { transform: translate(40px, -30px) scale(1.07); }
+    100% { transform: translate(-25px, 25px) scale(0.95); }
   }
 
   html.theme-light .hero-glow-orb {
-    opacity: 0.2;
+    opacity: 0.16;
   }
 
-  /* Fade masks */
   .hero-edge-mask-bottom {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
-    height: 140px;
+    height: 120px;
     background: linear-gradient(to top, var(--hb-bg, #050510) 0%, transparent 100%);
     pointer-events: none;
     z-index: 2;
@@ -202,27 +185,28 @@
     position: relative;
     z-index: 3;
     text-align: center;
-    max-width: 860px;
+    max-width: 880px;
     margin: 0 auto;
   }
 
-  /* Status badge: Available for new projects */
   .hero-status-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.45rem 1.15rem;
+    padding: 0.44rem 1.1rem;
     border-radius: 9999px;
     background: rgba(16, 185, 129, 0.1);
     border: 1px solid rgba(16, 185, 129, 0.3);
-    color: #10b981;
+    color: #34d399;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    margin-bottom: 1.75rem;
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+    margin-bottom: 1.5rem;
+  }
+
+  html.theme-light .hero-status-pill {
+    color: #059669;
   }
 
   .status-ping-wrap {
@@ -256,12 +240,11 @@
     }
   }
 
-  /* Hero Greeting */
   .hero-greeting {
-    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    font-weight: 400;
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    font-weight: 500;
     color: var(--port-text-muted);
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.75rem;
   }
 
   .hero-greeting-name {
@@ -269,72 +252,52 @@
     font-weight: 700;
   }
 
-  .wave-emoji {
-    display: inline-block;
-    animation: waveAnim 2.2s infinite;
-    transform-origin: 70% 70%;
-  }
-
-  @keyframes waveAnim {
-    0% { transform: rotate(0deg); }
-    10% { transform: rotate(14deg); }
-    20% { transform: rotate(-8deg); }
-    30% { transform: rotate(14deg); }
-    40% { transform: rotate(-4deg); }
-    50% { transform: rotate(10deg); }
-    60% { transform: rotate(0deg); }
-    100% { transform: rotate(0deg); }
-  }
-
-  /* Hero Main Headline */
   .hero-main-title {
-    font-family: var(--hb-font-display, "Playfair Display", serif);
-    font-size: clamp(2.5rem, 6.2vw, 4.6rem);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(2.3rem, 5.6vw, 4.15rem);
     font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin-bottom: 1.5rem;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--port-text);
+    margin-bottom: 1.35rem;
   }
 
   .hero-description {
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-size: clamp(1.02rem, 1.9vw, 1.2rem);
     color: var(--port-text-muted);
-    max-width: 680px;
-    margin: 0 auto 2.25rem;
-    line-height: 1.7;
-    font-weight: 400;
+    max-width: 700px;
+    margin: 0 auto 2.15rem;
+    line-height: 1.72;
   }
 
-  /* Hero CTA Buttons */
   .hero-actions {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2.25rem;
   }
 
   .btn-port-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
-    padding: 0.85rem 1.85rem;
-    font-size: 0.95rem;
+    gap: 0.6rem;
+    padding: 0.85rem 1.8rem;
+    font-size: 0.94rem;
     font-weight: 600;
     border-radius: 0.75rem;
     color: #ffffff !important;
-    background: #7c3aed;
-    border: 1px solid rgba(124, 58, 237, 0.5);
-    box-shadow: 0 0 25px rgba(124, 58, 237, 0.4);
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    border: 1px solid rgba(124, 58, 237, 0.55);
+    box-shadow: 0 0 25px rgba(124, 58, 237, 0.38);
     text-decoration: none;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .btn-port-primary:hover {
-    background: #6d28d9;
-    box-shadow: 0 0 35px rgba(124, 58, 237, 0.65);
+    box-shadow: 0 0 34px rgba(124, 58, 237, 0.6);
     transform: translateY(-2px);
     color: #ffffff !important;
   }
@@ -343,54 +306,50 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
-    padding: 0.85rem 1.85rem;
-    font-size: 0.95rem;
+    gap: 0.6rem;
+    padding: 0.85rem 1.8rem;
+    font-size: 0.94rem;
     font-weight: 600;
     border-radius: 0.75rem;
     color: var(--port-text) !important;
-    background: rgba(18, 18, 38, 0.6);
+    background: rgba(18, 18, 38, 0.65);
     border: 1px solid var(--port-border);
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     text-decoration: none;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   html.theme-light .btn-port-glass {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.88);
     color: #0f172a !important;
   }
 
   .btn-port-glass:hover {
-    background: rgba(26, 26, 54, 0.9);
-    border-color: rgba(124, 58, 237, 0.4);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    border-color: rgba(124, 58, 237, 0.45);
+    background: rgba(26, 26, 54, 0.92);
     transform: translateY(-2px);
   }
 
   html.theme-light .btn-port-glass:hover {
-    background: rgba(255, 255, 255, 1);
+    background: #ffffff;
     box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
   }
 
-  /* Location and Social Links Row */
   .hero-meta-strip {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.25rem;
+    gap: 1.15rem;
     flex-wrap: wrap;
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     color: var(--port-text-muted);
-    margin-bottom: 2rem;
+    margin-bottom: 1.85rem;
   }
 
   .hero-location-item {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    color: var(--port-text-muted);
   }
 
   .hero-meta-divider {
@@ -403,7 +362,7 @@
   .hero-social-links {
     display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 1rem;
   }
 
   .hero-social-link {
@@ -414,11 +373,10 @@
   }
 
   .hero-social-link:hover {
-    color: #7c3aed;
+    color: #a78bfa;
     transform: translateY(-1px);
   }
 
-  /* Built with Tech Badges */
   .hero-tech-strip {
     display: flex;
     align-items: center;
@@ -436,12 +394,12 @@
   .tech-badge-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.3rem 0.75rem;
+    gap: 0.38rem;
+    padding: 0.34rem 0.78rem;
     border-radius: 9999px;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    background: rgba(26, 26, 54, 0.6);
+    background: rgba(26, 26, 54, 0.65);
     border: 1px solid var(--port-border);
     color: var(--port-text-muted);
     backdrop-filter: blur(10px);
@@ -449,25 +407,24 @@
   }
 
   html.theme-light .tech-badge-pill {
-    background: rgba(241, 245, 249, 0.85);
+    background: rgba(241, 245, 249, 0.9);
   }
 
   .tech-badge-pill:hover {
-    border-color: rgba(124, 58, 237, 0.4);
+    border-color: rgba(124, 58, 237, 0.45);
     color: var(--port-text);
     transform: translateY(-2px);
   }
 
-  /* Scroll Indicator */
   .hero-scroll-indicator {
     position: absolute;
-    bottom: 2rem;
+    bottom: 1.75rem;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
     z-index: 3;
     pointer-events: none;
   }
@@ -482,10 +439,9 @@
 
   .hero-scroll-mouse {
     width: 20px;
-    height: 34px;
+    height: 32px;
     border-radius: 9999px;
     border: 1.5px solid var(--port-border);
-    position: relative;
     display: flex;
     justify-content: center;
     padding-top: 5px;
@@ -493,7 +449,7 @@
 
   .hero-scroll-dot {
     width: 4px;
-    height: 8px;
+    height: 7px;
     border-radius: 9999px;
     background: #7c3aed;
     animation: mouseScrollDot 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
@@ -501,251 +457,146 @@
 
   @keyframes mouseScrollDot {
     0% { transform: translateY(0); opacity: 1; }
-    50% { transform: translateY(12px); opacity: 0.4; }
+    50% { transform: translateY(10px); opacity: 0.35; }
     100% { transform: translateY(0); opacity: 1; }
   }
 
+  @media (max-width: 767px) {
+    .hero-scroll-indicator {
+      display: none;
+    }
+  }
+
   /* ==========================================================================
-     2. STATS BAR SECTION
+     2. CORE PILLARS STRIP (Verified Highlights)
      ========================================================================== */
-  .stats-bar-section {
+  .highlights-strip-section {
     position: relative;
-    padding: 3.5rem 0;
-    overflow: hidden;
+    padding: 3rem 0;
     background: var(--hb-bg, #050510);
   }
 
-  .stats-divider-top,
-  .stats-divider-bottom {
+  .strip-divider-top,
+  .strip-divider-bottom {
     position: absolute;
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.5) 50%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.45) 50%, transparent);
   }
 
-  .stats-divider-top { top: 0; }
-  .stats-divider-bottom {
+  .strip-divider-top { top: 0; }
+  .strip-divider-bottom {
     bottom: 0;
-    background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.5) 50%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.45) 50%, transparent);
   }
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem 1.5rem;
-  }
-
-  @media (min-width: 992px) {
-    .stats-grid {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-    }
-  }
-
-  .stat-card-item {
+  .highlight-pillar-card {
+    background: var(--port-surface-card);
+    border: 1px solid var(--port-border);
+    border-radius: 1.1rem;
+    padding: 1.35rem 1.25rem;
+    height: 100%;
     display: flex;
-    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    backdrop-filter: blur(14px);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .highlight-pillar-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--port-border-hover);
+  }
+
+  .pillar-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.85rem;
+    display: flex;
     align-items: center;
-    text-align: center;
-    gap: 0.35rem;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
   }
 
-  .stat-number-wrap {
-    font-family: var(--hb-font-mono, "JetBrains Mono", monospace);
-    font-size: clamp(2.3rem, 4.5vw, 3.4rem);
-    font-weight: 800;
-    line-height: 1.1;
+  .tone-violet { background: rgba(124, 58, 237, 0.14); color: #a78bfa; border: 1px solid rgba(124, 58, 237, 0.28); }
+  .tone-cyan { background: rgba(6, 182, 212, 0.14); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.28); }
+  .tone-emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
+  .tone-blue { background: rgba(59, 130, 246, 0.14); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.28); }
+
+  html.theme-light .tone-violet { color: #6d28d9; }
+  html.theme-light .tone-cyan { color: #0891b2; }
+  html.theme-light .tone-emerald { color: #059669; }
+  html.theme-light .tone-blue { color: #2563eb; }
+
+  .pillar-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--port-text);
+    margin-bottom: 0.25rem;
   }
 
-  .stat-label-text {
-    font-size: 0.88rem;
-    font-weight: 500;
+  .pillar-sub {
+    font-size: 0.82rem;
     color: var(--port-text-muted);
-    letter-spacing: 0.02em;
+    line-height: 1.45;
+    margin: 0;
   }
 
   /* ==========================================================================
-     3. ABOUT ME SECTION
+     3. ABOUT & DIRECTION SECTION
      ========================================================================== */
   .about-me-section {
     position: relative;
-    padding: 6.5rem 0;
+    padding: 5.75rem 0;
     background: rgba(18, 18, 38, 0.35);
   }
 
   html.theme-light .about-me-section {
-    background: rgba(241, 245, 249, 0.5);
+    background: rgba(241, 245, 249, 0.55);
   }
 
   .about-bio-text {
-    font-size: 1.05rem;
+    font-size: 1.03rem;
     color: var(--port-text-muted);
-    line-height: 1.75;
-    margin-bottom: 1.25rem;
+    line-height: 1.78;
+    margin-bottom: 1.15rem;
   }
 
   .about-bio-text strong {
     color: var(--port-text);
   }
 
-  .highlight-violet {
-    color: #9061f9;
-    font-weight: 600;
-  }
-
-  .highlight-cyan {
-    color: #06b6d4;
-    font-weight: 600;
-  }
-
-  /* 3 Mini Focus Cards */
-  .focus-cards-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
-  @media (min-width: 576px) {
-    .focus-cards-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .focus-mini-card {
-    position: relative;
+  .domain-mini-card {
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: 1rem;
-    padding: 1.25rem 1rem;
-    text-align: center;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 1.1rem;
+    padding: 1.4rem;
+    height: 100%;
+    transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
-  .focus-mini-card:hover {
+  .domain-mini-card:hover {
     transform: translateY(-4px);
     border-color: var(--port-border-hover);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
   }
 
-  .focus-card-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 0.75rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 0.75rem;
-    font-size: 1.15rem;
-  }
-
-  .icon-violet {
-    background: rgba(124, 58, 237, 0.12);
-    color: #9061f9;
-    border: 1px solid rgba(124, 58, 237, 0.25);
-  }
-
-  .icon-blue {
-    background: rgba(59, 130, 246, 0.12);
-    color: #3b82f6;
-    border: 1px solid rgba(59, 130, 246, 0.25);
-  }
-
-  .icon-cyan {
-    background: rgba(6, 182, 212, 0.12);
-    color: #06b6d4;
-    border: 1px solid rgba(6, 182, 212, 0.25);
-  }
-
-  .focus-card-title {
-    font-size: 0.95rem;
+  .domain-mini-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--port-text);
-    margin-bottom: 0.35rem;
+    margin: 0.85rem 0 0.4rem;
   }
 
-  .focus-card-desc {
-    font-size: 0.78rem;
+  .domain-mini-desc {
+    font-size: 0.85rem;
     color: var(--port-text-muted);
-    line-height: 1.4;
+    line-height: 1.55;
     margin: 0;
-  }
-
-  /* Skill Bars Glass Card */
-  .skills-card-shell {
-    background: var(--port-surface-card);
-    border: 1px solid var(--port-border);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: 1.25rem;
-    padding: 2.25rem;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-  }
-
-  html.theme-light .skills-card-shell {
-    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.06);
-  }
-
-  .skills-group-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--port-text);
-    margin-bottom: 1.25rem;
-  }
-
-  .skill-item {
-    margin-bottom: 1.35rem;
-  }
-
-  .skill-item:last-child {
-    margin-bottom: 0;
-  }
-
-  .skill-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.82rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .skill-name {
-    font-weight: 600;
-    color: var(--port-text);
-  }
-
-  .skill-percent {
-    font-family: var(--hb-font-mono, monospace);
-    color: var(--port-text-muted);
-    font-size: 0.78rem;
-  }
-
-  .skill-track {
-    width: 100%;
-    height: 7px;
-    border-radius: 9999px;
-    background: rgba(148, 163, 184, 0.12);
-    overflow: hidden;
-  }
-
-  .skill-progress-fill {
-    height: 100%;
-    width: 0%;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, #7c3aed, #06b6d4);
-    box-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
-    transition: width 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .skill-fill-cyan {
-    background: linear-gradient(90deg, #06b6d4, #10b981);
-    box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
   }
 
   /* ==========================================================================
@@ -753,7 +604,7 @@
      ========================================================================== */
   .projects-section {
     position: relative;
-    padding: 6.5rem 0;
+    padding: 5.75rem 0;
     background: var(--hb-bg, #050510);
   }
 
@@ -762,39 +613,37 @@
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border-radius: 1.25rem;
     overflow: hidden;
     height: 100%;
     display: flex;
     flex-direction: column;
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .project-card-glass:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
     border-color: var(--port-border-hover);
-    box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 20px 40px -12px rgba(124, 58, 237, 0.2);
   }
 
-  /* Project Card Top Gradient Banner */
   .project-banner-header {
-    height: 130px;
+    height: 112px;
     position: relative;
     overflow: hidden;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 1.25rem 1.5rem;
+    padding: 1.15rem 1.35rem;
   }
 
   .project-watermark-num {
     position: absolute;
-    top: 0.5rem;
+    top: 0.35rem;
     right: 1rem;
-    font-family: var(--hb-font-mono, monospace);
-    font-size: 4.5rem;
-    font-weight: 900;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3.85rem;
+    font-weight: 800;
     line-height: 1;
     color: rgba(255, 255, 255, 0.08);
     user-select: none;
@@ -805,81 +654,96 @@
     color: rgba(15, 23, 42, 0.08);
   }
 
+  .project-cat-badge {
+    position: relative;
+    z-index: 2;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.26rem 0.68rem;
+    border-radius: 9999px;
+    background: rgba(5, 5, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    backdrop-filter: blur(8px);
+  }
+
+  html.theme-light .project-cat-badge {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+  }
+
   .project-star-badge {
     position: relative;
     z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    padding: 0.25rem 0.65rem;
+    padding: 0.24rem 0.6rem;
     border-radius: 9999px;
-    background: rgba(245, 158, 11, 0.15);
-    border: 1px solid rgba(245, 158, 11, 0.35);
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.38);
     color: #fbbf24;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
   }
 
-  /* Specific Gradient Banners */
-  .banner-grad-1 {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.25) 0%, rgba(59, 130, 246, 0.25) 100%);
-  }
-  .banner-grad-2 {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(6, 182, 212, 0.25) 100%);
-  }
-  .banner-grad-3 {
-    background: linear-gradient(135deg, rgba(6, 182, 212, 0.25) 0%, rgba(16, 185, 129, 0.25) 100%);
-  }
-  .banner-grad-4 {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%);
-  }
-  .banner-grad-5 {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.25) 0%, rgba(236, 72, 153, 0.25) 100%);
-  }
-  .banner-grad-6 {
-    background: linear-gradient(135deg, rgba(236, 72, 153, 0.25) 0%, rgba(59, 130, 246, 0.25) 100%);
+  html.theme-light .project-star-badge {
+    color: #b45309;
+    background: rgba(245, 158, 11, 0.14);
   }
 
-  /* Card Body */
+  .grad-violet-blue { background: linear-gradient(135deg, rgba(124, 58, 237, 0.28) 0%, rgba(59, 130, 246, 0.25) 100%); }
+  .grad-cyan-emerald { background: linear-gradient(135deg, rgba(6, 182, 212, 0.26) 0%, rgba(16, 185, 129, 0.25) 100%); }
+  .grad-blue-cyan { background: linear-gradient(135deg, rgba(59, 130, 246, 0.28) 0%, rgba(6, 182, 212, 0.24) 100%); }
+  .grad-emerald-violet { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(124, 58, 237, 0.26) 100%); }
+  .grad-violet-pink { background: linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(236, 72, 153, 0.22) 100%); }
+  .grad-pink-blue { background: linear-gradient(135deg, rgba(236, 72, 153, 0.22) 0%, rgba(59, 130, 246, 0.26) 100%); }
+
   .project-card-body {
-    padding: 1.75rem;
+    padding: 1.55rem;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
   }
 
   .project-title {
-    font-size: 1.25rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.16rem;
     font-weight: 700;
     color: var(--port-text);
-    margin-bottom: 0.65rem;
-    transition: color 0.2s ease;
+    margin-bottom: 0.6rem;
+    line-height: 1.35;
   }
 
   .project-card-glass:hover .project-title {
-    color: #9061f9;
+    color: #a78bfa;
+  }
+
+  html.theme-light .project-card-glass:hover .project-title {
+    color: #6d28d9;
   }
 
   .project-desc {
     font-size: 0.88rem;
     color: var(--port-text-muted);
-    line-height: 1.6;
-    margin-bottom: 1.25rem;
+    line-height: 1.62;
+    margin-bottom: 1.15rem;
     flex-grow: 1;
   }
 
   .project-tech-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1.5rem;
+    gap: 0.38rem;
+    margin-bottom: 1.25rem;
   }
 
   .project-tech-tag {
-    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
     font-weight: 500;
-    padding: 0.22rem 0.65rem;
+    padding: 0.2rem 0.58rem;
     border-radius: 9999px;
     background: rgba(148, 163, 184, 0.08);
     border: 1px solid var(--port-border);
@@ -893,9 +757,10 @@
   .project-links-strip {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 1rem;
     margin-top: auto;
-    padding-top: 1rem;
+    padding-top: 0.95rem;
     border-top: 1px solid var(--port-border);
   }
 
@@ -903,26 +768,38 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: var(--port-text-muted);
+    color: var(--port-text);
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, transform 0.2s ease;
   }
 
   .project-link-item:hover {
-    color: #7c3aed;
+    color: #22d3ee;
     transform: translateX(2px);
+  }
+
+  html.theme-light .project-link-item:hover {
+    color: #6d28d9;
+  }
+
+  .project-private-note {
+    font-size: 0.78rem;
+    color: var(--port-text-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .btn-all-projects {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.75rem 1.75rem;
+    padding: 0.8rem 1.75rem;
     border-radius: 0.75rem;
-    background: transparent;
-    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.08);
+    color: #c4b5fd;
     border: 1.5px solid rgba(124, 58, 237, 0.4);
     font-size: 0.92rem;
     font-weight: 600;
@@ -930,28 +807,110 @@
     transition: all 0.25s ease;
   }
 
+  html.theme-light .btn-all-projects {
+    color: #6d28d9;
+  }
+
   .btn-all-projects:hover {
-    background: rgba(124, 58, 237, 0.1);
+    background: rgba(124, 58, 237, 0.16);
     border-color: #7c3aed;
-    color: #9061f9;
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.25);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.22);
     transform: translateY(-2px);
   }
 
   /* ==========================================================================
-     5. LATEST BLOG POSTS SECTION
+     5. SKILLS MATRIX SECTION
      ========================================================================== */
-  .blog-posts-section {
+  .skills-section {
     position: relative;
-    padding: 6.5rem 0;
+    padding: 5.75rem 0;
     background: rgba(18, 18, 38, 0.35);
   }
 
-  html.theme-light .blog-posts-section {
-    background: rgba(241, 245, 249, 0.5);
+  html.theme-light .skills-section {
+    background: rgba(241, 245, 249, 0.55);
   }
 
-  /* Admin bar banner */
+  .skill-group-card {
+    background: var(--port-surface-card);
+    border: 1px solid var(--port-border);
+    backdrop-filter: blur(16px);
+    border-radius: 1.25rem;
+    padding: 1.85rem;
+    height: 100%;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .skill-group-card:hover {
+    border-color: var(--port-border-hover);
+    transform: translateY(-4px);
+  }
+
+  .skill-group-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--port-border);
+  }
+
+  .skill-group-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--port-text);
+    margin: 0;
+  }
+
+  .skill-group-sub {
+    font-size: 0.78rem;
+    color: var(--port-text-muted);
+    margin: 0.15rem 0 0;
+  }
+
+  .skill-row-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .skill-row-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.65rem;
+    background: rgba(148, 163, 184, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+  }
+
+  html.theme-light .skill-row-item {
+    background: rgba(15, 23, 42, 0.03);
+    border-color: rgba(15, 23, 42, 0.06);
+  }
+
+  .skill-row-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--port-text);
+  }
+
+  .skill-row-meta {
+    font-size: 0.78rem;
+    color: var(--port-text-muted);
+    line-height: 1.45;
+  }
+
+  /* ==========================================================================
+     6. LATEST BLOG POSTS SECTION
+     ========================================================================== */
+  .blog-posts-section {
+    position: relative;
+    padding: 5.75rem 0;
+    background: var(--hb-bg, #050510);
+  }
+
   .admin-bar-glass {
     display: flex;
     align-items: center;
@@ -962,39 +921,37 @@
     border: 1px solid rgba(124, 58, 237, 0.4);
     border-radius: 1.1rem;
     padding: 1.1rem 1.6rem;
-    margin-bottom: 3.5rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 3rem;
     backdrop-filter: blur(16px);
   }
 
-  /* Featured Post Layout */
   .featured-post-card {
     display: grid;
     grid-template-columns: 1fr;
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    border-radius: 1.5rem;
+    border-radius: 1.4rem;
     overflow: hidden;
     backdrop-filter: blur(16px);
-    margin-bottom: 4rem;
+    margin-bottom: 3rem;
     box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.35);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .featured-post-card:hover {
     border-color: rgba(6, 182, 212, 0.45);
-    box-shadow: 0 25px 55px -12px rgba(6, 182, 212, 0.2);
+    box-shadow: 0 25px 55px -12px rgba(6, 182, 212, 0.16);
   }
 
   @media (min-width: 992px) {
     .featured-post-card {
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
     }
   }
 
   .featured-img-frame {
     position: relative;
-    min-height: 320px;
+    min-height: 290px;
     overflow: hidden;
   }
 
@@ -1013,15 +970,15 @@
   .featured-img-tint {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(5, 5, 16, 0.15) 0%, rgba(5, 5, 16, 0.85) 100%);
+    background: linear-gradient(180deg, rgba(5, 5, 16, 0.12) 0%, rgba(5, 5, 16, 0.78) 100%);
   }
 
   html.theme-light .featured-img-tint {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(241, 245, 249, 0.85) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(241, 245, 249, 0.75) 100%);
   }
 
   .featured-content-side {
-    padding: 2.75rem 2.25rem;
+    padding: 2.35rem 2rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1035,18 +992,22 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: #fbbf24;
-    background: rgba(251, 191, 36, 0.12);
-    border: 1px solid rgba(251, 191, 36, 0.3);
-    padding: 0.3rem 0.8rem;
+    color: #22d3ee;
+    background: rgba(6, 182, 212, 0.12);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    padding: 0.28rem 0.75rem;
     border-radius: 9999px;
     align-self: flex-start;
     margin-bottom: 1rem;
   }
 
+  html.theme-light .featured-pill-badge {
+    color: #0891b2;
+  }
+
   .featured-article-title {
-    font-family: var(--hb-font-display, "Playfair Display", serif);
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
     font-weight: 700;
     line-height: 1.25;
     margin-bottom: 0.85rem;
@@ -1055,18 +1016,17 @@
   .featured-article-title a {
     color: var(--port-text);
     text-decoration: none;
-    transition: color 0.2s ease;
   }
 
   .featured-article-title a:hover {
-    color: #9061f9;
+    color: #a78bfa;
   }
 
   .featured-article-desc {
     color: var(--port-text-muted);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     line-height: 1.65;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.35rem;
   }
 
   .blog-meta-footer {
@@ -1075,7 +1035,7 @@
     justify-content: space-between;
     font-size: 0.82rem;
     color: var(--port-text-muted);
-    padding-top: 1.25rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--port-border);
     flex-wrap: wrap;
     gap: 0.5rem;
@@ -1086,30 +1046,27 @@
     color: var(--port-text);
   }
 
-  /* Regular Post Card Grid */
   .blog-grid-card {
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border-radius: 1.25rem;
     overflow: hidden;
     height: 100%;
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .blog-grid-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
     border-color: rgba(124, 58, 237, 0.45);
-    box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 20px 45px -12px rgba(124, 58, 237, 0.18);
   }
 
   .blog-card-media {
     position: relative;
-    height: 200px;
+    height: 185px;
     overflow: hidden;
     display: block;
   }
@@ -1129,15 +1086,15 @@
   .blog-card-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(18, 18, 38, 0.95) 0%, rgba(18, 18, 38, 0.2) 60%, transparent 100%);
+    background: linear-gradient(to top, rgba(18, 18, 38, 0.9) 0%, rgba(18, 18, 38, 0.15) 60%, transparent 100%);
   }
 
   html.theme-light .blog-card-overlay {
-    background: linear-gradient(to top, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.2) 60%, transparent 100%);
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.15) 60%, transparent 100%);
   }
 
   .blog-card-body {
-    padding: 1.5rem;
+    padding: 1.45rem;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -1147,81 +1104,87 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    padding: 0.2rem 0.65rem;
+    padding: 0.2rem 0.6rem;
     border-radius: 9999px;
     background: rgba(6, 182, 212, 0.12);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-    color: #06b6d4;
+    border: 1px solid rgba(6, 182, 212, 0.28);
+    color: #22d3ee;
+  }
+
+  html.theme-light .blog-card-tag {
+    color: #0891b2;
   }
 
   .blog-card-title {
-    font-size: 1.2rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.14rem;
     font-weight: 700;
     line-height: 1.35;
-    margin-top: 0.85rem;
-    margin-bottom: 0.5rem;
+    margin-top: 0.8rem;
+    margin-bottom: 0.45rem;
   }
 
   .blog-card-title a {
     color: var(--port-text);
     text-decoration: none;
-    transition: color 0.2s;
   }
 
   .blog-card-title a:hover {
-    color: #9061f9;
+    color: #a78bfa;
   }
 
   .blog-card-excerpt {
     color: var(--port-text-muted);
-    font-size: 0.88rem;
-    line-height: 1.6;
-    margin-bottom: 1.25rem;
+    font-size: 0.87rem;
+    line-height: 1.58;
+    margin-bottom: 1.15rem;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
-  /* Empty state */
   .blog-empty-glass {
     background: var(--port-surface-card);
     border: 1px solid var(--port-border);
-    border-radius: 1.5rem;
-    padding: 4.5rem 2rem;
+    border-radius: 1.4rem;
+    padding: 4rem 2rem;
     text-align: center;
     backdrop-filter: blur(14px);
   }
 
   /* ==========================================================================
-     6. CTA SECTION
+     7. CTA SECTION
      ========================================================================== */
   .cta-section {
     position: relative;
-    padding: 6.5rem 0 3.5rem;
-    background: var(--hb-bg, #050510);
+    padding: 5.5rem 0 3rem;
+    background: rgba(18, 18, 38, 0.35);
+  }
+
+  html.theme-light .cta-section {
+    background: rgba(241, 245, 249, 0.55);
   }
 
   .cta-glass-card {
     position: relative;
-    background: linear-gradient(145deg, rgba(124, 58, 237, 0.12) 0%, rgba(18, 18, 38, 0.85) 100%);
+    background: linear-gradient(145deg, rgba(124, 58, 237, 0.12) 0%, rgba(18, 18, 38, 0.88) 100%);
     border: 1px solid rgba(124, 58, 237, 0.35);
-    border-radius: 1.75rem;
-    padding: 4.5rem 2.5rem;
+    border-radius: 1.65rem;
+    padding: 4rem 2rem;
     text-align: center;
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 25px 60px -15px rgba(124, 58, 237, 0.25);
+    box-shadow: 0 25px 60px -15px rgba(124, 58, 237, 0.22);
     overflow: hidden;
   }
 
   html.theme-light .cta-glass-card {
-    background: linear-gradient(145deg, rgba(124, 58, 237, 0.08) 0%, rgba(255, 255, 255, 0.95) 100%);
-    box-shadow: 0 20px 45px rgba(124, 58, 237, 0.12);
+    background: linear-gradient(145deg, rgba(124, 58, 237, 0.08) 0%, rgba(255, 255, 255, 0.96) 100%);
+    box-shadow: 0 20px 45px rgba(124, 58, 237, 0.1);
   }
 
   .cta-top-glow-bar {
@@ -1235,33 +1198,20 @@
   }
 
   .cta-headline {
-    font-family: var(--hb-font-display, "Playfair Display", serif);
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.85rem, 4.2vw, 2.9rem);
     font-weight: 800;
     color: var(--port-text);
-    margin-bottom: 1.15rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.025em;
   }
 
   .cta-desc {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--port-text-muted);
-    max-width: 580px;
-    margin: 0 auto 2.5rem;
+    max-width: 600px;
+    margin: 0 auto 2.25rem;
     line-height: 1.65;
-  }
-
-  /* ==========================================================================
-     Scroll Reveal & Micro-Interactions
-     ========================================================================== */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  [data-reveal].is-visible {
-    opacity: 1;
-    transform: translateY(0);
   }
 </style>
 
@@ -1279,73 +1229,69 @@
 
   <div class="container position-relative px-4 px-lg-5">
     <div class="hero-content-wrap">
-      <!-- Status Badge -->
-      <div class="reveal" data-reveal>
+      <div data-reveal>
         <div class="hero-status-pill">
           <span class="status-ping-wrap" aria-hidden="true">
             <span class="status-ping"></span>
             <span class="status-dot"></span>
           </span>
-          Available for new projects
+          Open to AI &amp; Software Engineering Collaborations
         </div>
       </div>
 
-      <!-- Greeting & Main Headline -->
-      <div class="reveal" data-reveal style="transition-delay: 0.1s;">
+      <div data-reveal>
         <div class="hero-greeting">
-          Hi, I am <span class="hero-greeting-name">Hashimi</span> <span class="wave-emoji" aria-hidden="true">👋</span>
+          Hi, I'm <span class="hero-greeting-name">{{ profile.name }}</span>
         </div>
-        <h1 class="hero-main-title text-gradient-hero">
-          Software Engineering Student
+        <h1 class="hero-main-title">
+          Computer Science Student &amp; <span class="text-gradient">Aspiring AI Engineer</span>
         </h1>
       </div>
 
-      <!-- Subtitle Description -->
-      <p class="hero-description reveal" data-reveal style="transition-delay: 0.2s;">
-        A passionate developer specialized in Python, Flask, Django, and modern web architectures. Building clean, high-performance software from Kabul to the open-source community.
+      <p class="hero-description" data-reveal>
+        Focused on combining Artificial Intelligence with practical software applications — building reliable Python backends with <strong>Django</strong>, <strong>FastAPI</strong>, and <strong>Flask</strong>, cross-platform <strong>Flutter</strong> mobile apps, and <strong>Machine Learning</strong> foundations.
       </p>
 
-      <!-- CTA Buttons -->
-      <div class="hero-actions reveal" data-reveal style="transition-delay: 0.3s;">
-        <a href="#projects" class="btn-port-primary">
-          <span>View My Work</span>
-          <i class="fas fa-arrow-right"></i>
+      <div class="hero-actions" data-reveal>
+        <a href="{{ url_for('projects') }}" class="btn-port-primary">
+          <span>Explore Projects</span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
         </a>
         <a href="{{ url_for('contact') }}" class="btn-port-glass">
-          <i class="far fa-paper-plane text-accent"></i>
-          <span>Let's Talk</span>
+          <i class="far fa-paper-plane text-accent" aria-hidden="true"></i>
+          <span>Get in Touch</span>
         </a>
       </div>
 
-      <!-- Location & Socials Strip -->
-      <div class="hero-meta-strip reveal" data-reveal style="transition-delay: 0.4s;">
+      <div class="hero-meta-strip" data-reveal>
         <span class="hero-location-item">
-          <i class="fas fa-map-marker-alt text-cyan"></i>
-          <span>Kabul, Afghanistan</span>
+          <i class="fas fa-map-marker-alt text-accent" aria-hidden="true"></i>
+          <span>{{ profile.location }}</span>
         </span>
         <span class="hero-meta-divider" aria-hidden="true"></span>
         <div class="hero-social-links">
-          <a href="https://github.com/engineerhashimi9/" target="_blank" rel="noopener noreferrer" class="hero-social-link">
-            <i class="fab fa-github me-1"></i>GitHub
+          <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+            <i class="fab fa-github me-1" aria-hidden="true"></i>GitHub
           </a>
-          <a href="https://www.linkedin.com/in/sayed-mohammad-hashimi-218b243ba/" target="_blank" rel="noopener noreferrer" class="hero-social-link">
-            <i class="fab fa-linkedin me-1"></i>LinkedIn
+          <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="hero-social-link">
+            <i class="fab fa-linkedin me-1" aria-hidden="true"></i>LinkedIn
           </a>
         </div>
       </div>
 
-      <!-- Built with Tech Badges -->
-      <div class="hero-tech-strip reveal" data-reveal style="transition-delay: 0.5s;">
-        <span class="hero-tech-label">Built with:</span>
-        <span class="tech-badge-pill"><i class="fab fa-python text-warning"></i> Python</span>
-        <span class="tech-badge-pill"><i class="fas fa-pepper-hot text-danger"></i> Flask</span>
-        <span class="tech-badge-pill"><i class="fas fa-layer-group text-success"></i> Django</span>
-        <span class="tech-badge-pill"><i class="fas fa-database text-info"></i> PostgreSQL</span>
+      <div class="hero-tech-strip" data-reveal>
+        <span class="hero-tech-label">Core stack:</span>
+        <span class="tech-badge-pill"><i class="fab fa-python text-warning" aria-hidden="true"></i> Python</span>
+        <span class="tech-badge-pill"><i class="fas fa-layer-group text-success" aria-hidden="true"></i> Django &amp; DRF</span>
+        <span class="tech-badge-pill"><i class="fas fa-bolt text-info" aria-hidden="true"></i> FastAPI</span>
+        <span class="tech-badge-pill"><i class="fas fa-pepper-hot text-danger" aria-hidden="true"></i> Flask</span>
+        <span class="tech-badge-pill"><i class="fas fa-mobile-screen-button text-primary" aria-hidden="true"></i> Flutter</span>
+        <span class="tech-badge-pill"><i class="fas fa-brain text-warning" aria-hidden="true"></i> TensorFlow</span>
+        <span class="tech-badge-pill"><i class="fas fa-database text-info" aria-hidden="true"></i> PostgreSQL</span>
       </div>
     </div>
   </div>
 
-  <!-- Scroll Down Indicator -->
   <div class="hero-scroll-indicator" aria-hidden="true">
     <span class="hero-scroll-text">Scroll</span>
     <div class="hero-scroll-mouse">
@@ -1355,156 +1301,113 @@
 </section>
 
 <!-- ========================================================================
-     2. STATS BAR SECTION
+     2. CORE TECHNICAL PILLARS STRIP
      ======================================================================== -->
-<section class="stats-bar-section">
-  <div class="stats-divider-top" aria-hidden="true"></div>
-  <div class="stats-divider-bottom" aria-hidden="true"></div>
+<section class="highlights-strip-section" aria-label="Core Technical Focus">
+  <div class="strip-divider-top" aria-hidden="true"></div>
+  <div class="strip-divider-bottom" aria-hidden="true"></div>
 
   <div class="container px-4 px-lg-5">
-    <div class="stats-grid">
-      <!-- Stat 1 -->
-      <div class="stat-card-item reveal" data-reveal>
-        <span class="stat-number-wrap text-gradient stat-counter" data-target="1" data-suffix="+">0</span>
-        <span class="stat-label-text">Years Learning</span>
+    <div class="row g-3 g-lg-4">
+      {% for item in highlights %}
+      <div class="col-12 col-sm-6 col-lg-3" data-reveal>
+        <div class="highlight-pillar-card">
+          <div class="pillar-icon-box tone-{{ item.tone }}" aria-hidden="true">
+            <i class="{{ item.icon }}"></i>
+          </div>
+          <div>
+            <h2 class="pillar-title">{{ item.title }}</h2>
+            <p class="pillar-sub">{{ item.subtitle }}</p>
+          </div>
+        </div>
       </div>
-      <!-- Stat 2 -->
-      <div class="stat-card-item reveal" data-reveal style="transition-delay: 0.1s;">
-        <span class="stat-number-wrap text-gradient stat-counter" data-target="15" data-suffix="+">0</span>
-        <span class="stat-label-text">Projects Built</span>
-      </div>
-      <!-- Stat 3 -->
-      <div class="stat-card-item reveal" data-reveal style="transition-delay: 0.2s;">
-        <span class="stat-number-wrap text-gradient stat-counter" data-target="500" data-suffix="+">0</span>
-        <span class="stat-label-text">Commits</span>
-      </div>
-      <!-- Stat 4 -->
-      <div class="stat-card-item reveal" data-reveal style="transition-delay: 0.3s;">
-        <span class="stat-number-wrap text-gradient stat-counter-infinity">∞</span>
-        <span class="stat-label-text">Coffee Powered</span>
-      </div>
+      {% endfor %}
     </div>
   </div>
 </section>
 
 <!-- ========================================================================
-     3. ABOUT ME SECTION
+     3. ABOUT & DIRECTION PREVIEW
      ======================================================================== -->
 <section class="about-me-section" id="about">
   <div class="container px-4 px-lg-5">
-    <div class="text-center mb-5 reveal" data-reveal>
-      <div class="section-tag-pill">
-        <span class="section-tag-line" aria-hidden="true"></span>
-        <span class="section-tag-text">About Me</span>
-        <span class="section-tag-line" aria-hidden="true"></span>
-      </div>
-      <h2 class="section-heading-lg">Who I Am</h2>
-      <p class="section-subtitle-text mx-auto">
-        Crafting modern software with a commitment to clean code, modular architecture, and great user experiences.
-      </p>
-    </div>
-
     <div class="row g-5 align-items-center">
-      <!-- Left Column: Biography & 3 Mini Focus Cards -->
-      <div class="col-lg-6">
-        <div class="reveal" data-reveal>
-          <p class="about-bio-text">
-            I am a passionate software engineering student who loves engineering products that are both <span class="highlight-violet">visually polished</span> and <span class="highlight-cyan">architecturally robust</span>.
-          </p>
-          <p class="about-bio-text">
-            I specialize in the Python ecosystem, creating reliable REST APIs with <strong>Flask</strong> and <strong>Django</strong>, architecting scalable database models, and building clean interfaces.
-          </p>
-          <p class="about-bio-text">
-            Beyond coding, I write technical articles, document my learning journey, and contribute to open-source software from Kabul, Afghanistan.
-          </p>
+      <div class="col-lg-6" data-reveal>
+        <div class="section-tag-pill">
+          <span class="section-tag-line" aria-hidden="true"></span>
+          <span class="section-tag-text">About &amp; Direction</span>
+        </div>
+        <h2 class="section-heading-lg">Bridging Software Engineering &amp; <span class="text-gradient">Artificial Intelligence</span></h2>
 
-          <!-- 3 Mini Focus Cards -->
-          <div class="focus-cards-grid">
-            <div class="focus-mini-card">
-              <div class="focus-card-icon icon-violet">
-                <i class="fas fa-code"></i>
-              </div>
-              <h3 class="focus-card-title">Frontend</h3>
-              <p class="focus-card-desc">Clean, responsive, modern UIs</p>
-            </div>
-            <div class="focus-mini-card">
-              <div class="focus-card-icon icon-blue">
-                <i class="fas fa-server"></i>
-              </div>
-              <h3 class="focus-card-title">Backend</h3>
-              <p class="focus-card-desc">Python Flask Django APIs</p>
-            </div>
-            <div class="focus-mini-card">
-              <div class="focus-card-icon icon-cyan">
-                <i class="fas fa-database"></i>
-              </div>
-              <h3 class="focus-card-title">Database</h3>
-              <p class="focus-card-desc">PostgreSQL &amp; MySQL</p>
-            </div>
-          </div>
+        <p class="about-bio-text">
+          I am a Computer Science student specializing in <strong>Software Engineering</strong> with a clear long-term goal: becoming an <strong>AI Engineer</strong> who turns machine learning concepts into reliable, practical software products.
+        </p>
+        <p class="about-bio-text">
+          My strongest engineering background is in <strong>Python backend development</strong> — designing REST APIs, real-time WebSocket services, JWT authentication, and relational databases with <strong>Django</strong>, <strong>DRF</strong>, <strong>FastAPI</strong>, and <strong>Flask</strong>, alongside cross-platform <strong>Flutter</strong> mobile apps connected to Python servers.
+        </p>
+        <p class="about-bio-text">
+          I have completed the three courses of <strong>Andrew Ng's Machine Learning Specialization</strong> on Coursera and continue building deeper foundations in Deep Learning, NLP, Algorithms, and Mathematics for ML.
+        </p>
+
+        <div class="mt-4 d-flex flex-wrap gap-3">
+          <a href="{{ url_for('about') }}" class="btn-port-primary">
+            <span>Full Technical Profile</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="btn-port-glass">
+            <i class="fab fa-github" aria-hidden="true"></i>
+            <span>GitHub Profile</span>
+          </a>
         </div>
       </div>
 
-      <!-- Right Column: Skills Progress Bars Card -->
       <div class="col-lg-6">
-        <div class="skills-card-shell reveal" data-reveal style="transition-delay: 0.15s;">
-          <div class="skills-group-title">
-            <i class="fas fa-terminal text-primary"></i>
-            <span>Core Technical Proficiency</span>
-          </div>
-
-          <!-- Python 90% -->
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Python</span>
-              <span class="skill-percent">90%</span>
-            </div>
-            <div class="skill-track">
-              <div class="skill-progress-fill" data-progress="90%"></div>
+        <div class="row g-3">
+          <div class="col-sm-6" data-reveal>
+            <div class="domain-mini-card">
+              <div class="pillar-icon-box tone-violet" aria-hidden="true">
+                <i class="fas fa-server"></i>
+              </div>
+              <h3 class="domain-mini-title">Backend Architecture</h3>
+              <p class="domain-mini-desc">
+                Django, DRF, FastAPI, Flask, Django Channels, WebSockets, JWT auth, PostgreSQL &amp; MySQL.
+              </p>
             </div>
           </div>
 
-          <!-- Flask 85% -->
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Flask</span>
-              <span class="skill-percent">85%</span>
-            </div>
-            <div class="skill-track">
-              <div class="skill-progress-fill" data-progress="85%"></div>
-            </div>
-          </div>
-
-          <!-- Django 80% -->
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">Django</span>
-              <span class="skill-percent">80%</span>
-            </div>
-            <div class="skill-track">
-              <div class="skill-progress-fill" data-progress="80%"></div>
+          <div class="col-sm-6" data-reveal>
+            <div class="domain-mini-card">
+              <div class="pillar-icon-box tone-cyan" aria-hidden="true">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h3 class="domain-mini-title">AI, ML &amp; Deep Learning</h3>
+              <p class="domain-mini-desc">
+                Neural networks, backpropagation, CNNs, XGBoost, TensorFlow, NumPy, Pandas &amp; intro NLP.
+              </p>
             </div>
           </div>
 
-          <!-- JavaScript 70% -->
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">JavaScript</span>
-              <span class="skill-percent">70%</span>
-            </div>
-            <div class="skill-track">
-              <div class="skill-progress-fill skill-fill-cyan" data-progress="70%"></div>
+          <div class="col-sm-6" data-reveal>
+            <div class="domain-mini-card">
+              <div class="pillar-icon-box tone-emerald" aria-hidden="true">
+                <i class="fas fa-mobile-screen-button"></i>
+              </div>
+              <h3 class="domain-mini-title">Flutter &amp; Frontend</h3>
+              <p class="domain-mini-desc">
+                Flutter &amp; Dart (Provider, MultiProvider, REST integration), React, HTML, CSS &amp; Bootstrap.
+              </p>
             </div>
           </div>
 
-          <!-- PostgreSQL & SQL 82% -->
-          <div class="skill-item">
-            <div class="skill-meta">
-              <span class="skill-name">PostgreSQL &amp; SQLAlchemy</span>
-              <span class="skill-percent">82%</span>
-            </div>
-            <div class="skill-track">
-              <div class="skill-progress-fill skill-fill-cyan" data-progress="82%"></div>
+          <div class="col-sm-6" data-reveal>
+            <div class="domain-mini-card">
+              <div class="pillar-icon-box tone-blue" aria-hidden="true">
+                <i class="fas fa-square-root-variable"></i>
+              </div>
+              <h3 class="domain-mini-title">Algorithms &amp; Math</h3>
+              <p class="domain-mini-desc">
+                A* Search, Genetic Algorithms, Backtracking, Linear Algebra, Calculus, Probability &amp; Hyperplanes.
+              </p>
             </div>
           </div>
         </div>
@@ -1518,242 +1421,166 @@
      ======================================================================== -->
 <section class="projects-section" id="projects">
   <div class="container px-4 px-lg-5">
-    <div class="text-center mb-5 reveal" data-reveal>
+    <div class="text-center mb-5" data-reveal>
       <div class="section-tag-pill">
         <span class="section-tag-line" aria-hidden="true"></span>
-        <span class="section-tag-text">My Work</span>
+        <span class="section-tag-text">Selected Work</span>
         <span class="section-tag-line" aria-hidden="true"></span>
       </div>
-      <h2 class="section-heading-lg">Featured Projects</h2>
+      <h2 class="section-heading-lg">Featured Engineering Projects</h2>
       <p class="section-subtitle-text mx-auto">
-        Things I have built that I am proud of.
+        Real-world applications spanning real-time chat backends, Django web portals, e-library platforms, and Flutter clients.
       </p>
     </div>
 
     <div class="row g-4">
-      <!-- Project 1: School Project -->
+      {% for project in featured_projects %}
       <div class="col-md-6 col-lg-4 d-flex">
-        <article class="project-card-glass w-100 reveal" data-reveal>
-          <div class="project-banner-header banner-grad-1">
-            <span class="project-watermark-num">01</span>
+        <article class="project-card-glass w-100" data-reveal>
+          <div class="project-banner-header {{ project.gradient }}">
+            <span class="project-cat-badge">{{ project.category_label }}</span>
+            {% if project.stars > 0 %}
+            <span class="project-star-badge" title="GitHub Stars">
+              <i class="fas fa-star" aria-hidden="true"></i> {{ project.stars }}
+            </span>
+            {% endif %}
+            <span class="project-watermark-num" aria-hidden="true">{{ project.number }}</span>
           </div>
-          <div class="project-card-body">
-            <h3 class="project-title">School Project</h3>
-            <p class="project-desc">
-              A student management system for schools with registration, grading, and attendance tracking.
-            </p>
-            <div class="project-tech-tags">
-              <span class="project-tech-tag">JavaScript</span>
-              <span class="project-tech-tag">Node.js</span>
-              <span class="project-tech-tag">Express</span>
-              <span class="project-tech-tag">MongoDB</span>
-            </div>
-            <div class="project-links-strip">
-              <a href="https://github.com/engineerhashimi9/schoolproject" target="_blank" rel="noopener noreferrer" class="project-link-item">
-                <i class="fab fa-github"></i>
-                <span>Code</span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
 
-      <!-- Project 2: Electric Library -->
-      <div class="col-md-6 col-lg-4 d-flex">
-        <article class="project-card-glass w-100 reveal" data-reveal style="transition-delay: 0.1s;">
-          <div class="project-banner-header banner-grad-2">
-            <span class="project-star-badge"><i class="fas fa-star"></i> 2</span>
-            <span class="project-watermark-num">02</span>
-          </div>
           <div class="project-card-body">
-            <h3 class="project-title">Electric Library</h3>
-            <p class="project-desc">
-              A digital library application for browsing, searching and managing electronic books.
-            </p>
-            <div class="project-tech-tags">
-              <span class="project-tech-tag">JavaScript</span>
-              <span class="project-tech-tag">Node.js</span>
-              <span class="project-tech-tag">Express</span>
-              <span class="project-tech-tag">MongoDB</span>
-            </div>
-            <div class="project-links-strip">
-              <a href="https://github.com/engineerhashimi9/electric-library" target="_blank" rel="noopener noreferrer" class="project-link-item">
-                <i class="fab fa-github"></i>
-                <span>Code</span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-desc">{{ project.summary }}</p>
 
-      <!-- Project 3: Hashimi Blog -->
-      <div class="col-md-6 col-lg-4 d-flex">
-        <article class="project-card-glass w-100 reveal" data-reveal style="transition-delay: 0.2s;">
-          <div class="project-banner-header banner-grad-3">
-            <span class="project-star-badge"><i class="fas fa-star"></i> 1</span>
-            <span class="project-watermark-num">03</span>
-          </div>
-          <div class="project-card-body">
-            <h3 class="project-title">Hashimi Blog</h3>
-            <p class="project-desc">
-              A full-featured blog platform with user auth, comments, rich text editor, and dark/light themes.
-            </p>
             <div class="project-tech-tags">
-              <span class="project-tech-tag">Python</span>
-              <span class="project-tech-tag">Flask</span>
-              <span class="project-tech-tag">PostgreSQL</span>
-              <span class="project-tech-tag">Bootstrap</span>
+              {% for tag in project.tech[:6] %}
+              <span class="project-tech-tag">{{ tag }}</span>
+              {% endfor %}
             </div>
-            <div class="project-links-strip">
-              <a href="https://github.com/engineerhashimi9/my-blog" target="_blank" rel="noopener noreferrer" class="project-link-item">
-                <i class="fab fa-github"></i>
-                <span>Code</span>
-              </a>
-              <a href="https://hashimi-blog.vercel.app" target="_blank" rel="noopener noreferrer" class="project-link-item">
-                <i class="fas fa-external-link-alt"></i>
-                <span>Live Demo</span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
 
-      <!-- Project 4: E-Commerce Website -->
-      <div class="col-md-6 col-lg-4 d-flex">
-        <article class="project-card-glass w-100 reveal" data-reveal>
-          <div class="project-banner-header banner-grad-4">
-            <span class="project-watermark-num">04</span>
-          </div>
-          <div class="project-card-body">
-            <h3 class="project-title">E-Commerce Website</h3>
-            <p class="project-desc">
-              A mini e-commerce platform with product listings, shopping cart, and order management.
-            </p>
-            <div class="project-tech-tags">
-              <span class="project-tech-tag">Python</span>
-              <span class="project-tech-tag">Flask</span>
-              <span class="project-tech-tag">SQLAlchemy</span>
-            </div>
             <div class="project-links-strip">
-              <a href="https://github.com/engineerhashimi9/E-Commerce-website" target="_blank" rel="noopener noreferrer" class="project-link-item">
-                <i class="fab fa-github"></i>
-                <span>Code</span>
-              </a>
+              {% if project.links %}
+                {% for link in project.links %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="project-link-item">
+                  <i class="{{ link.icon }}" aria-hidden="true"></i>
+                  <span>{{ link.label }}</span>
+                </a>
+                {% endfor %}
+              {% else %}
+                <span class="project-private-note">
+                  <i class="fas fa-layer-group" aria-hidden="true"></i> Documented Engineering Project
+                </span>
+              {% endif %}
             </div>
           </div>
         </article>
       </div>
-
-      <!-- Project 5: Password Manager -->
-      <div class="col-md-6 col-lg-4 d-flex">
-        <article class="project-card-glass w-100 reveal" data-reveal style="transition-delay: 0.1s;">
-          <div class="project-banner-header banner-grad-5">
-            <span class="project-watermark-num">05</span>
-          </div>
-          <div class="project-card-body">
-            <h3 class="project-title">Password Manager</h3>
-            <p class="project-desc">
-              A secure password manager desktop app for generating and storing passwords locally.
-            </p>
-            <div class="project-tech-tags">
-              <span class="project-tech-tag">Python</span>
-              <span class="project-tech-tag">Tkinter</span>
-              <span class="project-tech-tag">JSON</span>
-            </div>
-            <div class="project-links-strip">
-              <a href="https://github.com/engineerhashimi9/password-manager-" target="_blank" rel="noopener noreferrer" class="project-link-item">
-                <i class="fab fa-github"></i>
-                <span>Code</span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Project 6: BMI Calculator -->
-      <div class="col-md-6 col-lg-4 d-flex">
-        <article class="project-card-glass w-100 reveal" data-reveal style="transition-delay: 0.2s;">
-          <div class="project-banner-header banner-grad-6">
-            <span class="project-watermark-num">06</span>
-          </div>
-          <div class="project-card-body">
-            <h3 class="project-title">BMI Calculator</h3>
-            <p class="project-desc">
-              A health-focused BMI calculator built with Flutter for cross-platform mobile use.
-            </p>
-            <div class="project-tech-tags">
-              <span class="project-tech-tag">Flutter</span>
-              <span class="project-tech-tag">Dart</span>
-              <span class="project-tech-tag">HTML</span>
-            </div>
-            <div class="project-links-strip">
-              <a href="https://github.com/engineerhashimi9/BMI-Calculator" target="_blank" rel="noopener noreferrer" class="project-link-item">
-                <i class="fab fa-github"></i>
-                <span>Code</span>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
+      {% endfor %}
     </div>
 
-    <!-- View All Projects Button -->
-    <div class="text-center mt-5 reveal" data-reveal>
-      <a href="https://github.com/engineerhashimi9/" target="_blank" rel="noopener noreferrer" class="btn-all-projects">
-        <i class="fab fa-github"></i>
-        <span>View All Projects</span>
-        <i class="fas fa-arrow-right"></i>
+    <div class="text-center mt-5 d-flex justify-content-center gap-3 flex-wrap" data-reveal>
+      <a href="{{ url_for('projects') }}" class="btn-all-projects">
+        <i class="fas fa-grid-2" aria-hidden="true"></i>
+        <span>View All {{ total_projects }} Projects</span>
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
+      <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="btn-port-glass">
+        <i class="fab fa-github" aria-hidden="true"></i>
+        <span>Browse GitHub</span>
       </a>
     </div>
   </div>
 </section>
 
 <!-- ========================================================================
-     5. LATEST BLOG POSTS SECTION
+     5. TECHNICAL SKILLS OVERVIEW SECTION
      ======================================================================== -->
-<section class="blog-posts-section" id="blog">
+<section class="skills-section" id="skills">
   <div class="container px-4 px-lg-5">
-
-    <!-- Section Header -->
-    <div class="text-center mb-5 reveal" data-reveal>
+    <div class="text-center mb-5" data-reveal>
       <div class="section-tag-pill">
         <span class="section-tag-line" aria-hidden="true"></span>
-        <span class="section-tag-text">Writing &amp; Articles</span>
+        <span class="section-tag-text">Capabilities</span>
         <span class="section-tag-line" aria-hidden="true"></span>
       </div>
-      <h2 class="section-heading-lg">Latest Blog Posts</h2>
+      <h2 class="section-heading-lg">Technical Skills &amp; Stack</h2>
       <p class="section-subtitle-text mx-auto">
-        Technical articles, architecture guides, and thoughts on modern software development.
+        Structured overview of my backend engineering stack, AI/ML study topics, mobile tooling, and development environment.
       </p>
     </div>
 
-    <!-- Admin / Author Action Bar -->
+    <div class="row g-4">
+      {% for group in skill_groups %}
+      <div class="col-12 col-lg-6 d-flex">
+        <div class="skill-group-card w-100" data-reveal>
+          <div class="skill-group-header">
+            <div class="pillar-icon-box tone-{{ group.tone }}" aria-hidden="true">
+              <i class="{{ group.icon }}"></i>
+            </div>
+            <div>
+              <h3 class="skill-group-title">{{ group.title }}</h3>
+              <p class="skill-group-sub">{{ group.subtitle }}</p>
+            </div>
+          </div>
+
+          <div class="skill-row-list">
+            {% for item in group["items"][:5] %}
+            <div class="skill-row-item">
+              <span class="skill-row-name">{{ item.name }}</span>
+              <span class="skill-row-meta">{{ item.meta }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     6. LATEST BLOG ARTICLES SECTION
+     ======================================================================== -->
+<section class="blog-posts-section" id="blog">
+  <div class="container px-4 px-lg-5">
+    <div class="text-center mb-5" data-reveal>
+      <div class="section-tag-pill">
+        <span class="section-tag-line" aria-hidden="true"></span>
+        <span class="section-tag-text">Writing &amp; Notes</span>
+        <span class="section-tag-line" aria-hidden="true"></span>
+      </div>
+      <h2 class="section-heading-lg">Latest Articles</h2>
+      <p class="section-subtitle-text mx-auto">
+        Notes on software engineering, Python backend architecture, and my journey toward AI Engineering.
+      </p>
+    </div>
+
     {% if current_user.is_authenticated and current_user.is_author == 1 %}
-    <div class="admin-bar-glass reveal" data-reveal>
+    <div class="admin-bar-glass" data-reveal>
       <div class="d-flex align-items-center gap-2">
-        <i class="fas fa-shield-alt text-primary fa-lg"></i>
+        <i class="fas fa-shield-alt text-primary fa-lg" aria-hidden="true"></i>
         <span class="fw-semibold">Author Dashboard &bull; Welcome back, {{ current_user.name }}</span>
       </div>
       <a class="btn btn-primary" href="{{ url_for('add_new_post') }}">
-        <i class="fas fa-plus me-1"></i> Create New Post
+        <i class="fas fa-plus me-1" aria-hidden="true"></i> Create New Post
       </a>
     </div>
     {% endif %}
 
-    {% if all_posts %}
-    {% set featured = all_posts[0] %}
+    {% set posts_list = all_posts|list %}
+    {% if posts_list %}
+    {% set featured = posts_list[0] %}
 
     <!-- Featured Post -->
     <div class="row justify-content-center">
       <div class="col-xl-11">
-        <article class="featured-post-card reveal" data-reveal>
+        <article class="featured-post-card" data-reveal>
           <div class="featured-img-frame">
             <div class="featured-img-bg" style="background-image: url('{{ featured.img_url }}');"></div>
             <div class="featured-img-tint"></div>
           </div>
           <div class="featured-content-side">
             <span class="featured-pill-badge">
-              <i class="fas fa-bolt me-1"></i> Latest Story
+              <i class="fas fa-bolt" aria-hidden="true"></i> Latest Story
             </span>
             <h3 class="featured-article-title">
               <a href="{{ url_for('show_post', post_id=featured.id) }}">{{ featured.title }}</a>
@@ -1762,21 +1589,20 @@
 
             <div class="blog-meta-footer mb-4">
               <span>By <span class="author-badge-text">{{ featured.author.name }}</span> &bull; {{ featured.date }}</span>
-              <span><i class="far fa-eye me-1 text-cyan"></i> {{ featured.views }} Views</span>
+              <span><i class="far fa-eye me-1 text-accent" aria-hidden="true"></i> {{ featured.views or 0 }} Views</span>
             </div>
 
             <div class="d-flex align-items-center flex-wrap gap-3">
               <a class="btn btn-primary" href="{{ url_for('show_post', post_id=featured.id) }}">
-                Read full article <i class="fas fa-arrow-right ms-2"></i>
+                Read full article <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
               </a>
               {% if current_user.is_authenticated and current_user.is_admin == 1 %}
               <a
                 class="btn btn-outline-danger btn-sm"
                 href="{{ url_for('delete_post', post_id=featured.id) }}"
                 onclick="return confirm('Are you sure you want to delete this featured post?');"
-                title="Delete post"
               >
-                <i class="fas fa-trash-alt me-1"></i> Delete
+                <i class="fas fa-trash-alt me-1" aria-hidden="true"></i> Delete
               </a>
               {% endif %}
             </div>
@@ -1785,20 +1611,19 @@
       </div>
     </div>
 
-    <!-- Remaining Posts Grid -->
-    {% if all_posts|list|length > 1 %}
+    {% if posts_list|length > 1 %}
     <div class="row g-4 justify-content-center">
-      {% for post in all_posts[1:] %}
+      {% for post in posts_list[1:4] %}
       <div class="col-md-6 col-lg-4 d-flex">
-        <article class="blog-grid-card w-100 reveal" data-reveal>
+        <article class="blog-grid-card w-100" data-reveal>
           <a href="{{ url_for('show_post', post_id=post.id) }}" class="blog-card-media" aria-label="{{ post.title }}">
             <div class="blog-card-img" style="background-image: url('{{ post.img_url }}');"></div>
             <div class="blog-card-overlay"></div>
           </a>
           <div class="blog-card-body">
             <div class="d-flex align-items-center justify-content-between mb-2">
-              <span class="blog-card-tag"><i class="fas fa-code me-1"></i> Tech</span>
-              <small class="text-muted"><i class="far fa-eye me-1"></i>{{ post.views }}</small>
+              <span class="blog-card-tag"><i class="fas fa-code me-1" aria-hidden="true"></i> Article</span>
+              <small class="text-muted"><i class="far fa-eye me-1" aria-hidden="true"></i>{{ post.views or 0 }}</small>
             </div>
             <h4 class="blog-card-title">
               <a href="{{ url_for('show_post', post_id=post.id) }}">{{ post.title }}</a>
@@ -1809,7 +1634,7 @@
                 <span class="author-badge-text">{{ post.author.name }}</span> &bull; {{ post.date }}
               </span>
               <a class="btn-read" href="{{ url_for('show_post', post_id=post.id) }}">
-                Read <i class="fas fa-arrow-right"></i>
+                Read <i class="fas fa-arrow-right" aria-hidden="true"></i>
               </a>
             </div>
             {% if current_user.is_authenticated and current_user.is_admin == 1 %}
@@ -1819,7 +1644,7 @@
                 href="{{ url_for('delete_post', post_id=post.id) }}"
                 onclick="return confirm('Are you sure you want to delete this post?');"
               >
-                <i class="fas fa-trash-alt me-1"></i> Delete post
+                <i class="fas fa-trash-alt me-1" aria-hidden="true"></i> Delete post
               </a>
             </div>
             {% endif %}
@@ -1830,60 +1655,66 @@
     </div>
     {% endif %}
 
+    <div class="text-center mt-5" data-reveal>
+      <a href="{{ url_for('blog') }}" class="btn-all-projects">
+        <i class="fas fa-book-open" aria-hidden="true"></i>
+        <span>Browse All Articles ({{ posts_list|length }})</span>
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+
     {% else %}
-    <!-- Empty State -->
-    <div class="row justify-content-center py-5">
+    <div class="row justify-content-center py-4">
       <div class="col-lg-8">
-        <div class="blog-empty-glass reveal" data-reveal>
-          <i class="fas fa-feather-alt fa-3x text-primary mb-3"></i>
-          <h3 class="h4 mb-2">No Posts Yet</h3>
+        <div class="blog-empty-glass" data-reveal>
+          <i class="fas fa-feather-alt fa-3x text-primary mb-3" aria-hidden="true"></i>
+          <h3 class="h4 mb-2">No Articles Published Yet</h3>
           <p class="text-muted mb-4">
-            New insights, engineering guides, and thoughts are currently in the works. Check back soon!
+            Technical guides and reflections on Python, software architecture, and AI will appear here soon.
           </p>
           {% if current_user.is_authenticated and current_user.is_author == 1 %}
           <a class="btn btn-primary" href="{{ url_for('add_new_post') }}">
-            <i class="fas fa-plus me-1"></i> Write the first post
+            <i class="fas fa-plus me-1" aria-hidden="true"></i> Write the first post
           </a>
           {% endif %}
         </div>
       </div>
     </div>
     {% endif %}
-
   </div>
 </section>
 
 <!-- ========================================================================
-     6. CTA SECTION
+     7. COLLABORATION CTA SECTION
      ======================================================================== -->
 <section class="cta-section">
   <div class="container px-4 px-lg-5">
     <div class="row justify-content-center">
       <div class="col-xl-9 col-lg-10">
-        <div class="cta-glass-card reveal" data-reveal>
+        <div class="cta-glass-card" data-reveal>
           <div class="cta-top-glow-bar" aria-hidden="true"></div>
 
           <div class="section-tag-pill justify-content-center">
             <span class="section-tag-line" aria-hidden="true"></span>
-            <span class="section-tag-text">Open to Opportunities</span>
+            <span class="section-tag-text">Collaborate</span>
             <span class="section-tag-line" aria-hidden="true"></span>
           </div>
 
           <h2 class="cta-headline">
-            Let's Build Something <span class="text-gradient">Amazing</span>
+            Interested in Building <span class="text-gradient">Intelligent Software?</span>
           </h2>
 
           <p class="cta-desc">
-            I am currently available for freelance projects, full-time positions, or interesting software collaborations. Let's talk!
+            I enjoy collaborating with small teams and fellow engineers—especially on Python backends, Flutter apps, educational technology, and practical AI products.
           </p>
 
           <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap">
             <a href="{{ url_for('contact') }}" class="btn-port-primary">
-              <i class="far fa-envelope"></i>
-              <span>Get In Touch</span>
+              <i class="far fa-envelope" aria-hidden="true"></i>
+              <span>Get in Touch</span>
             </a>
-            <a href="https://github.com/engineerhashimi9/" target="_blank" rel="noopener noreferrer" class="btn-port-glass">
-              <i class="fab fa-github"></i>
+            <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="btn-port-glass">
+              <i class="fab fa-github" aria-hidden="true"></i>
               <span>View GitHub</span>
             </a>
           </div>
@@ -1892,106 +1723,5 @@
     </div>
   </div>
 </section>
-
-<!-- ========================================================================
-     Interactive Scripts (Stat Counter, Skill Bars, Scroll Reveal)
-     ======================================================================== -->
-<script>
-  (function () {
-    // 1. Scroll Reveal Observer
-    const reveals = document.querySelectorAll("[data-reveal]");
-    if (reveals.length) {
-      if ("IntersectionObserver" in window) {
-        const revealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                revealObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12 }
-        );
-        reveals.forEach((el) => revealObserver.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add("is-visible"));
-      }
-    }
-
-    // 2. Animated Numerical Counters
-    const counters = document.querySelectorAll(".stat-counter");
-    if (counters.length) {
-      function animateCounter(el) {
-        const target = parseInt(el.getAttribute("data-target"), 10);
-        const suffix = el.getAttribute("data-suffix") || "";
-        const duration = 1600;
-        const start = performance.now();
-
-        function update(now) {
-          const elapsed = now - start;
-          const progress = Math.min(elapsed / duration, 1);
-          // Ease-out cubic
-          const easeProgress = 1 - Math.pow(1 - progress, 3);
-          const current = Math.floor(easeProgress * target);
-
-          el.textContent = current + suffix;
-
-          if (progress < 1) {
-            requestAnimationFrame(update);
-          } else {
-            el.textContent = target + suffix;
-          }
-        }
-
-        requestAnimationFrame(update);
-      }
-
-      if ("IntersectionObserver" in window) {
-        const counterObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                counterObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.4 }
-        );
-        counters.forEach((el) => counterObserver.observe(el));
-      } else {
-        counters.forEach((el) => animateCounter(el));
-      }
-    }
-
-    // 3. Skill Bars Animation
-    const skillBars = document.querySelectorAll(".skill-progress-fill");
-    if (skillBars.length) {
-      if ("IntersectionObserver" in window) {
-        const skillObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const targetWidth = entry.target.getAttribute("data-progress");
-                if (targetWidth) {
-                  entry.target.style.width = targetWidth;
-                }
-                skillObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.25 }
-        );
-        skillBars.forEach((bar) => skillObserver.observe(bar));
-      } else {
-        skillBars.forEach((bar) => {
-          const targetWidth = bar.getAttribute("data-progress");
-          if (targetWidth) bar.style.width = targetWidth;
-        });
-      }
-    }
-  })();
-</script>
 
 {% include "footer.html" %}

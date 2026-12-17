@@ -1,21 +1,17 @@
+{% set page_title = "Contact | " ~ profile.name %}
+{% set page_description = "Get in touch with Sayed Mohammad Hashimi for AI engineering, Python backend (Django/FastAPI/Flask), or Flutter collaborations." %}
 {% include "header.html" %}
 
 <style>
-  /* ==========================================================================
-     Hashimi Portfolio — Contact Page (abdulkhalil.vercel.app aesthetic)
-     Theme: Obsidian Depth, Glassmorphism, Neon Violet / Cyan Accents
-     ========================================================================== */
-
   .contact-wrapper {
     position: relative;
     min-height: 85vh;
-    padding: 7rem 1.5rem 5rem;
+    padding: 7.5rem 1.25rem 5rem;
     overflow: hidden;
     background-color: var(--hb-bg, #050510);
     color: var(--hb-text, #f8fafc);
   }
 
-  /* Floating Ambient Glow Orbs */
   .contact-ambient {
     position: absolute;
     inset: 0;
@@ -27,18 +23,17 @@
   .ambient-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.35;
-    will-change: transform;
+    filter: blur(110px);
+    opacity: 0.3;
     animation: orbFloat 22s ease-in-out infinite alternate;
   }
 
   .ambient-orb-1 {
     top: -5%;
     right: 5%;
-    width: 480px;
-    height: 480px;
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.45) 0%, rgba(124, 58, 237, 0) 70%);
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.45) 0%, transparent 70%);
   }
 
   .ambient-orb-2 {
@@ -46,144 +41,112 @@
     left: -5%;
     width: 420px;
     height: 420px;
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.35) 0%, rgba(6, 182, 212, 0) 70%);
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.35) 0%, transparent 70%);
     animation-delay: -7s;
-  }
-
-  .ambient-orb-3 {
-    top: 45%;
-    left: 40%;
-    width: 320px;
-    height: 320px;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(139, 92, 246, 0) 70%);
-    animation-delay: -14s;
   }
 
   @keyframes orbFloat {
     0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(35px, -30px) scale(1.08); }
-    100% { transform: translate(-30px, 25px) scale(0.94); }
+    100% { transform: translate(-25px, 20px) scale(0.95); }
   }
 
-  /* Container */
   .contact-container {
     position: relative;
     z-index: 1;
-    max-width: 1180px;
+    max-width: 1160px;
     margin: 0 auto;
   }
 
-  /* Hero Section */
   .contact-hero {
     text-align: center;
     max-width: 720px;
-    margin: 0 auto 3.5rem;
+    margin: 0 auto 3.25rem;
   }
 
-  /* Section Tag Pill (abdulkhalil.vercel.app signature pattern) */
   .section-tag-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 1.25rem;
-    padding: 0.35rem 1rem;
-    border-radius: 9999px;
-    background: rgba(124, 58, 237, 0.1);
-    border: 1px solid rgba(124, 58, 237, 0.28);
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
+    margin-bottom: 1rem;
   }
 
-  .section-tag-pill .pill-line {
+  .section-tag-line {
     display: inline-block;
-    width: 1.5rem;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #7c3aed);
+    width: 24px;
+    height: 2px;
+    background: #7c3aed;
+    border-radius: 2px;
   }
 
-  .section-tag-pill .pill-line--right {
-    background: linear-gradient(90deg, #7c3aed, transparent);
-  }
-
-  .section-tag-pill .pill-text {
-    font-size: 0.75rem;
+  .section-tag-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     color: #a78bfa;
   }
 
+  html.theme-light .section-tag-text {
+    color: #6d28d9;
+  }
+
   .contact-hero__title {
-    font-family: var(--hb-font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-    font-size: clamp(2.35rem, 5vw, 3.5rem);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(2.25rem, 5vw, 3.4rem);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.03em;
     margin-bottom: 1rem;
-    color: var(--hb-text, #f8fafc);
   }
 
   .gradient-heading {
-    background: linear-gradient(135deg, #ffffff 25%, #a78bfa 65%, #06b6d4 100%);
+    background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 65%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    display: inline-block;
+  }
+
+  html.theme-light .gradient-heading {
+    background: linear-gradient(135deg, #6d28d9 0%, #0891b2 70%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .contact-hero__subtitle {
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     line-height: 1.7;
     color: var(--hb-muted, #94a3b8);
-    margin: 0 auto 1.5rem;
+    margin: 0 auto 1.4rem;
     max-width: 620px;
   }
 
   .contact-status-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     font-size: 0.8rem;
     font-weight: 600;
-    padding: 0.35rem 0.9rem;
+    padding: 0.38rem 0.95rem;
     border-radius: 9999px;
     background: rgba(16, 185, 129, 0.1);
     border: 1px solid rgba(16, 185, 129, 0.3);
     color: #34d399;
   }
 
-  .status-ping {
-    position: relative;
-    display: inline-flex;
-    width: 8px;
-    height: 8px;
-  }
-
-  .status-ping__circle {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background-color: #10b981;
-    opacity: 0.75;
-    animation: pingAnimation 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  html.theme-light .contact-status-badge {
+    color: #059669;
   }
 
   .status-ping__dot {
-    position: relative;
-    display: inline-block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
     background-color: #10b981;
+    box-shadow: 0 0 8px #10b981;
   }
 
-  @keyframes pingAnimation {
-    75%, 100% {
-      transform: scale(2.2);
-      opacity: 0;
-    }
-  }
-
-  /* Two-Column Grid */
   .contact-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -194,122 +157,62 @@
   @media (min-width: 992px) {
     .contact-grid {
       grid-template-columns: 1fr 1.35fr;
-      gap: 2.5rem;
     }
   }
 
-  /* Left Column — Contact Info */
   .contact-info-col {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
-  .contact-info-intro {
-    padding: 0.25rem 0.5rem 0.5rem;
-  }
-
-  .contact-info-intro__title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    color: var(--hb-text, #f8fafc);
-  }
-
-  .contact-info-intro__desc {
-    font-size: 0.95rem;
-    line-height: 1.65;
-    color: var(--hb-muted, #94a3b8);
-    margin: 0;
-  }
-
-  /* Contact Cards Stack */
   .contact-cards-stack {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.95rem;
   }
 
   .contact-glass-card {
     position: relative;
     border-radius: 1.125rem;
-    background: rgba(18, 18, 38, 0.65);
+    background: rgba(18, 18, 38, 0.68);
     border: 1px solid rgba(148, 163, 184, 0.12);
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    overflow: hidden;
-    padding: 1.25rem 1.35rem;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    padding: 1.2rem 1.3rem;
+    transition: all 0.25s ease;
     text-decoration: none;
     color: inherit;
     display: block;
   }
 
-  .contact-glass-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
-    pointer-events: none;
-  }
-
   a.contact-glass-card:hover {
     border-color: rgba(124, 58, 237, 0.45);
-    background: rgba(26, 26, 54, 0.85);
+    background: rgba(26, 26, 54, 0.88);
     transform: translateY(-3px);
-    box-shadow: 0 12px 30px -10px rgba(124, 58, 237, 0.28);
     color: inherit;
   }
 
   .card-inner {
     display: flex;
     align-items: center;
-    gap: 1.15rem;
+    gap: 1.1rem;
   }
 
   .card-icon-box {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 0.875rem;
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: 0.85rem;
     flex-shrink: 0;
-    font-size: 1.15rem;
-    transition: transform 0.25s ease;
+    font-size: 1.1rem;
   }
 
-  a.contact-glass-card:hover .card-icon-box {
-    transform: scale(1.08);
-  }
-
-  /* Icon Color Variants */
-  .icon-violet {
-    background: rgba(124, 58, 237, 0.15);
-    border: 1px solid rgba(124, 58, 237, 0.3);
-    color: #a78bfa;
-  }
-
-  .icon-cyan {
-    background: rgba(6, 182, 212, 0.15);
-    border: 1px solid rgba(6, 182, 212, 0.3);
-    color: #22d3ee;
-  }
-
-  .icon-blue {
-    background: rgba(59, 130, 246, 0.15);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    color: #60a5fa;
-  }
-
-  .icon-emerald {
-    background: rgba(16, 185, 129, 0.15);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    color: #34d399;
-  }
+  .icon-violet { background: rgba(124, 58, 237, 0.15); border: 1px solid rgba(124, 58, 237, 0.3); color: #a78bfa; }
+  .icon-cyan { background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.3); color: #22d3ee; }
+  .icon-blue { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); color: #60a5fa; }
+  .icon-emerald { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; }
 
   .card-content {
     flex: 1;
@@ -323,61 +226,46 @@
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--hb-muted, #94a3b8);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.15rem;
   }
 
   .card-value {
     display: block;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 600;
     color: var(--hb-text, #f8fafc);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    text-decoration: none;
   }
 
-  .card-arrow {
-    color: var(--hb-muted, #64748b);
-    font-size: 0.85rem;
-    transition: transform 0.25s ease, color 0.25s ease;
-  }
-
-  a.contact-glass-card:hover .card-arrow {
-    color: var(--hb-accent, #06b6d4);
-    transform: translateX(4px) translateY(-2px);
-  }
-
-  /* Email card copy button row */
   .email-card-actions {
     display: flex;
-    align-items: center;
     justify-content: flex-end;
     margin-top: 0.75rem;
     padding-top: 0.75rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.08);
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
   }
 
   .contact-copy-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.95rem;
+    gap: 0.45rem;
+    padding: 0.38rem 0.9rem;
     font-size: 0.78rem;
     font-weight: 600;
     border-radius: 9999px;
-    background: rgba(124, 58, 237, 0.1);
-    border: 1px solid rgba(124, 58, 237, 0.28);
+    background: rgba(124, 58, 237, 0.12);
+    border: 1px solid rgba(124, 58, 237, 0.3);
     color: #c4b5fd;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .contact-copy-btn:hover {
-    background: rgba(124, 58, 237, 0.22);
-    border-color: rgba(124, 58, 237, 0.55);
+    background: rgba(124, 58, 237, 0.24);
     color: #ffffff;
-    box-shadow: 0 0 15px rgba(124, 58, 237, 0.35);
-    transform: translateY(-1px);
   }
 
   .contact-copy-btn.is-copied {
@@ -386,14 +274,13 @@
     color: #34d399;
   }
 
-  /* Terminal Snippet Box */
   .contact-terminal-box {
     border-radius: 1.125rem;
     background: rgba(5, 5, 16, 0.85);
     border: 1px solid rgba(148, 163, 184, 0.12);
-    padding: 1.25rem 1.4rem;
-    font-family: var(--hb-font-mono, "JetBrains Mono", monospace);
-    font-size: 0.82rem;
+    padding: 1.2rem 1.35rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
     line-height: 1.7;
     margin-top: auto;
   }
@@ -402,7 +289,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid rgba(148, 163, 184, 0.1);
   }
@@ -416,35 +303,20 @@
     width: 0.55rem;
     height: 0.55rem;
     border-radius: 50%;
-    display: inline-block;
   }
 
   .terminal-dots span:nth-child(1) { background: #ef4444; }
   .terminal-dots span:nth-child(2) { background: #f59e0b; }
   .terminal-dots span:nth-child(3) { background: #10b981; }
 
-  .terminal-title {
-    font-size: 0.72rem;
-    color: var(--hb-muted, #64748b);
-    letter-spacing: 0.05em;
-  }
-
-  .tok-prompt { color: #34d399; font-weight: 600; }
-  .tok-path { color: #60a5fa; }
-  .tok-cmd { color: #f8fafc; }
-  .tok-output { color: #94a3b8; }
-  .tok-accent { color: #22d3ee; }
-
-  /* Right Column — Contact Form Container */
   .contact-form-card {
     position: relative;
     border-radius: 1.5rem;
     background: rgba(18, 18, 38, 0.72);
     border: 1px solid rgba(148, 163, 184, 0.14);
     backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     padding: 2.5rem 2rem;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -453,11 +325,10 @@
 
   @media (min-width: 768px) {
     .contact-form-card {
-      padding: 3.25rem 2.75rem;
+      padding: 3rem 2.5rem;
     }
   }
 
-  /* Gradient Accent Top Border (abdulkhalil style) */
   .contact-form-card__glow-line {
     position: absolute;
     top: 0;
@@ -465,42 +336,12 @@
     right: 0;
     height: 2px;
     background: linear-gradient(90deg, transparent, #7c3aed 30%, #06b6d4 70%, transparent);
-    pointer-events: none;
   }
 
-  .form-header {
-    margin-bottom: 2rem;
-  }
-
-  .form-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: var(--hb-accent, #06b6d4);
-    margin-bottom: 0.45rem;
-  }
-
-  .form-header__title {
-    font-size: 1.85rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
-    color: var(--hb-text, #f8fafc);
-  }
-
-  .form-header__sub {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--hb-muted, #94a3b8);
-    margin: 0;
-  }
-
-  /* Form Fields */
   .form-fields-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 
   @media (min-width: 576px) {
@@ -512,12 +353,12 @@
   .form-group {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
-    margin-bottom: 1.25rem;
+    gap: 0.4rem;
+    margin-bottom: 1.15rem;
   }
 
   .form-label {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -532,195 +373,85 @@
 
   .input-icon {
     position: absolute;
-    left: 1.15rem;
+    left: 1.1rem;
     color: var(--hb-muted, #64748b);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     pointer-events: none;
-    transition: color 0.2s ease;
     z-index: 2;
   }
 
-  .input-container:focus-within .input-icon {
-    color: var(--hb-accent, #06b6d4);
-  }
-
-  .form-control-modern {
-    width: 100%;
-    padding: 0.85rem 1.15rem 0.85rem 3rem;
-    border-radius: 0.75rem;
-    background: rgba(5, 5, 16, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    color: var(--hb-text, #f8fafc);
-    font-size: 0.95rem;
-    font-family: inherit;
-    transition: all 0.2s ease;
-    outline: none;
-  }
-
-  .form-control-modern::placeholder {
-    color: rgba(148, 163, 184, 0.45);
-  }
-
-  .form-control-modern:focus {
-    border-color: #7c3aed;
-    background: rgba(5, 5, 16, 0.9);
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22), 0 0 20px rgba(124, 58, 237, 0.25);
-  }
-
-  /* Textarea specifics */
   .textarea-container {
     align-items: flex-start;
   }
 
   .textarea-container .input-icon {
-    top: 1.1rem;
+    top: 1.05rem;
   }
 
-  .form-control-modern.textarea-modern {
-    min-height: 130px;
-    resize: vertical;
-    line-height: 1.6;
+  .form-control-modern {
+    width: 100%;
+    padding: 0.85rem 1.1rem 0.85rem 2.9rem;
+    border-radius: 0.75rem;
+    background: rgba(5, 5, 16, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    color: var(--hb-text, #f8fafc);
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  /* Submit Button */
+  .form-control-modern:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+  }
+
   .btn-submit-contact {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
     width: 100%;
-    padding: 0.95rem 2rem;
-    margin-top: 0.5rem;
+    padding: 0.92rem 1.8rem;
     border-radius: 0.75rem;
     border: 1px solid rgba(124, 58, 237, 0.5);
     background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 50%, #06b6d4 100%);
     color: #ffffff;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
-    letter-spacing: 0.02em;
     cursor: pointer;
-    box-shadow: 0 0 25px rgba(124, 58, 237, 0.4);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 25px rgba(124, 58, 237, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .btn-submit-contact:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 35px rgba(124, 58, 237, 0.65), 0 0 15px rgba(6, 182, 212, 0.4);
-    filter: brightness(1.08);
+    box-shadow: 0 0 35px rgba(124, 58, 237, 0.55);
   }
 
-  .btn-submit-contact:active {
-    transform: translateY(0);
-    scale: 0.99;
+  .contact-feedback-alert {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+    font-size: 0.88rem;
   }
 
-  .btn-submit-contact i {
-    transition: transform 0.2s ease;
-  }
-
-  .btn-submit-contact:hover i {
-    transform: translateX(3px) translateY(-2px);
-  }
-
-  .form-footer-note {
-    text-align: center;
-    margin-top: 1.25rem;
-    font-size: 0.8rem;
-    color: var(--hb-muted, #64748b);
-  }
-
-  .form-footer-note a {
-    color: var(--hb-accent, #06b6d4);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  .form-footer-note a:hover {
-    text-decoration: underline;
-  }
-
-  /* Back Link */
-  .contact-back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 2rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--hb-muted, #64748b);
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-
-  .contact-back-link:hover {
-    color: var(--hb-text, #f8fafc);
-    transform: translateX(-4px);
-  }
-
-  /* Scroll Reveal Animation Styles */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  [data-reveal].is-revealed {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ==========================================================================
-     LIGHT MODE SUPPORT — html.theme-light
-     ========================================================================== */
   html.theme-light .contact-wrapper {
     background-color: #f8fafc;
     color: #0f172a;
   }
 
-  html.theme-light .ambient-orb-1 {
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.18) 0%, rgba(124, 58, 237, 0) 70%);
-  }
-
-  html.theme-light .ambient-orb-2 {
-    background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, rgba(6, 182, 212, 0) 70%);
-  }
-
-  html.theme-light .contact-hero__title {
-    color: #0f172a;
-  }
-
-  html.theme-light .gradient-heading {
-    background: linear-gradient(135deg, #0f172a 20%, #7c3aed 70%, #0891b2 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  html.theme-light .contact-glass-card {
-    background: rgba(255, 255, 255, 0.88);
-    border-color: rgba(203, 213, 225, 0.6);
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-  }
-
-  html.theme-light a.contact-glass-card:hover {
-    background: #ffffff;
-    border-color: rgba(124, 58, 237, 0.4);
-    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.12);
+  html.theme-light .contact-glass-card,
+  html.theme-light .contact-form-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
   }
 
   html.theme-light .card-value {
     color: #0f172a;
-  }
-
-  html.theme-light .contact-info-intro__title,
-  html.theme-light .form-header__title {
-    color: #0f172a;
-  }
-
-  html.theme-light .contact-form-card {
-    background: rgba(255, 255, 255, 0.92);
-    border-color: rgba(203, 213, 225, 0.65);
-    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
   }
 
   html.theme-light .form-control-modern {
@@ -729,34 +460,23 @@
     color: #0f172a;
   }
 
-  html.theme-light .form-control-modern:focus {
-    background: #ffffff;
-    border-color: #7c3aed;
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
-  }
-
-  html.theme-light .contact-terminal-box {
-    background: #0f172a;
-    border-color: #1e293b;
-    color: #e2e8f0;
+  html.theme-light .contact-copy-btn {
+    color: #6d28d9;
   }
 </style>
 
 <div class="contact-wrapper">
-  <!-- Ambient Glow Orbs -->
   <div class="contact-ambient" aria-hidden="true">
     <div class="ambient-orb ambient-orb-1"></div>
     <div class="ambient-orb ambient-orb-2"></div>
-    <div class="ambient-orb ambient-orb-3"></div>
   </div>
 
   <div class="contact-container">
-    <!-- Hero Header -->
     <header class="contact-hero" data-reveal>
       <div class="section-tag-pill">
-        <span class="pill-line"></span>
-        <span class="pill-text">Say Hello</span>
-        <span class="pill-line pill-line--right"></span>
+        <span class="section-tag-line" aria-hidden="true"></span>
+        <span class="section-tag-text">Say Hello</span>
+        <span class="section-tag-line" aria-hidden="true"></span>
       </div>
 
       <h1 class="contact-hero__title">
@@ -764,43 +484,33 @@
       </h1>
 
       <p class="contact-hero__subtitle">
-        Have a project in mind, a question about an article, or want to explore collaboration?
-        I read every inquiry and reply promptly.
+        Interested in collaborating on AI-powered software, Python backend engineering, or Flutter apps? Send a message or connect directly.
       </p>
 
       <div class="contact-status-badge">
-        <span class="status-ping" aria-hidden="true">
-          <span class="status-ping__circle"></span>
-          <span class="status-ping__dot"></span>
-        </span>
-        <span>Available for New Projects &amp; Collaborations</span>
+        <span class="status-ping__dot" aria-hidden="true"></span>
+        <span>Open to Collaborations &amp; Small-Team Projects</span>
       </div>
     </header>
 
-    <!-- Two-Column Layout -->
     <main class="contact-grid">
-      <!-- Left Column: Contact Info Cards -->
       <aside class="contact-info-col" data-reveal>
-        <div class="contact-info-intro">
-          <h2 class="contact-info-intro__title">Let's Connect</h2>
-          <p class="contact-info-intro__desc">
-            Feel free to reach out via direct email, explore my repositories on GitHub,
-            or connect with me on LinkedIn.
+        <div>
+          <h2 class="h4 fw-bold mb-1">Direct Channels</h2>
+          <p class="text-muted small mb-0">
+            Reach out via email, inspect repositories on GitHub, or connect on LinkedIn.
           </p>
         </div>
 
         <div class="contact-cards-stack">
-          <!-- Card 1: Email (With Copy Button) -->
           <div class="contact-glass-card">
             <div class="card-inner">
               <div class="card-icon-box icon-violet" aria-hidden="true">
                 <i class="fas fa-envelope"></i>
               </div>
               <div class="card-content">
-                <span class="card-label">Email Address</span>
-                <a href="mailto:engineerhashimi9@gmail.com" class="card-value" title="Send email to engineerhashimi9@gmail.com">
-                  engineerhashimi9@gmail.com
-                </a>
+                <span class="card-label">Email</span>
+                <a href="mailto:{{ profile.email }}" class="card-value">{{ profile.email }}</a>
               </div>
             </div>
             <div class="email-card-actions">
@@ -808,7 +518,7 @@
                 class="contact-copy-btn"
                 id="copyEmailBtn"
                 type="button"
-                data-email="engineerhashimi9@gmail.com"
+                data-email="{{ profile.email }}"
                 aria-label="Copy email address"
               >
                 <i class="fas fa-copy" aria-hidden="true"></i>
@@ -817,14 +527,7 @@
             </div>
           </div>
 
-          <!-- Card 2: GitHub -->
-          <a
-            class="contact-glass-card"
-            href="https://github.com/engineerhashimi9/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Sayed Mohammad Hashimi GitHub profile"
-          >
+          <a class="contact-glass-card" href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">
             <div class="card-inner">
               <div class="card-icon-box icon-cyan" aria-hidden="true">
                 <i class="fab fa-github"></i>
@@ -833,31 +536,23 @@
                 <span class="card-label">GitHub</span>
                 <span class="card-value">@engineerhashimi9</span>
               </div>
-              <i class="fas fa-arrow-up-right-from-square card-arrow" aria-hidden="true"></i>
+              <i class="fas fa-arrow-up-right-from-square text-muted" aria-hidden="true"></i>
             </div>
           </a>
 
-          <!-- Card 3: LinkedIn -->
-          <a
-            class="contact-glass-card"
-            href="https://www.linkedin.com/in/sayed-mohammad-hashimi-218b243ba/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Sayed Mohammad Hashimi LinkedIn profile"
-          >
+          <a class="contact-glass-card" href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">
             <div class="card-inner">
               <div class="card-icon-box icon-blue" aria-hidden="true">
                 <i class="fab fa-linkedin-in"></i>
               </div>
               <div class="card-content">
                 <span class="card-label">LinkedIn</span>
-                <span class="card-value">Sayed Mohammad Hashimi</span>
+                <span class="card-value">{{ profile.name }}</span>
               </div>
-              <i class="fas fa-arrow-up-right-from-square card-arrow" aria-hidden="true"></i>
+              <i class="fas fa-arrow-up-right-from-square text-muted" aria-hidden="true"></i>
             </div>
           </a>
 
-          <!-- Card 4: Location -->
           <div class="contact-glass-card">
             <div class="card-inner">
               <div class="card-icon-box icon-emerald" aria-hidden="true">
@@ -865,59 +560,42 @@
               </div>
               <div class="card-content">
                 <span class="card-label">Location</span>
-                <span class="card-value">Kabul, Afghanistan</span>
+                <span class="card-value">{{ profile.location }}</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Terminal Snapshot (Developer aesthetic) -->
         <div class="contact-terminal-box">
           <div class="terminal-header">
             <div class="terminal-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
-            <span class="terminal-title">hashimi@dev ~ contact.sh</span>
+            <span class="text-muted small">hashimi@dev ~ profile</span>
           </div>
-          <p class="mb-1"><span class="tok-prompt">hashimi@dev</span>:<span class="tok-path">~</span>$ <span class="tok-cmd">curl -s api/status</span></p>
-          <p class="mb-1 tok-output">Status: <span class="tok-accent">Open to Software Engineering &amp; Web Dev Roles</span></p>
-          <p class="mb-0"><span class="tok-prompt">hashimi@dev</span>:<span class="tok-path">~</span>$ <span class="tok-cmd">echo $RESPONSE_TIME</span> &rarr; <span class="tok-accent">&lt; 24h</span></p>
+          <p class="mb-1 text-info">focus: AI Engineering · Python (Django / FastAPI / Flask)</p>
+          <p class="mb-0 text-muted">mobile: Flutter &amp; Dart · collaboration: small teams &amp; EdTech</p>
         </div>
       </aside>
 
-      <!-- Right Column: Contact Form -->
       <section class="contact-form-card" data-reveal aria-labelledby="formHeading">
         <div class="contact-form-card__glow-line" aria-hidden="true"></div>
 
-        <div class="form-header">
-          <p class="form-eyebrow">Direct Message</p>
-          <h2 id="formHeading" class="form-header__title">Send a Message</h2>
-          <p class="form-header__sub">
-            Fill in the details below. This will prepare your message directly via email dispatch.
+        <div class="mb-4">
+          <p class="section-tag-text mb-1">Direct Message</p>
+          <h2 id="formHeading" class="h3 fw-bold mb-1">Send a Message</h2>
+          <p class="text-muted small mb-0">
+            Prepares an email to <strong>{{ profile.email }}</strong> in your default mail client.
           </p>
         </div>
 
-        <form
-          class="contact-form"
-          id="contactForm"
-          action="mailto:engineerhashimi9@gmail.com?subject=Contact From Hashimi Blog"
-          method="post"
-          enctype="text/plain"
-        >
-          <!-- Name & Email Dual Row -->
+        <form id="contactForm" action="mailto:{{ profile.email }}" method="get">
           <div class="form-fields-grid form-fields-grid--dual">
             <div class="form-group">
               <label class="form-label" for="contact-name">Your Name</label>
               <div class="input-container">
                 <i class="fas fa-user input-icon" aria-hidden="true"></i>
-                <input
-                  type="text"
-                  id="contact-name"
-                  name="name"
-                  class="form-control-modern"
-                  placeholder="e.g. John Doe"
-                  required
-                />
+                <input type="text" id="contact-name" name="name" class="form-control-modern" placeholder="Your name" required />
               </div>
             </div>
 
@@ -925,67 +603,42 @@
               <label class="form-label" for="contact-email">Your Email</label>
               <div class="input-container">
                 <i class="fas fa-envelope input-icon" aria-hidden="true"></i>
-                <input
-                  type="email"
-                  id="contact-email"
-                  name="email"
-                  class="form-control-modern"
-                  placeholder="you@example.com"
-                  required
-                />
+                <input type="email" id="contact-email" name="email" class="form-control-modern" placeholder="you@example.com" required />
               </div>
             </div>
           </div>
 
-          <!-- Subject Row -->
           <div class="form-group">
             <label class="form-label" for="contact-subject">Subject</label>
             <div class="input-container">
               <i class="fas fa-tag input-icon" aria-hidden="true"></i>
-              <input
-                type="text"
-                id="contact-subject"
-                name="subject"
-                class="form-control-modern"
-                placeholder="Project inquiry, collaboration, question..."
-                required
-              />
+              <input type="text" id="contact-subject" name="subject" class="form-control-modern" placeholder="Collaboration, project idea, question..." required />
             </div>
           </div>
 
-          <!-- Message Row -->
           <div class="form-group">
             <label class="form-label" for="contact-message">Message</label>
             <div class="input-container textarea-container">
               <i class="fas fa-comment-dots input-icon" aria-hidden="true"></i>
-              <textarea
-                id="contact-message"
-                name="message"
-                class="form-control-modern textarea-modern"
-                rows="5"
-                placeholder="Tell me about your project, idea, or what you'd like to discuss..."
-                required
-              ></textarea>
+              <textarea id="contact-message" name="message" class="form-control-modern" rows="5" placeholder="Write your message here..." required></textarea>
             </div>
           </div>
 
-          <!-- Submit Button -->
           <button type="submit" class="btn-submit-contact">
-            <span>Send Message</span>
+            <span>Open Email Draft</span>
             <i class="fas fa-paper-plane" aria-hidden="true"></i>
           </button>
+
+          <div id="contactFormFeedback" class="contact-feedback-alert d-none" role="status"></div>
         </form>
 
-        <p class="form-footer-note">
-          Prefer your email client directly?
-          <a href="mailto:engineerhashimi9@gmail.com">engineerhashimi9@gmail.com</a>
-        </p>
-
-        <div>
-          <a class="contact-back-link" href="{{ url_for('get_all_posts') }}">
-            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-            <span>Back to all posts</span>
+        <div class="mt-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <a class="text-muted small text-decoration-none" href="{{ url_for('get_all_posts') }}">
+            <i class="fas fa-arrow-left me-1" aria-hidden="true"></i>Back to Home
           </a>
+          <span class="small text-muted">
+            Direct email: <a href="mailto:{{ profile.email }}" class="text-info text-decoration-none">{{ profile.email }}</a>
+          </span>
         </div>
       </section>
     </main>
@@ -993,57 +646,30 @@
 </div>
 
 <script>
-  // Self-contained copy button & reveal animation handler
   (function () {
-    // Copy Email Handler
-    const copyBtn = document.getElementById("copyEmailBtn");
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async () => {
-        const email = copyBtn.getAttribute("data-email") || "engineerhashimi9@gmail.com";
-        const label = copyBtn.querySelector("span");
-        const icon = copyBtn.querySelector("i");
-        const originalText = label ? label.textContent : "Copy Email";
+    const form = document.getElementById("contactForm");
+    const feedback = document.getElementById("contactFormFeedback");
+    if (!form) return;
 
-        try {
-          await navigator.clipboard.writeText(email);
-          copyBtn.classList.add("is-copied");
-          if (label) label.textContent = "Copied!";
-          if (icon) icon.className = "fas fa-check";
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("contact-name").value.trim();
+      const email = document.getElementById("contact-email").value.trim();
+      const subject = document.getElementById("contact-subject").value.trim();
+      const message = document.getElementById("contact-message").value.trim();
 
-          setTimeout(() => {
-            copyBtn.classList.remove("is-copied");
-            if (label) label.textContent = originalText;
-            if (icon) icon.className = "fas fa-copy";
-          }, 2200);
-        } catch (err) {
-          if (label) label.textContent = "Copied!";
-          setTimeout(() => {
-            if (label) label.textContent = originalText;
-          }, 2000);
-        }
-      });
-    }
+      const mailSubject = encodeURIComponent(subject || "Portfolio Contact");
+      const mailBody = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\n${message}`
+      );
+      window.location.href = `mailto:{{ profile.email }}?subject=${mailSubject}&body=${mailBody}`;
 
-    // Scroll Reveal Observer
-    const reveals = document.querySelectorAll("[data-reveal]");
-    if (reveals.length) {
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-revealed");
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-        );
-        reveals.forEach((el) => observer.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add("is-revealed"));
+      if (feedback) {
+        feedback.textContent =
+          "Opening your email client with the prepared draft. You can also copy {{ profile.email }} directly.";
+        feedback.classList.remove("d-none");
       }
-    }
+    });
   })();
 </script>
 

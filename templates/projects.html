@@ -1,0 +1,489 @@
+{% set page_title = "Projects | " ~ profile.name %}
+{% set page_description = "Major software engineering projects by Sayed Mohammad Hashimi — Django, FastAPI, Flask, React, and Flutter applications." %}
+{% include "header.html" %}
+
+<style>
+  .projects-page-wrap {
+    position: relative;
+    min-height: 85vh;
+    padding: 7.5rem 0 5rem;
+    background: var(--hb-bg, #050510);
+    color: var(--hb-text, #f8fafc);
+    overflow: hidden;
+  }
+
+  .projects-ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.24;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .projects-orb-1 {
+    width: 480px;
+    height: 480px;
+    background: #7c3aed;
+    top: -6%;
+    left: -8%;
+  }
+
+  .projects-orb-2 {
+    width: 440px;
+    height: 440px;
+    background: #06b6d4;
+    bottom: 5%;
+    right: -8%;
+  }
+
+  html.theme-light .projects-ambient-orb {
+    opacity: 0.12;
+  }
+
+  .projects-page-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .section-tag-line {
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: #7c3aed;
+    border-radius: 2px;
+  }
+
+  .section-tag-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #a78bfa;
+  }
+
+  html.theme-light .section-tag-text {
+    color: #6d28d9;
+  }
+
+  .projects-hero-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(2.15rem, 4.5vw, 3.35rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: var(--hb-text, #f8fafc);
+  }
+
+  html.theme-light .projects-hero-title {
+    color: #0f172a;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 60%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  html.theme-light .text-gradient {
+    background: linear-gradient(135deg, #6d28d9 0%, #0891b2 65%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .projects-hero-sub {
+    font-size: 1.05rem;
+    color: var(--hb-muted, #94a3b8);
+    max-width: 680px;
+    margin: 0 auto 2.25rem;
+    line-height: 1.7;
+  }
+
+  /* Filter Pills */
+  .project-filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-bottom: 3rem;
+  }
+
+  .filter-pill-btn {
+    padding: 0.55rem 1.15rem;
+    border-radius: 9999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(18, 18, 38, 0.68);
+    color: var(--hb-muted, #94a3b8);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(12px);
+  }
+
+  html.theme-light .filter-pill-btn {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(15, 23, 42, 0.1);
+    color: #475569;
+  }
+
+  .filter-pill-btn:hover {
+    border-color: rgba(124, 58, 237, 0.45);
+    color: var(--hb-text, #f8fafc);
+  }
+
+  html.theme-light .filter-pill-btn:hover {
+    color: #0f172a;
+  }
+
+  .filter-pill-btn.is-active {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    border-color: rgba(124, 58, 237, 0.6);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
+  }
+
+  /* Project Cards */
+  .project-item-col.is-hidden {
+    display: none !important;
+  }
+
+  .project-card-glass {
+    position: relative;
+    background: rgba(18, 18, 38, 0.68);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    backdrop-filter: blur(16px);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  html.theme-light .project-card-glass {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  }
+
+  .project-card-glass:hover {
+    transform: translateY(-6px);
+    border-color: rgba(124, 58, 237, 0.45);
+    box-shadow: 0 20px 40px -12px rgba(124, 58, 237, 0.22);
+  }
+
+  .project-banner-header {
+    height: 108px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1.1rem 1.35rem;
+  }
+
+  .project-watermark-num {
+    position: absolute;
+    top: 0.35rem;
+    right: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 3.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.08);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  html.theme-light .project-watermark-num {
+    color: rgba(15, 23, 42, 0.08);
+  }
+
+  .project-cat-badge {
+    position: relative;
+    z-index: 2;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.26rem 0.7rem;
+    border-radius: 9999px;
+    background: rgba(5, 5, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+  }
+
+  html.theme-light .project-cat-badge {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+  }
+
+  .project-star-badge {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.24rem 0.6rem;
+    border-radius: 9999px;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    color: #fbbf24;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  html.theme-light .project-star-badge {
+    color: #b45309;
+  }
+
+  .grad-violet-blue { background: linear-gradient(135deg, rgba(124, 58, 237, 0.28) 0%, rgba(59, 130, 246, 0.25) 100%); }
+  .grad-cyan-emerald { background: linear-gradient(135deg, rgba(6, 182, 212, 0.26) 0%, rgba(16, 185, 129, 0.25) 100%); }
+  .grad-blue-cyan { background: linear-gradient(135deg, rgba(59, 130, 246, 0.28) 0%, rgba(6, 182, 212, 0.24) 100%); }
+  .grad-emerald-violet { background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(124, 58, 237, 0.26) 100%); }
+  .grad-violet-pink { background: linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(236, 72, 153, 0.22) 100%); }
+  .grad-pink-blue { background: linear-gradient(135deg, rgba(236, 72, 153, 0.22) 0%, rgba(59, 130, 246, 0.26) 100%); }
+  .grad-cyan-blue { background: linear-gradient(135deg, rgba(6, 182, 212, 0.26) 0%, rgba(59, 130, 246, 0.26) 100%); }
+  .grad-violet-cyan { background: linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(6, 182, 212, 0.26) 100%); }
+
+  .project-card-body {
+    padding: 1.55rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .project-title {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--hb-text, #f8fafc);
+    margin-bottom: 0.65rem;
+  }
+
+  html.theme-light .project-title {
+    color: #0f172a;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--hb-muted, #94a3b8);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+  }
+
+  .project-tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tech-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.22rem 0.58rem;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    color: var(--hb-muted, #94a3b8);
+  }
+
+  html.theme-light .project-tech-tag {
+    background: rgba(15, 23, 42, 0.04);
+    border-color: rgba(15, 23, 42, 0.08);
+    color: #475569;
+  }
+
+  .project-links-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 0.95rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .project-link-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--hb-text, #f8fafc);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  html.theme-light .project-link-item {
+    color: #0f172a;
+  }
+
+  .project-link-item:hover {
+    color: #22d3ee;
+    transform: translateX(2px);
+  }
+
+  html.theme-light .project-link-item:hover {
+    color: #6d28d9;
+  }
+
+  .project-private-note {
+    font-size: 0.78rem;
+    color: var(--hb-muted, #64748b);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .github-banner-card {
+    background: rgba(18, 18, 38, 0.72);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 1.4rem;
+    padding: 2.5rem 2rem;
+    margin-top: 4rem;
+    text-align: center;
+    backdrop-filter: blur(16px);
+  }
+
+  html.theme-light .github-banner-card {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(124, 58, 237, 0.2);
+  }
+</style>
+
+<div class="projects-page-wrap">
+  <div class="projects-ambient-orb projects-orb-1" aria-hidden="true"></div>
+  <div class="projects-ambient-orb projects-orb-2" aria-hidden="true"></div>
+
+  <div class="container px-4 px-lg-5 projects-page-inner">
+    <header class="text-center mb-4" data-reveal>
+      <div class="section-tag-pill">
+        <span class="section-tag-line" aria-hidden="true"></span>
+        <span class="section-tag-text">Engineering Portfolio</span>
+        <span class="section-tag-line" aria-hidden="true"></span>
+      </div>
+      <h1 class="projects-hero-title">
+        Software <span class="text-gradient">Projects</span>
+      </h1>
+      <p class="projects-hero-sub">
+        Substantial backend, full-stack web, and mobile applications built with Python (Django, DRF, FastAPI, Flask), Flutter, React, PostgreSQL, and MySQL.
+      </p>
+    </header>
+
+    <!-- Category Filters -->
+    <div class="project-filters-bar" role="tablist" aria-label="Filter projects by category" data-reveal>
+      <button class="filter-pill-btn is-active" type="button" data-filter="all">
+        All Projects ({{ projects|length }})
+      </button>
+      <button class="filter-pill-btn" type="button" data-filter="backend">
+        Backend &amp; Django
+      </button>
+      <button class="filter-pill-btn" type="button" data-filter="mobile">
+        Mobile &amp; Real-Time
+      </button>
+      <button class="filter-pill-btn" type="button" data-filter="fullstack">
+        Full-Stack &amp; Web
+      </button>
+    </div>
+
+    <!-- Projects Grid -->
+    <div class="row g-4" id="projectsGrid">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4 d-flex project-item-col" data-category="{{ project.category }}">
+        <article class="project-card-glass w-100" data-reveal>
+          <div class="project-banner-header {{ project.gradient }}">
+            <span class="project-cat-badge">{{ project.category_label }}</span>
+            {% if project.stars > 0 %}
+            <span class="project-star-badge" title="GitHub Stars">
+              <i class="fas fa-star" aria-hidden="true"></i> {{ project.stars }}
+            </span>
+            {% endif %}
+            <span class="project-watermark-num" aria-hidden="true">{{ project.number }}</span>
+          </div>
+
+          <div class="project-card-body">
+            <h2 class="project-title">{{ project.title }}</h2>
+            <p class="project-desc">{{ project.summary }}</p>
+
+            <div class="project-tech-tags">
+              {% for tag in project.tech %}
+              <span class="project-tech-tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="project-links-strip">
+              {% if project.links %}
+                {% for link in project.links %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" class="project-link-item">
+                  <i class="{{ link.icon }}" aria-hidden="true"></i>
+                  <span>{{ link.label }}</span>
+                </a>
+                {% endfor %}
+              {% else %}
+                <span class="project-private-note">
+                  <i class="fas fa-layer-group" aria-hidden="true"></i> Documented Engineering Project
+                </span>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- GitHub Banner -->
+    <div class="github-banner-card" data-reveal>
+      <h2 class="h4 fw-bold mb-2">Explore More Code on GitHub</h2>
+      <p class="text-muted mb-4 mx-auto" style="max-width: 560px;">
+        Follow my repositories, backend experiments, and ongoing machine learning practice on GitHub.
+      </p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary px-4">
+          <i class="fab fa-github me-2" aria-hidden="true"></i>Visit @engineerhashimi9
+        </a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-light px-4">
+          <i class="far fa-envelope me-2" aria-hidden="true"></i>Discuss a Project
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const filterButtons = document.querySelectorAll(".filter-pill-btn");
+    const projectItems = document.querySelectorAll(".project-item-col");
+    if (!filterButtons.length || !projectItems.length) return;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-filter");
+        filterButtons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+
+        projectItems.forEach((item) => {
+          const cat = item.getAttribute("data-category");
+          const visible = target === "all" || cat === target;
+          item.classList.toggle("is-hidden", !visible);
+        });
+      });
+    });
+  })();
+</script>
+
+{% include "footer.html" %}

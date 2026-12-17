@@ -1,26 +1,19 @@
+{% set page_title = "About | " ~ profile.name %}
+{% set page_description = "Technical background, programming skills, AI/ML coursework, algorithms, mathematics, and development environment of Sayed Mohammad Hashimi." %}
 {% include "header.html" %}
 
 <style>
   /* ==========================================================================
-     Hashimi Portfolio — About Page Scoped Theme & Glassmorphism
-     Inspired by premium dark-themed developer portfolio (abdulkhalil.vercel.app)
+     About Page — Cohesive Dark Obsidian & Glassmorphic Design
      ========================================================================== */
-
   :root {
     --hb-primary: #7c3aed;
-    --hb-primary-light: #9061f9;
-    --hb-primary-glow: rgba(124, 58, 237, 0.35);
     --hb-accent: #06b6d4;
-    --hb-accent-glow: rgba(6, 182, 212, 0.35);
     --hb-emerald: #10b981;
-    --hb-emerald-glow: rgba(16, 185, 129, 0.35);
-    --hb-amber: #f59e0b;
-    --hb-rose: #f43f5e;
+    --hb-blue: #3b82f6;
     --hb-bg: #050510;
     --hb-bg-elevated: rgba(18, 18, 38, 0.65);
     --hb-bg-card: rgba(18, 18, 38, 0.72);
-    --hb-glass-bg: rgba(18, 18, 38, 0.6);
-    --hb-glass-border: rgba(148, 163, 184, 0.12);
     --hb-text: #f8fafc;
     --hb-text-heading: #ffffff;
     --hb-muted: #94a3b8;
@@ -30,20 +23,9 @@
   }
 
   html.theme-light {
-    --hb-primary: #7c3aed;
-    --hb-primary-light: #6d28d9;
-    --hb-primary-glow: rgba(124, 58, 237, 0.2);
-    --hb-accent: #0891b2;
-    --hb-accent-glow: rgba(8, 145, 178, 0.2);
-    --hb-emerald: #059669;
-    --hb-emerald-glow: rgba(5, 150, 105, 0.2);
-    --hb-amber: #d97706;
-    --hb-rose: #e11d48;
     --hb-bg: #f8fafc;
-    --hb-bg-elevated: rgba(255, 255, 255, 0.88);
+    --hb-bg-elevated: rgba(255, 255, 255, 0.9);
     --hb-bg-card: rgba(255, 255, 255, 0.94);
-    --hb-glass-bg: rgba(255, 255, 255, 0.85);
-    --hb-glass-border: rgba(15, 23, 42, 0.08);
     --hb-text: #0f172a;
     --hb-text-heading: #0f172a;
     --hb-muted: #475569;
@@ -52,30 +34,23 @@
     --hb-border-hover: rgba(124, 58, 237, 0.35);
   }
 
-  /* Explicitly disable particle canvas on this page */
   #particleCanvas {
     display: none !important;
   }
 
-  /* Base Page Wrapper */
   .about-page-wrap {
     background-color: var(--hb-bg);
     color: var(--hb-text);
     min-height: 100vh;
     position: relative;
     overflow: hidden;
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    padding-top: 5.5rem;
+    padding-bottom: 4rem;
   }
 
-  /* Ambient Glowing Background Elements */
   .about-ambient-glow {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     pointer-events: none;
     overflow: hidden;
     z-index: 0;
@@ -87,82 +62,78 @@
     filter: blur(120px);
     opacity: 0.22;
     pointer-events: none;
-    transition: opacity 0.4s ease;
   }
 
   html.theme-light .ambient-orb {
-    opacity: 0.12;
-    filter: blur(140px);
+    opacity: 0.11;
   }
 
   .ambient-orb--violet {
-    width: 550px;
-    height: 550px;
+    width: 520px;
+    height: 520px;
     background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
-    top: 5%;
+    top: 4%;
     left: -10%;
   }
 
   .ambient-orb--cyan {
-    width: 500px;
-    height: 500px;
+    width: 480px;
+    height: 480px;
     background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
-    top: 45%;
+    top: 42%;
     right: -10%;
   }
 
   .ambient-orb--emerald {
-    width: 480px;
-    height: 480px;
+    width: 460px;
+    height: 460px;
     background: radial-gradient(circle, #10b981 0%, transparent 70%);
-    bottom: 5%;
+    bottom: 4%;
     left: 15%;
   }
 
-  /* All main sections are layered above ambient glow */
   .about-section {
     position: relative;
     z-index: 1;
-    padding: 4.5rem 0;
+    padding: 4rem 0;
   }
 
   @media (max-width: 768px) {
     .about-section {
-      padding: 3rem 0;
+      padding: 2.75rem 0;
     }
   }
 
-  /* Section Tag Pill (Abdulkhalil & Index Pattern) */
   .section-tag-pill {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 0.95rem;
+    margin-bottom: 0.9rem;
   }
 
   .section-tag-line {
     display: inline-block;
-    width: 26px;
+    width: 24px;
     height: 2px;
     background: var(--hb-primary);
     border-radius: 2px;
   }
 
   .section-tag-text {
-    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    color: var(--hb-primary);
+    color: #a78bfa;
   }
 
   html.theme-light .section-tag-text {
     color: #6d28d9;
   }
 
-  /* Typography & Headings */
   .section-heading-lg {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: clamp(2rem, 4vw, 2.85rem);
     font-weight: 800;
     color: var(--hb-text-heading);
@@ -172,8 +143,8 @@
   }
 
   .section-heading-md {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.15rem);
     font-weight: 700;
     color: var(--hb-text-heading);
     line-height: 1.22;
@@ -182,29 +153,26 @@
   }
 
   .section-lead-text {
-    font-size: 1.08rem;
-    line-height: 1.7;
+    font-size: 1.05rem;
+    line-height: 1.72;
     color: var(--hb-muted);
     max-width: 680px;
-    margin-bottom: 0;
   }
 
-  /* Text Gradients */
   .text-gradient {
-    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 50%, #8b5cf6 100%);
+    background: linear-gradient(135deg, #a78bfa 0%, #06b6d4 55%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .text-gradient-cyan {
-    background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%);
+  html.theme-light .text-gradient {
+    background: linear-gradient(135deg, #6d28d9 0%, #0891b2 65%, #2563eb 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  /* Glassmorphic Card Styling */
   .glass-card {
     position: relative;
     background: var(--hb-bg-card);
@@ -213,197 +181,115 @@
     border: 1px solid var(--hb-border);
     border-radius: 1.25rem;
     padding: 1.85rem;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-                border-color 0.3s ease,
-                box-shadow 0.3s ease;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     overflow: hidden;
-  }
-
-  /* Hairline Top Light Beam */
-  .glass-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-    pointer-events: none;
-  }
-
-  html.theme-light .glass-card::before {
-    background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.25), transparent);
   }
 
   .glass-card:hover {
     transform: translateY(-4px);
     border-color: var(--hb-border-hover);
-    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 25px -5px var(--hb-primary-glow);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.45);
   }
 
   html.theme-light .glass-card:hover {
-    box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.12), 0 0 20px -5px var(--hb-primary-glow);
+    box-shadow: 0 18px 32px -12px rgba(15, 23, 42, 0.1);
   }
 
-  /* Scroll Reveal Animation Classes */
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Delay utility classes for staggered reveals */
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-
-  /* ==========================================================================
-     Hero Section
-     ========================================================================== */
-  .about-hero {
-    padding-top: 2rem;
-    padding-bottom: 3.5rem;
-  }
-
+  /* Hero Badges & Actions */
   .hero-badges-wrap {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-bottom: 1.5rem;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
   }
 
   .hero-badge-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.48rem;
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 500;
-    background: rgba(18, 18, 38, 0.65);
+    background: var(--hb-bg-elevated);
     border: 1px solid var(--hb-border);
     color: var(--hb-muted);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: all 0.25s ease;
-  }
-
-  html.theme-light .hero-badge-item {
-    background: rgba(255, 255, 255, 0.85);
   }
 
   .hero-badge-item i {
-    color: var(--hb-primary);
+    color: #a78bfa;
+  }
+
+  html.theme-light .hero-badge-item i {
+    color: #6d28d9;
   }
 
   .hero-badge-status {
     background: rgba(16, 185, 129, 0.08);
     border-color: rgba(16, 185, 129, 0.3);
-    color: var(--hb-emerald);
+    color: #34d399;
     font-weight: 600;
   }
 
-  .status-dot-container {
-    position: relative;
-    display: inline-flex;
-    width: 8px;
-    height: 8px;
-  }
-
-  .status-dot-ping {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background-color: var(--hb-emerald);
-    opacity: 0.75;
-    animation: pingDot 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  html.theme-light .hero-badge-status {
+    color: #059669;
   }
 
   .status-dot-core {
-    position: relative;
+    display: inline-block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: var(--hb-emerald);
+    background-color: #10b981;
+    box-shadow: 0 0 8px #10b981;
   }
 
-  @keyframes pingDot {
-    75%, 100% {
-      transform: scale(2.4);
-      opacity: 0;
-    }
-  }
-
-  /* Social Links & CTA Buttons */
   .hero-actions-wrap {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    gap: 0.9rem;
     margin-top: 2rem;
   }
 
   .btn-gradient-primary {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+    gap: 0.6rem;
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
     color: #ffffff !important;
     font-weight: 600;
     font-size: 0.94rem;
-    padding: 0.72rem 1.65rem;
+    padding: 0.78rem 1.6rem;
     border-radius: 0.75rem;
     text-decoration: none;
-    box-shadow: 0 4px 20px var(--hb-primary-glow);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
-    border: none;
   }
 
   .btn-gradient-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px var(--hb-primary-glow), 0 0 15px var(--hb-accent-glow);
-    color: #ffffff !important;
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.55);
   }
 
   .btn-glass-ghost {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    background: rgba(18, 18, 38, 0.6);
+    gap: 0.6rem;
+    background: var(--hb-bg-elevated);
     border: 1px solid var(--hb-border);
     color: var(--hb-text) !important;
     font-weight: 600;
     font-size: 0.94rem;
-    padding: 0.72rem 1.4rem;
+    padding: 0.78rem 1.4rem;
     border-radius: 0.75rem;
     text-decoration: none;
-    backdrop-filter: blur(10px);
     transition: all 0.25s ease;
-  }
-
-  html.theme-light .btn-glass-ghost {
-    background: rgba(255, 255, 255, 0.85);
   }
 
   .btn-glass-ghost:hover {
     transform: translateY(-2px);
     border-color: var(--hb-primary);
-    color: var(--hb-primary) !important;
-  }
-
-  .hero-social-links {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
   }
 
   .social-icon-btn {
@@ -416,7 +302,7 @@
     background: var(--hb-bg-elevated);
     border: 1px solid var(--hb-border);
     color: var(--hb-muted) !important;
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     text-decoration: none;
     transition: all 0.25s ease;
   }
@@ -426,22 +312,21 @@
     color: #ffffff !important;
     border-color: var(--hb-primary);
     background: var(--hb-primary);
-    box-shadow: 0 8px 20px var(--hb-primary-glow);
   }
 
-  /* Hero Visual Avatar Card (Right Column) */
+  /* Profile Card */
   .hero-profile-container {
     position: relative;
-    max-width: 440px;
+    max-width: 420px;
     margin: 0 auto;
   }
 
   .hero-profile-glow {
     position: absolute;
-    inset: -15px;
+    inset: -14px;
     border-radius: 2rem;
-    background: radial-gradient(circle, var(--hb-primary-glow) 0%, transparent 70%);
-    filter: blur(35px);
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.32) 0%, transparent 70%);
+    filter: blur(32px);
     z-index: 0;
   }
 
@@ -450,23 +335,20 @@
     z-index: 1;
     background: var(--hb-bg-card);
     border: 1px solid var(--hb-border);
-    border-radius: 1.75rem;
-    padding: 2.5rem 2rem;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-radius: 1.65rem;
+    padding: 2.35rem 1.85rem;
+    backdrop-filter: blur(20px);
     text-align: center;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
   }
 
   .hero-avatar-wrap {
-    position: relative;
-    width: 170px;
-    height: 170px;
-    margin: 0 auto 1.5rem auto;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 1.35rem;
     border-radius: 50%;
-    padding: 6px;
+    padding: 5px;
     background: linear-gradient(135deg, var(--hb-primary), var(--hb-accent));
-    box-shadow: 0 10px 30px var(--hb-primary-glow);
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.32);
   }
 
   .hero-avatar-img {
@@ -474,12 +356,12 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    display: block;
     border: 4px solid var(--hb-bg);
   }
 
   .hero-profile-name {
-    font-size: 1.4rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.32rem;
     font-weight: 700;
     color: var(--hb-text-heading);
     margin-bottom: 0.25rem;
@@ -487,37 +369,34 @@
 
   .hero-profile-role {
     font-size: 0.88rem;
-    color: var(--hb-primary);
+    color: #22d3ee;
     font-weight: 600;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.2rem;
   }
 
-  /* Terminal Typing Pill in Profile Card */
+  html.theme-light .hero-profile-role {
+    color: #0891b2;
+  }
+
   .hero-terminal-box {
-    background: rgba(10, 10, 20, 0.85);
+    background: rgba(5, 5, 16, 0.85);
     border: 1px solid var(--hb-border);
-    border-radius: 0.85rem;
-    padding: 0.75rem 1rem;
+    border-radius: 0.8rem;
+    padding: 0.72rem 0.95rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: #38bdf8;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   html.theme-light .hero-terminal-box {
-    background: rgba(241, 245, 249, 0.95);
+    background: #f1f5f9;
     color: #0369a1;
-  }
-
-  .terminal-prompt-char {
-    color: var(--hb-emerald);
-    font-weight: 700;
   }
 
   .terminal-cursor-blink {
@@ -529,235 +408,34 @@
     50% { opacity: 0; }
   }
 
-  /* Floating badges over hero card */
-  .hero-floating-badge {
-    position: absolute;
-    padding: 0.5rem 0.95rem;
-    border-radius: 0.85rem;
-    background: var(--hb-bg-elevated);
-    border: 1px solid var(--hb-border);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    font-size: 0.8rem;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-    z-index: 2;
-    pointer-events: none;
-    transition: transform 0.3s ease;
-  }
-
-  html.theme-light .hero-floating-badge {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
-  }
-
-  .badge-pos-top-right {
-    top: -12px;
-    right: -15px;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--hb-text);
-  }
-
-  .badge-pos-bottom-left {
-    bottom: -14px;
-    left: -15px;
-    font-weight: 600;
-    color: var(--hb-text);
-  }
-
-  @media (max-width: 576px) {
-    .hero-floating-badge {
-      display: none;
-    }
-  }
-
-  /* ==========================================================================
-     About Me & Bio Section (with Highlighted Keywords)
-     ========================================================================== */
+  /* Bio & Lists */
   .bio-text-paragraph {
-    font-size: 1.05rem;
-    line-height: 1.85;
+    font-size: 1.02rem;
+    line-height: 1.82;
     color: var(--hb-muted);
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.2rem;
   }
 
   .bio-text-paragraph:last-child {
     margin-bottom: 0;
   }
 
-  /* Highlighted Keyword Pills in Story */
-  .hl-keyword {
-    display: inline-block;
-    padding: 0.15rem 0.55rem;
-    margin: 0 0.1rem;
-    border-radius: 0.4rem;
-    font-weight: 600;
-    font-size: 0.95em;
-    transition: all 0.2s ease;
-  }
-
-  .hl-violet {
-    background: rgba(124, 58, 237, 0.14);
-    color: #c4b5fd;
-    border: 1px solid rgba(124, 58, 237, 0.3);
-  }
-
-  html.theme-light .hl-violet {
-    background: rgba(124, 58, 237, 0.1);
-    color: #6d28d9;
-    border-color: rgba(124, 58, 237, 0.25);
-  }
-
-  .hl-cyan {
-    background: rgba(6, 182, 212, 0.14);
-    color: #67e8f9;
-    border: 1px solid rgba(6, 182, 212, 0.3);
-  }
-
-  html.theme-light .hl-cyan {
-    background: rgba(6, 182, 212, 0.1);
-    color: #0e7490;
-    border-color: rgba(6, 182, 212, 0.25);
-  }
-
-  .hl-emerald {
-    background: rgba(16, 185, 129, 0.14);
-    color: #6ee7b7;
-    border: 1px solid rgba(16, 185, 129, 0.3);
-  }
-
-  html.theme-light .hl-emerald {
-    background: rgba(16, 185, 129, 0.1);
-    color: #047857;
-    border-color: rgba(16, 185, 129, 0.25);
-  }
-
-  .hl-amber {
-    background: rgba(245, 158, 11, 0.14);
-    color: #fde68a;
-    border: 1px solid rgba(245, 158, 11, 0.3);
-  }
-
-  html.theme-light .hl-amber {
-    background: rgba(245, 158, 11, 0.1);
-    color: #b45309;
-    border-color: rgba(245, 158, 11, 0.25);
-  }
-
-  /* Philosophy Terminal Quote Card */
-  .philosophy-terminal {
-    background: rgba(12, 12, 26, 0.85);
-    border: 1px solid var(--hb-border);
-    border-radius: 1rem;
-    overflow: hidden;
-    margin-top: 1.75rem;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-  }
-
-  html.theme-light .philosophy-terminal {
-    background: #f1f5f9;
-  }
-
-  .philosophy-chrome {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.65rem 1rem;
-    border-bottom: 1px solid var(--hb-border);
-    background: rgba(255, 255, 255, 0.03);
-  }
-
-  .chrome-dots {
-    display: flex;
-    gap: 0.35rem;
-  }
-
-  .chrome-dots span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    display: inline-block;
-  }
-
-  .chrome-dots span:nth-child(1) { background-color: #ef4444; }
-  .chrome-dots span:nth-child(2) { background-color: #f59e0b; }
-  .chrome-dots span:nth-child(3) { background-color: #10b981; }
-
-  .chrome-file-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--hb-muted);
-  }
-
-  .philosophy-code-body {
-    padding: 1.25rem 1.4rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.88rem;
-    line-height: 1.6;
-    margin: 0;
+  .bio-text-paragraph strong {
     color: var(--hb-text);
   }
 
-  .code-dim { color: var(--hb-subtle); }
-  .code-kw { color: #f43f5e; font-weight: 600; }
-  .code-str { color: #34d399; }
-
-  /* Developer Stats Dashboard */
-  .about-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-  }
-
-  .stat-glass-box {
-    background: var(--hb-bg-elevated);
-    border: 1px solid var(--hb-border);
-    border-radius: 1rem;
-    padding: 1.35rem 1.15rem;
-    text-align: center;
-    transition: transform 0.25s ease, border-color 0.25s ease;
-  }
-
-  .stat-glass-box:hover {
-    transform: translateY(-3px);
-    border-color: var(--hb-primary);
-  }
-
-  .about-stat__value {
-    display: block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 2.1rem;
-    font-weight: 800;
-    color: var(--hb-text-heading);
-    line-height: 1.2;
-    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .stat-label-text {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--hb-muted);
-    margin-top: 0.35rem;
-  }
-
-  /* Quick Info List in Sidebar Card */
   .info-meta-list {
     list-style: none;
     padding: 0;
-    margin: 1.25rem 0 0 0;
+    margin: 1.15rem 0 0;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.8rem;
   }
 
   .info-meta-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.75rem;
     font-size: 0.9rem;
     color: var(--hb-text);
@@ -765,375 +443,122 @@
 
   .info-meta-item i {
     width: 1.25rem;
-    color: var(--hb-primary);
+    color: #a78bfa;
+    margin-top: 0.2rem;
     text-align: center;
   }
 
-  /* ==========================================================================
-     My Journey Timeline Section
-     ========================================================================== */
-  .journey-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.25rem;
-  }
-
-  @media (min-width: 992px) {
-    .journey-cards-grid {
-      grid-template-columns: repeat(5, 1fr);
-    }
-  }
-
-  .journey-milestone-card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    padding: 1.65rem 1.35rem;
-  }
-
-  .milestone-index-watermark {
-    position: absolute;
-    top: 0.75rem;
-    right: 1rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: rgba(148, 163, 184, 0.08);
-    user-select: none;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  html.theme-light .milestone-index-watermark {
-    color: rgba(15, 23, 42, 0.06);
-  }
-
-  .milestone-emoji {
-    font-size: 2.2rem;
-    margin-bottom: 1rem;
-    display: inline-block;
-  }
-
-  .milestone-year-badge {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    background: rgba(124, 58, 237, 0.15);
-    color: #c4b5fd;
-    border: 1px solid rgba(124, 58, 237, 0.3);
-    margin-bottom: 0.65rem;
-    width: fit-content;
-  }
-
-  html.theme-light .milestone-year-badge {
-    background: rgba(124, 58, 237, 0.1);
+  html.theme-light .info-meta-item i {
     color: #6d28d9;
   }
 
-  .milestone-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--hb-text-heading);
-    margin-bottom: 0.5rem;
-    line-height: 1.3;
-  }
-
-  .milestone-desc {
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--hb-muted);
-    margin: 0;
-  }
-
-  /* ==========================================================================
-     Technical Skills Section with Progress Bars
-     ========================================================================== */
-  .skills-category-card {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
+  /* Skill Cards */
   .category-card-header {
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    margin-bottom: 1.75rem;
-    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.9rem;
     border-bottom: 1px solid var(--hb-border);
   }
 
   .category-icon-wrap {
-    width: 2.65rem;
-    height: 2.65rem;
+    width: 2.6rem;
+    height: 2.6rem;
     border-radius: 0.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
+    flex-shrink: 0;
   }
 
-  .cat-icon-violet {
-    background: rgba(124, 58, 237, 0.14);
-    color: #c4b5fd;
-    border: 1px solid rgba(124, 58, 237, 0.3);
-  }
+  .tone-violet { background: rgba(124, 58, 237, 0.14); color: #a78bfa; border: 1px solid rgba(124, 58, 237, 0.28); }
+  .tone-cyan { background: rgba(6, 182, 212, 0.14); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.28); }
+  .tone-emerald { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.28); }
+  .tone-blue { background: rgba(59, 130, 246, 0.14); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.28); }
 
-  .cat-icon-cyan {
-    background: rgba(6, 182, 212, 0.14);
-    color: #67e8f9;
-    border: 1px solid rgba(6, 182, 212, 0.3);
-  }
-
-  .cat-icon-emerald {
-    background: rgba(16, 185, 129, 0.14);
-    color: #6ee7b7;
-    border: 1px solid rgba(16, 185, 129, 0.3);
-  }
+  html.theme-light .tone-violet { color: #6d28d9; }
+  html.theme-light .tone-cyan { color: #0891b2; }
+  html.theme-light .tone-emerald { color: #059669; }
+  html.theme-light .tone-blue { color: #2563eb; }
 
   .category-title {
-    font-size: 1.2rem;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-size: 1.12rem;
     font-weight: 700;
     color: var(--hb-text-heading);
     margin: 0;
   }
 
   .category-subtitle {
+    font-size: 0.8rem;
+    color: var(--hb-muted);
+    margin: 0.15rem 0 0;
+  }
+
+  .skill-row-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .skill-row-item {
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.7rem;
+    background: rgba(148, 163, 184, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+  }
+
+  html.theme-light .skill-row-item {
+    background: rgba(15, 23, 42, 0.03);
+    border-color: rgba(15, 23, 42, 0.06);
+  }
+
+  .skill-row-name {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--hb-text-heading);
+  }
+
+  .skill-row-meta {
+    display: block;
     font-size: 0.78rem;
     color: var(--hb-muted);
-    margin: 0;
+    line-height: 1.45;
   }
 
-  .skills-items-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.35rem;
-  }
-
-  .skill-item-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .skill-item-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-  }
-
-  .skill-name-group {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-
-  .skill-name {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--hb-text-heading);
-  }
-
-  .skill-topic-dim {
-    font-size: 0.75rem;
-    color: var(--hb-subtle);
-  }
-
-  .skill-pct-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--hb-muted);
-  }
-
-  /* Progress Bar Track & Fill */
-  .skill-progress-track {
-    width: 100%;
-    height: 7px;
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 999px;
-    overflow: hidden;
-    position: relative;
-  }
-
-  html.theme-light .skill-progress-track {
-    background: rgba(15, 23, 42, 0.08);
-  }
-
-  .skill-progress-fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .fill-violet {
-    background: linear-gradient(90deg, #7c3aed 0%, #06b6d4 100%);
-    box-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
-  }
-
-  .fill-cyan {
-    background: linear-gradient(90deg, #06b6d4 0%, #3b82f6 100%);
-    box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-  }
-
-  .fill-emerald {
-    background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
-  }
-
-  /* ==========================================================================
-     Tech Stack Cloud Tags Section
-     ========================================================================== */
-  .stack-tags-cloud {
+  /* Topic Pill Cloud */
+  .topic-pill-cloud {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-    max-width: 900px;
-    margin: 0 auto;
+    gap: 0.55rem;
   }
 
-  .stack-tag-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.6rem 1.15rem;
+  .topic-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    padding: 0.35rem 0.78rem;
     border-radius: 999px;
-    background: var(--hb-bg-elevated);
+    background: rgba(148, 163, 184, 0.07);
     border: 1px solid var(--hb-border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    font-size: 0.9rem;
-    font-weight: 500;
     color: var(--hb-text);
-    text-decoration: none;
-    transition: all 0.25s ease;
-    cursor: default;
   }
 
-  html.theme-light .stack-tag-pill {
-    background: rgba(255, 255, 255, 0.9);
+  html.theme-light .topic-pill {
+    background: rgba(15, 23, 42, 0.04);
   }
 
-  .stack-tag-pill i {
-    color: var(--hb-primary);
-    font-size: 1rem;
-    transition: transform 0.25s ease;
-  }
-
-  .stack-tag-pill:hover {
-    transform: translateY(-3px);
-    border-color: var(--hb-primary);
-    background: var(--hb-primary-glow);
-    box-shadow: 0 10px 20px -5px var(--hb-primary-glow);
-  }
-
-  .stack-tag-pill:hover i {
-    transform: scale(1.15);
-  }
-
-  /* ==========================================================================
-     Core Values Section (What I Believe)
-     ========================================================================== */
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-  }
-
-  .value-card {
-    text-align: center;
-    padding: 2.2rem 1.65rem;
-  }
-
-  .value-icon-circle {
-    width: 3.5rem;
-    height: 3.5rem;
-    margin: 0 auto 1.35rem auto;
-    border-radius: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-  }
-
-  .value-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--hb-text-heading);
-    margin-bottom: 0.65rem;
-  }
-
-  .value-desc {
-    font-size: 0.88rem;
-    line-height: 1.65;
-    color: var(--hb-muted);
-    margin: 0;
-  }
-
-  /* ==========================================================================
-     Bottom CTA Banner Section
-     ========================================================================== */
   .about-cta-card {
-    position: relative;
-    padding: 3.5rem 2.5rem;
+    padding: 3.25rem 2rem;
     text-align: center;
     background: radial-gradient(circle at center, rgba(124, 58, 237, 0.12) 0%, var(--hb-bg-card) 75%);
-    border: 1px solid var(--hb-border);
-    border-radius: 1.75rem;
-  }
-
-  html.theme-light .about-cta-card {
-    background: radial-gradient(circle at center, rgba(124, 58, 237, 0.08) 0%, rgba(255, 255, 255, 0.95) 75%);
-  }
-
-  .cta-title {
-    font-size: clamp(1.85rem, 3.5vw, 2.6rem);
-    font-weight: 800;
-    color: var(--hb-text-heading);
-    letter-spacing: -0.025em;
-    margin-bottom: 1rem;
-  }
-
-  .cta-desc {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: var(--hb-muted);
-    max-width: 620px;
-    margin: 0 auto 2rem auto;
-  }
-
-  .cta-buttons-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-
-  .cta-contact-email {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.88rem;
-    color: var(--hb-muted);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .cta-contact-email:hover {
-    color: var(--hb-primary);
+    border-radius: 1.6rem;
   }
 </style>
 
 <div class="about-page-wrap">
-  <!-- Ambient Atmospheric Glowing Orbs -->
   <div class="about-ambient-glow" aria-hidden="true">
     <div class="ambient-orb ambient-orb--violet"></div>
     <div class="ambient-orb ambient-orb--cyan"></div>
@@ -1141,122 +566,76 @@
   </div>
 
   <!-- SECTION 1: HERO -->
-  <section class="about-section about-hero" aria-labelledby="about-hero-title">
+  <section class="about-section" aria-labelledby="about-hero-title">
     <div class="container px-4 px-lg-5">
       <div class="row align-items-center g-5">
-        <!-- Hero Left Info -->
         <div class="col-12 col-lg-7">
-          <div class="section-tag-pill reveal" data-reveal>
-            <span class="section-tag-line"></span>
-            <span class="section-tag-text">ABOUT ME</span>
-            <span class="section-tag-line"></span>
+          <div class="section-tag-pill" data-reveal>
+            <span class="section-tag-line" aria-hidden="true"></span>
+            <span class="section-tag-text">About Me</span>
           </div>
 
-          <h1 id="about-hero-title" class="section-heading-lg reveal reveal-delay-1" data-reveal>
-            I turn ideas into <span class="text-gradient">real software solutions</span>
+          <h1 id="about-hero-title" class="section-heading-lg" data-reveal>
+            Computer Science Student &amp; <span class="text-gradient">Aspiring AI Engineer</span>
           </h1>
 
-          <p class="section-lead-text reveal reveal-delay-2" data-reveal>
-            I am Sayed Mohammad Hashimi (Engineer Hashimi), an 18-year-old Software Engineering student currently in my 2nd semester of Computer Science in Kabul, Afghanistan. I build clean, reliable backend architectures, intelligent data applications, and modern web platforms.
+          <p class="section-lead-text" data-reveal>
+            I am <strong>{{ profile.name }}</strong> (also known as {{ profile.handle }}), a Computer Science student specializing in Software Engineering. My main professional goal is to become an AI Engineer who combines Artificial Intelligence with practical, well-architected software applications.
           </p>
 
-          <!-- Status & Attribute Badges -->
-          <div class="hero-badges-wrap mt-4 reveal reveal-delay-3" data-reveal>
+          <div class="hero-badges-wrap" data-reveal>
             <div class="hero-badge-item">
               <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-              Kabul, Afghanistan
+              {{ profile.location }}
             </div>
             <div class="hero-badge-item">
               <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-              2nd Semester · CS
-            </div>
-            <div class="hero-badge-item">
-              <i class="fas fa-birthday-cake" aria-hidden="true"></i>
-              18 Years Old
+              CS · Software Engineering
             </div>
             <div class="hero-badge-item hero-badge-status">
-              <span class="status-dot-container" aria-hidden="true">
-                <span class="status-dot-ping"></span>
-                <span class="status-dot-core"></span>
-              </span>
-              Available for new opportunities
+              <span class="status-dot-core" aria-hidden="true"></span>
+              Open to Small-Team Collaborations
             </div>
           </div>
 
-          <!-- Hero Actions & Socials -->
-          <div class="hero-actions-wrap reveal reveal-delay-4" data-reveal>
+          <div class="hero-actions-wrap" data-reveal>
             <a href="{{ url_for('contact') }}" class="btn-gradient-primary">
               <i class="fas fa-paper-plane" aria-hidden="true"></i>
-              Get in Touch
+              <span>Get in Touch</span>
             </a>
-            <a href="{{ url_for('get_all_posts') }}#projects" class="btn-glass-ghost">
+            <a href="{{ url_for('projects') }}" class="btn-glass-ghost">
               <i class="fas fa-folder-open" aria-hidden="true"></i>
-              View Projects
+              <span>Explore Projects</span>
             </a>
-            <div class="hero-social-links ms-lg-2">
-              <a
-                href="https://github.com/engineerhashimi9/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-icon-btn"
-                aria-label="GitHub Profile"
-                title="GitHub"
-              >
-                <i class="fab fa-github" aria-hidden="true"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/sayed-mohammad-hashimi-218b243ba/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-icon-btn"
-                aria-label="LinkedIn Profile"
-                title="LinkedIn"
-              >
-                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-              </a>
-              <a
-                href="mailto:engineerhashimi9@gmail.com"
-                class="social-icon-btn"
-                aria-label="Email Engineer Hashimi"
-                title="Email"
-              >
-                <i class="fas fa-envelope" aria-hidden="true"></i>
-              </a>
-            </div>
+            <a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+              <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
+            <a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:{{ profile.email }}" class="social-icon-btn" aria-label="Email">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
 
-        <!-- Hero Right Avatar & Glass Card -->
         <div class="col-12 col-lg-5">
-          <div class="hero-profile-container reveal reveal-delay-2" data-reveal>
+          <div class="hero-profile-container" data-reveal>
             <div class="hero-profile-glow" aria-hidden="true"></div>
-
-            <!-- Floating Badges -->
-            <div class="hero-floating-badge badge-pos-top-right">
-              <span class="code-kw">const</span> dev = <span class="code-str">"hashimi"</span>;
-            </div>
-            <div class="hero-floating-badge badge-pos-bottom-left">
-              <span>⚡ 15+ Projects Built</span>
-            </div>
-
-            <!-- Inner Profile Card -->
             <div class="hero-profile-card">
               <div class="hero-avatar-wrap">
                 <img
                   src="{{ url_for('static', filename='assets/img/profile.jpg') }}"
-                  alt="Sayed Mohammad Hashimi — Software Engineering Student"
+                  alt="{{ profile.name }}"
                   class="hero-avatar-img"
-                  width="170"
-                  height="170"
+                  width="160"
+                  height="160"
                 />
               </div>
-
-              <h2 class="hero-profile-name">Engineer Hashimi</h2>
-              <p class="hero-profile-role">Software Engineering Student · CS</p>
-
-              <!-- Interactive typing terminal -->
+              <h2 class="hero-profile-name">{{ profile.name }}</h2>
+              <p class="hero-profile-role">{{ profile.role }}</p>
               <div class="hero-terminal-box" aria-live="polite">
-                <span class="terminal-prompt-char">$</span>
+                <span class="text-success fw-bold">$</span>
                 <span id="aboutTypingText"></span>
                 <span class="terminal-cursor-blink">_</span>
               </div>
@@ -1267,107 +646,78 @@
     </div>
   </section>
 
-  <!-- SECTION 2: BIOGRAPHY & DEVELOPER STATS -->
+  <!-- SECTION 2: TECHNICAL BACKGROUND & GOALS -->
   <section class="about-section" aria-labelledby="bio-heading">
     <div class="container px-4 px-lg-5">
-      <div class="row g-5">
-        <!-- Left: Detailed Bio with Highlighted Keywords -->
+      <div class="row g-4 g-lg-5">
         <div class="col-12 col-lg-7">
-          <div class="section-tag-pill reveal" data-reveal>
-            <span class="section-tag-line"></span>
-            <span class="section-tag-text">BIOGRAPHY</span>
-            <span class="section-tag-line"></span>
+          <div class="section-tag-pill" data-reveal>
+            <span class="section-tag-line" aria-hidden="true"></span>
+            <span class="section-tag-text">Background &amp; Direction</span>
           </div>
-
-          <h2 id="bio-heading" class="section-heading-md reveal reveal-delay-1" data-reveal>
-            Engineering with <span class="text-gradient">Discipline & Curiosity</span>
+          <h2 id="bio-heading" class="section-heading-md" data-reveal>
+            From Backend Architecture to <span class="text-gradient">AI Engineering</span>
           </h2>
 
-          <div class="glass-card mt-4 reveal reveal-delay-2" data-reveal>
+          <div class="glass-card mt-3" data-reveal>
             <p class="bio-text-paragraph">
-              I am an 18-year-old <span class="hl-keyword hl-violet">Software Engineering student</span> currently in my second semester of Computer Science at university in Kabul, Afghanistan. My journey began with an insatiable drive to understand how systems operate under the hood.
+              My strongest background in software development is <strong>Python backend engineering</strong> — with approximately two years of Python experience and hands-on work in <strong>Django</strong>, <strong>Django REST Framework (DRF)</strong>, <strong>FastAPI</strong>, <strong>Flask</strong>, <strong>Django Channels</strong>, WebSockets, JWT access/refresh authentication, and relational database design with <strong>PostgreSQL</strong> and <strong>MySQL</strong>.
             </p>
             <p class="bio-text-paragraph">
-              My technical foundation revolves around <span class="hl-keyword hl-violet">Python</span>, building scalable web systems with <span class="hl-keyword hl-cyan">Flask</span> and <span class="hl-keyword hl-cyan">Django</span>, and modeling relational databases using <span class="hl-keyword hl-emerald">PostgreSQL & SQLAlchemy</span>. I take pride in crafting clean REST APIs, elegant server-side logic, and intuitive user experiences.
+              On the client side, I build cross-platform mobile apps with <strong>Flutter &amp; Dart</strong> (using Provider, MultiProvider, Consumer/Consumer2, Navigator Keys, and ScaffoldMessenger) and connect them directly to Python backends, alongside web UIs in <strong>React</strong>, HTML, CSS, and Bootstrap.
             </p>
             <p class="bio-text-paragraph">
-              Beyond standard web engineering, I actively explore <span class="hl-keyword hl-violet">Machine Learning</span>, <span class="hl-keyword hl-cyan">Data Analysis</span>, <span class="hl-keyword hl-emerald">Computer Vision</span>, and mobile development with <span class="hl-keyword hl-amber">Kotlin</span>. I believe hands-on construction is the supreme teacher—every project is an opportunity to solve genuine problems.
+              In parallel, I am actively studying <strong>Machine Learning</strong>, <strong>Deep Learning</strong>, and introductory <strong>NLP</strong> — having completed the three courses of <strong>Andrew Ng's Machine Learning Specialization</strong> on Coursera and Python courses/challenges associated with <strong>Dr. Ali Sharifi Zarchi</strong>. My goal is to pursue advanced studies in CS (AI &amp; ML) and build practical AI-powered products with small collaborative teams.
             </p>
-            <p class="bio-text-paragraph">
-              Alongside code, I continuously strengthen my technical communication and English fluency to collaborate seamlessly across global engineering teams and open-source communities.
-            </p>
-
-            <!-- Philosophy Quote Terminal -->
-            <div class="philosophy-terminal">
-              <div class="philosophy-chrome">
-                <div class="chrome-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <span class="chrome-file-title">philosophy.sh</span>
-              </div>
-              <pre class="philosophy-code-body"><code><span class="code-dim"># Core developer belief</span>
-<span class="code-kw">echo</span> <span class="code-str">"The best way to learn is by creating real solutions to real problems."</span></code></pre>
-            </div>
           </div>
         </div>
 
-        <!-- Right: Stats & Key Profile Info -->
         <div class="col-12 col-lg-5">
-          <div class="section-tag-pill reveal" data-reveal>
-            <span class="section-tag-line"></span>
-            <span class="section-tag-text">AT A GLANCE</span>
-            <span class="section-tag-line"></span>
+          <div class="section-tag-pill" data-reveal>
+            <span class="section-tag-line" aria-hidden="true"></span>
+            <span class="section-tag-text">Profile Summary</span>
           </div>
-
-          <h2 class="section-heading-md reveal reveal-delay-1" data-reveal>
-            Developer <span class="text-gradient">Metrics</span>
+          <h2 class="section-heading-md" data-reveal>
+            Quick <span class="text-gradient">Overview</span>
           </h2>
 
-          <!-- Stats Grid with Counter Animations -->
-          <div class="about-stats-grid mt-4 reveal reveal-delay-2" data-reveal>
-            <div class="stat-glass-box">
-              <span class="about-stat__value" data-count="15" data-suffix="+">0</span>
-              <span class="stat-label-text">Projects Built</span>
-            </div>
-            <div class="stat-glass-box">
-              <span class="about-stat__value" data-count="8" data-suffix="+">0</span>
-              <span class="stat-label-text">Tech Stacks</span>
-            </div>
-            <div class="stat-glass-box">
-              <span class="about-stat__value" data-count="500" data-suffix="+">0</span>
-              <span class="stat-label-text">Git Commits</span>
-            </div>
-            <div class="stat-glass-box">
-              <span class="about-stat__value" data-count="2" data-suffix="nd">0</span>
-              <span class="stat-label-text">Semester CS</span>
-            </div>
-          </div>
-
-          <!-- Academic & Background Card -->
-          <div class="glass-card mt-4 reveal reveal-delay-3" data-reveal>
-            <h3 class="category-title mb-2">Education & Location</h3>
-            <p class="text-muted small mb-3">Foundational engineering background and contact points.</p>
-
+          <div class="glass-card mt-3" data-reveal>
             <ul class="info-meta-list">
               <li class="info-meta-item">
-                <i class="fas fa-university" aria-hidden="true"></i>
-                <span>Computer Science & Software Engineering</span>
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                <div>
+                  <strong>Specialization:</strong> Computer Science — Software Engineering
+                </div>
               </li>
               <li class="info-meta-item">
-                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                <span>2nd Semester Undergraduate (2025 – Present)</span>
+                <i class="fas fa-bullseye" aria-hidden="true"></i>
+                <div>
+                  <strong>Career Direction:</strong> AI Engineer &amp; Intelligent Software Systems
+                </div>
+              </li>
+              <li class="info-meta-item">
+                <i class="fab fa-python" aria-hidden="true"></i>
+                <div>
+                  <strong>Primary Stack:</strong> Python (~2 yrs), Django, DRF, FastAPI, Flask
+                </div>
+              </li>
+              <li class="info-meta-item">
+                <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+                <div>
+                  <strong>Mobile &amp; Web:</strong> Flutter, Dart, React, HTML/CSS, SQL
+                </div>
+              </li>
+              <li class="info-meta-item">
+                <i class="fas fa-certificate" aria-hidden="true"></i>
+                <div>
+                  <strong>ML Coursework:</strong> Andrew Ng ML Specialization (3 courses, Coursera)
+                </div>
               </li>
               <li class="info-meta-item">
                 <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
-                <span>Kabul, Afghanistan</span>
-              </li>
-              <li class="info-meta-item">
-                <i class="fas fa-language" aria-hidden="true"></i>
-                <span>English, Persian / Dari</span>
-              </li>
-              <li class="info-meta-item">
-                <i class="fas fa-code-branch" aria-hidden="true"></i>
-                <span>Active Open Source Contributor</span>
+                <div>
+                  <strong>Location:</strong> {{ profile.location }}
+                </div>
               </li>
             </ul>
           </div>
@@ -1376,495 +726,173 @@
     </div>
   </section>
 
-  <!-- SECTION 3: MY JOURNEY (Milestones Timeline) -->
-  <section class="about-section" aria-labelledby="journey-heading">
-    <div class="container px-4 px-lg-5">
-      <div class="text-center mb-5">
-        <div class="section-tag-pill reveal" data-reveal>
-          <span class="section-tag-line"></span>
-          <span class="section-tag-text">MY JOURNEY</span>
-          <span class="section-tag-line"></span>
-        </div>
-        <h2 id="journey-heading" class="section-heading-lg reveal reveal-delay-1" data-reveal>
-          Milestones & <span class="text-gradient">Key Chapters</span>
-        </h2>
-        <p class="section-lead-text mx-auto reveal reveal-delay-2" data-reveal>
-          A timeline of focused learning, technical breakthroughs, and shipping software from day one.
-        </p>
-      </div>
-
-      <!-- 5 Milestones Grid -->
-      <div class="journey-cards-grid">
-        <!-- Milestone 1 -->
-        <div class="reveal reveal-delay-1" data-reveal>
-          <div class="glass-card journey-milestone-card">
-            <span class="milestone-index-watermark" aria-hidden="true">01</span>
-            <span class="milestone-emoji" aria-hidden="true">🎓</span>
-            <span class="milestone-year-badge">2025</span>
-            <h3 class="milestone-title">Started CS</h3>
-            <p class="milestone-desc">
-              Enrolled in Computer Science at university in Kabul, immersing myself in algorithms, computer systems, and computational theory.
-            </p>
-          </div>
-        </div>
-
-        <!-- Milestone 2 -->
-        <div class="reveal reveal-delay-2" data-reveal>
-          <div class="glass-card journey-milestone-card">
-            <span class="milestone-index-watermark" aria-hidden="true">02</span>
-            <span class="milestone-emoji" aria-hidden="true">🐍</span>
-            <span class="milestone-year-badge">2025</span>
-            <h3 class="milestone-title">First Python Project</h3>
-            <p class="milestone-desc">
-              Authored my first standalone Python projects, discovering the power of clean code, automated workflows, and problem solving.
-            </p>
-          </div>
-        </div>
-
-        <!-- Milestone 3 -->
-        <div class="reveal reveal-delay-3" data-reveal>
-          <div class="glass-card journey-milestone-card">
-            <span class="milestone-index-watermark" aria-hidden="true">03</span>
-            <span class="milestone-emoji" aria-hidden="true">⚡</span>
-            <span class="milestone-year-badge">2026</span>
-            <h3 class="milestone-title">First Flask App</h3>
-            <p class="milestone-desc">
-              Architected and deployed my first full-stack web application with Flask, handling dynamic routes, session auth, and templates.
-            </p>
-          </div>
-        </div>
-
-        <!-- Milestone 4 -->
-        <div class="reveal reveal-delay-4" data-reveal>
-          <div class="glass-card journey-milestone-card">
-            <span class="milestone-index-watermark" aria-hidden="true">04</span>
-            <span class="milestone-emoji" aria-hidden="true">🚀</span>
-            <span class="milestone-year-badge">2026</span>
-            <h3 class="milestone-title">Deployed Blog</h3>
-            <p class="milestone-desc">
-              Successfully launched Hashimi Blog into live production with PostgreSQL, REST APIs, glassmorphic UI, and multi-user administration.
-            </p>
-          </div>
-        </div>
-
-        <!-- Milestone 5 -->
-        <div class="reveal reveal-delay-4" data-reveal>
-          <div class="glass-card journey-milestone-card">
-            <span class="milestone-index-watermark" aria-hidden="true">05</span>
-            <span class="milestone-emoji" aria-hidden="true">🏆</span>
-            <span class="milestone-year-badge">2026</span>
-            <h3 class="milestone-title">15+ Projects Built</h3>
-            <p class="milestone-desc">
-              Completed over 15 distinct software projects spanning web platforms, database design, ML experiments, and Kotlin mobile development.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 4: TECHNICAL SKILLS & PROGRESS BARS -->
+  <!-- SECTION 3: FULL SKILLS MATRIX -->
   <section class="about-section" aria-labelledby="skills-heading">
     <div class="container px-4 px-lg-5">
-      <div class="mb-5">
-        <div class="section-tag-pill reveal" data-reveal>
-          <span class="section-tag-line"></span>
-          <span class="section-tag-text">SKILLS & EXPERTISE</span>
-          <span class="section-tag-line"></span>
-        </div>
-        <h2 id="skills-heading" class="section-heading-lg reveal reveal-delay-1" data-reveal>
-          Proficiency & <span class="text-gradient">Technical Arsenal</span>
-        </h2>
-        <p class="section-lead-text reveal reveal-delay-2" data-reveal>
-          Accurate proficiency ratings based on practical project implementation, production experience, and daily engineering.
-        </p>
-      </div>
-
-      <!-- 3 Columns Grouped by Category -->
-      <div class="row g-4">
-        <!-- Category 1: Backend & Systems -->
-        <div class="col-12 col-lg-4 reveal reveal-delay-1" data-reveal>
-          <div class="glass-card skills-category-card">
-            <div class="category-card-header">
-              <div class="category-icon-wrap cat-icon-violet">
-                <i class="fas fa-server" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h3 class="category-title">Backend Architecture</h3>
-                <p class="category-subtitle">Python, APIs & Databases</p>
-              </div>
-            </div>
-
-            <div class="skills-items-list">
-              <!-- Python: 90% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">Python</span>
-                    <span class="skill-topic-dim">OOP, Scripting, Logic</span>
-                  </div>
-                  <span class="skill-pct-label">90%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-violet" style="width: 90%;"></div>
-                </div>
-              </div>
-
-              <!-- Flask: 85% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">Flask</span>
-                    <span class="skill-topic-dim">Blueprints, REST, Routing</span>
-                  </div>
-                  <span class="skill-pct-label">85%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-violet" style="width: 85%;"></div>
-                </div>
-              </div>
-
-              <!-- Django: 80% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">Django</span>
-                    <span class="skill-topic-dim">ORM, Auth, Admin, Views</span>
-                  </div>
-                  <span class="skill-pct-label">80%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-violet" style="width: 80%;"></div>
-                </div>
-              </div>
-
-              <!-- PostgreSQL & SQLAlchemy: 82% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">PostgreSQL & SQLAlchemy</span>
-                    <span class="skill-topic-dim">Relations, Migrations</span>
-                  </div>
-                  <span class="skill-pct-label">82%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-violet" style="width: 82%;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 2: Frontend & UI -->
-        <div class="col-12 col-lg-4 reveal reveal-delay-2" data-reveal>
-          <div class="glass-card skills-category-card">
-            <div class="category-card-header">
-              <div class="category-icon-wrap cat-icon-cyan">
-                <i class="fas fa-palette" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h3 class="category-title">Frontend Engineering</h3>
-                <p class="category-subtitle">Interactive & Responsive UI</p>
-              </div>
-            </div>
-
-            <div class="skills-items-list">
-              <!-- HTML/CSS: 88% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">HTML / CSS</span>
-                    <span class="skill-topic-dim">Semantic, Flexbox, Grid</span>
-                  </div>
-                  <span class="skill-pct-label">88%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-cyan" style="width: 88%;"></div>
-                </div>
-              </div>
-
-              <!-- JavaScript: 70% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">JavaScript</span>
-                    <span class="skill-topic-dim">ES6+, DOM, Fetch API</span>
-                  </div>
-                  <span class="skill-pct-label">70%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-cyan" style="width: 70%;"></div>
-                </div>
-              </div>
-
-              <!-- Responsive Design: 86% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">Responsive Design</span>
-                    <span class="skill-topic-dim">Mobile-First, Breakpoints</span>
-                  </div>
-                  <span class="skill-pct-label">86%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-cyan" style="width: 86%;"></div>
-                </div>
-              </div>
-
-              <!-- Glassmorphism & UI: 85% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">Modern Dark UI</span>
-                    <span class="skill-topic-dim">Glassmorphism, Themes</span>
-                  </div>
-                  <span class="skill-pct-label">85%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-cyan" style="width: 85%;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category 3: Tools & Mobile -->
-        <div class="col-12 col-lg-4 reveal reveal-delay-3" data-reveal>
-          <div class="glass-card skills-category-card">
-            <div class="category-card-header">
-              <div class="category-icon-wrap cat-icon-emerald">
-                <i class="fas fa-tools" aria-hidden="true"></i>
-              </div>
-              <div>
-                <h3 class="category-title">Tools & Mobile</h3>
-                <p class="category-subtitle">Workflow, Versioning & Android</p>
-              </div>
-            </div>
-
-            <div class="skills-items-list">
-              <!-- Git: 80% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">Git</span>
-                    <span class="skill-topic-dim">Branching, Commits, GitHub</span>
-                  </div>
-                  <span class="skill-pct-label">80%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-emerald" style="width: 80%;"></div>
-                </div>
-              </div>
-
-              <!-- Kotlin: 60% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">Kotlin</span>
-                    <span class="skill-topic-dim">Android Basics, Syntax</span>
-                  </div>
-                  <span class="skill-pct-label">60%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-emerald" style="width: 60%;"></div>
-                </div>
-              </div>
-
-              <!-- REST APIs: 85% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">RESTful APIs</span>
-                    <span class="skill-topic-dim">JSON, Endpoints, Auth</span>
-                  </div>
-                  <span class="skill-pct-label">85%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-emerald" style="width: 85%;"></div>
-                </div>
-              </div>
-
-              <!-- Linux & VS Code: 84% -->
-              <div class="skill-item-row">
-                <div class="skill-item-header">
-                  <div class="skill-name-group">
-                    <span class="skill-name">Dev Environment</span>
-                    <span class="skill-topic-dim">VS Code, Bash, Virtualenv</span>
-                  </div>
-                  <span class="skill-pct-label">84%</span>
-                </div>
-                <div class="skill-progress-track">
-                  <div class="skill-progress-fill fill-emerald" style="width: 84%;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: TECH STACK CLOUD -->
-  <section class="about-section" aria-labelledby="stack-heading">
-    <div class="container px-4 px-lg-5">
-      <div class="text-center mb-5">
-        <div class="section-tag-pill reveal" data-reveal>
-          <span class="section-tag-line"></span>
-          <span class="section-tag-text">TECHNOLOGY STACK</span>
-          <span class="section-tag-line"></span>
-        </div>
-        <h2 id="stack-heading" class="section-heading-lg reveal reveal-delay-1" data-reveal>
-          Core <span class="text-gradient">Technologies</span>
-        </h2>
-        <p class="section-lead-text mx-auto reveal reveal-delay-2" data-reveal>
-          A curated ecosystem of languages, frameworks, and technical domains I utilize.
-        </p>
-      </div>
-
-      <div class="stack-tags-cloud reveal reveal-delay-3" data-reveal>
-        <span class="stack-tag-pill">
-          <i class="fab fa-python" aria-hidden="true"></i> Python
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fas fa-server" aria-hidden="true"></i> Django
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fas fa-flask" aria-hidden="true"></i> Flask
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fas fa-database" aria-hidden="true"></i> PostgreSQL
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fas fa-table" aria-hidden="true"></i> MySQL
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fas fa-brain" aria-hidden="true"></i> Machine Learning
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fas fa-chart-line" aria-hidden="true"></i> Data Analysis
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fas fa-eye" aria-hidden="true"></i> Computer Vision
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fab fa-android" aria-hidden="true"></i> Kotlin
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fas fa-laptop-code" aria-hidden="true"></i> Web Development
-        </span>
-        <span class="stack-tag-pill">
-          <i class="fab fa-js" aria-hidden="true"></i> JavaScript
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: CORE VALUES (What I Believe) -->
-  <section class="about-section" aria-labelledby="values-heading">
-    <div class="container px-4 px-lg-5">
-      <div class="text-center mb-5">
-        <div class="section-tag-pill reveal" data-reveal>
-          <span class="section-tag-line"></span>
-          <span class="section-tag-text">WHAT I BELIEVE</span>
-          <span class="section-tag-line"></span>
-        </div>
-        <h2 id="values-heading" class="section-heading-lg reveal reveal-delay-1" data-reveal>
-          Guiding <span class="text-gradient">Principles</span>
-        </h2>
-        <p class="section-lead-text mx-auto reveal reveal-delay-2" data-reveal>
-          The core engineering philosophies that direct how I write software, architect databases, and solve problems.
-        </p>
-      </div>
-
-      <div class="values-grid">
-        <!-- Value 1 -->
-        <div class="reveal reveal-delay-1" data-reveal>
-          <div class="glass-card value-card">
-            <div class="value-icon-circle cat-icon-violet">
-              <i class="fas fa-bolt" aria-hidden="true"></i>
-            </div>
-            <h3 class="value-title">Performance First</h3>
-            <p class="value-desc">
-              Fast software delivers superior user experience and operational reliability. I focus on optimized database queries and low overhead.
-            </p>
-          </div>
-        </div>
-
-        <!-- Value 2 -->
-        <div class="reveal reveal-delay-2" data-reveal>
-          <div class="glass-card value-card">
-            <div class="value-icon-circle cat-icon-cyan">
-              <i class="fas fa-bullseye" aria-hidden="true"></i>
-            </div>
-            <h3 class="value-title">Real-World Utility</h3>
-            <p class="value-desc">
-              Software exists to solve real human problems. Code is only as good as the value and accessibility it provides to its users.
-            </p>
-          </div>
-        </div>
-
-        <!-- Value 3 -->
-        <div class="reveal reveal-delay-3" data-reveal>
-          <div class="glass-card value-card">
-            <div class="value-icon-circle cat-icon-emerald">
-              <i class="fas fa-shield-alt" aria-hidden="true"></i>
-            </div>
-            <h3 class="value-title">Clean Code</h3>
-            <p class="value-desc">
-              Maintainability and clarity trump clever shortcuts. Readable, tested, and documented logic saves engineering hours.
-            </p>
-          </div>
-        </div>
-
-        <!-- Value 4 -->
-        <div class="reveal reveal-delay-4" data-reveal>
-          <div class="glass-card value-card">
-            <div class="value-icon-circle cat-icon-violet">
-              <i class="fas fa-lightbulb" aria-hidden="true"></i>
-            </div>
-            <h3 class="value-title">Always Learning</h3>
-            <p class="value-desc">
-              Technology progresses swiftly. I treat every bug and challenging architecture as an opportunity to sharpen my skill set.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 7: CALL TO ACTION (CTA) -->
-  <section class="about-section" aria-labelledby="cta-heading">
-    <div class="container px-4 px-lg-5">
-      <div class="glass-card about-cta-card reveal" data-reveal>
+      <div class="mb-4" data-reveal>
         <div class="section-tag-pill">
-          <span class="section-tag-line"></span>
-          <span class="section-tag-text">LET'S CONNECT</span>
-          <span class="section-tag-line"></span>
+          <span class="section-tag-line" aria-hidden="true"></span>
+          <span class="section-tag-text">Skills &amp; Technologies</span>
+        </div>
+        <h2 id="skills-heading" class="section-heading-lg">
+          Technical <span class="text-gradient">Capabilities</span>
+        </h2>
+      </div>
+
+      <div class="row g-4">
+        {% for group in skill_groups %}
+        <div class="col-12 col-lg-6 d-flex" data-reveal>
+          <div class="glass-card w-100">
+            <div class="category-card-header">
+              <div class="category-icon-wrap tone-{{ group.tone }}" aria-hidden="true">
+                <i class="{{ group.icon }}"></i>
+              </div>
+              <div>
+                <h3 class="category-title">{{ group.title }}</h3>
+                <p class="category-subtitle">{{ group.subtitle }}</p>
+              </div>
+            </div>
+            <div class="skill-row-list">
+              {% for item in group["items"] %}
+              <div class="skill-row-item">
+                <span class="skill-row-name">{{ item.name }}</span>
+                <span class="skill-row-meta">{{ item.meta }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: AI, ML, ALGORITHMS & MATHEMATICS -->
+  <section class="about-section" aria-labelledby="ai-math-heading">
+    <div class="container px-4 px-lg-5">
+      <div class="mb-4" data-reveal>
+        <div class="section-tag-pill">
+          <span class="section-tag-line" aria-hidden="true"></span>
+          <span class="section-tag-text">Foundations</span>
+        </div>
+        <h2 id="ai-math-heading" class="section-heading-lg">
+          AI, Algorithms &amp; <span class="text-gradient">Mathematics</span>
+        </h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-6 d-flex" data-reveal>
+          <div class="glass-card w-100">
+            <h3 class="category-title mb-2">Machine Learning &amp; Deep Learning Topics</h3>
+            <p class="category-subtitle mb-3">
+              Practiced gradient computation, TensorFlow training, Adam optimization, model evaluation, and numerical stability (e.g., sigmoid overflow).
+            </p>
+            <div class="topic-pill-cloud">
+              <span class="topic-pill">Linear &amp; Logistic Regression</span>
+              <span class="topic-pill">K-Nearest Neighbors</span>
+              <span class="topic-pill">Gradient Descent</span>
+              <span class="topic-pill">Neural Networks</span>
+              <span class="topic-pill">Backpropagation</span>
+              <span class="topic-pill">Decision Trees &amp; Random Forests</span>
+              <span class="topic-pill">XGBoost</span>
+              <span class="topic-pill">CNNs</span>
+              <span class="topic-pill">Bias &amp; Variance</span>
+              <span class="topic-pill">Softmax &amp; Sigmoid</span>
+              <span class="topic-pill">Adam Optimizer</span>
+              <span class="topic-pill">NumPy · Pandas · SciPy · Numba</span>
+              <span class="topic-pill">Matplotlib · TensorFlow</span>
+            </div>
+          </div>
         </div>
 
-        <h2 id="cta-heading" class="cta-title">
-          Ready to turn ideas into <span class="text-gradient">impactful software?</span>
+        <div class="col-12 col-lg-6 d-flex" data-reveal>
+          <div class="glass-card w-100">
+            <h3 class="category-title mb-2">Algorithms &amp; Mathematical Foundations</h3>
+            <p class="category-subtitle mb-3">
+              Problem-solving algorithms and core mathematics studied to build deeper intuition for Machine Learning and Deep Learning.
+            </p>
+            <div class="topic-pill-cloud">
+              <span class="topic-pill">A* Search</span>
+              <span class="topic-pill">Genetic Algorithms</span>
+              <span class="topic-pill">Backtracking</span>
+              <span class="topic-pill">Greedy Algorithms</span>
+              <span class="topic-pill">Graph Algorithms</span>
+              <span class="topic-pill">Lexicographic Graph Ordering</span>
+              <span class="topic-pill">Data Structures</span>
+              <span class="topic-pill">Linear Algebra</span>
+              <span class="topic-pill">Probability</span>
+              <span class="topic-pill">Calculus</span>
+              <span class="topic-pill">Analytical Geometry</span>
+              <span class="topic-pill">Vectors &amp; Normal Vectors</span>
+              <span class="topic-pill">Hyperplanes &amp; Planes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DEV ENVIRONMENT & PERSONAL INTERESTS -->
+  <section class="about-section" aria-labelledby="env-heading">
+    <div class="container px-4 px-lg-5">
+      <div class="row g-4">
+        <div class="col-12 col-lg-7 d-flex" data-reveal>
+          <div class="glass-card w-100">
+            <h3 id="env-heading" class="category-title mb-2">Development Environment &amp; Local AI</h3>
+            <p class="category-subtitle mb-3">
+              Dual-boot workflow on Windows 11 Pro and Ubuntu 26.04 LTS with local LLM experimentation.
+            </p>
+            <div class="topic-pill-cloud">
+              <span class="topic-pill">VS Code &amp; Continue</span>
+              <span class="topic-pill">Android Studio &amp; SDK</span>
+              <span class="topic-pill">Windows 11 Pro + Ubuntu 26.04 LTS</span>
+              <span class="topic-pill">Python 3.13</span>
+              <span class="topic-pill">TensorFlow 2.21 · CUDA 13.0</span>
+              <span class="topic-pill">Flutter 3.44.7 · Dart 3.12.2</span>
+              <span class="topic-pill">Ollama (Qwen 2.5, Llama 3.2, DeepSeek Coder)</span>
+              <span class="topic-pill">Render · Railway · PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5 d-flex" data-reveal>
+          <div class="glass-card w-100">
+            <h3 class="category-title mb-2">Interests &amp; Collaboration</h3>
+            <p class="bio-text-paragraph" style="font-size: 0.92rem;">
+              Outside engineering, I enjoy <strong>Chess</strong>, watching anime (<strong>Naruto</strong>, <strong>Jujutsu Kaisen</strong>), exploring computer hardware, and studying mathematics and new technologies.
+            </p>
+            <p class="bio-text-paragraph" style="font-size: 0.92rem;">
+              I am especially interested in collaborating with small teams on educational technology and AI-assisted applications where I can contribute Python/Django/FastAPI backends, ML integration, and Flutter apps.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CTA -->
+  <section class="about-section">
+    <div class="container px-4 px-lg-5">
+      <div class="glass-card about-cta-card" data-reveal>
+        <div class="section-tag-pill">
+          <span class="section-tag-line" aria-hidden="true"></span>
+          <span class="section-tag-text">Let's Connect</span>
+          <span class="section-tag-line" aria-hidden="true"></span>
+        </div>
+        <h2 class="section-heading-md">
+          Want to collaborate on <span class="text-gradient">AI, Backend, or Flutter?</span>
         </h2>
-
-        <p class="cta-desc">
-          I am currently open to exciting software projects, junior software engineering opportunities, and technical collaborations. Let’s connect and create something remarkable.
+        <p class="section-lead-text mx-auto mb-4">
+          Feel free to reach out for small-team product collaborations, engineering discussions, or technical feedback.
         </p>
-
-        <div class="cta-buttons-wrap">
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
           <a href="{{ url_for('contact') }}" class="btn-gradient-primary">
             <i class="fas fa-paper-plane" aria-hidden="true"></i>
-            Get In Touch
+            <span>Get in Touch</span>
           </a>
-          <a href="{{ url_for('get_all_posts') }}#projects" class="btn-glass-ghost">
+          <a href="{{ url_for('projects') }}" class="btn-glass-ghost">
             <i class="fas fa-folder-open" aria-hidden="true"></i>
-            Explore Projects
-          </a>
-        </div>
-
-        <div>
-          <a href="mailto:engineerhashimi9@gmail.com" class="cta-contact-email">
-            <i class="fas fa-envelope text-primary" aria-hidden="true"></i>
-            engineerhashimi9@gmail.com
+            <span>View Projects</span>
           </a>
         </div>
       </div>

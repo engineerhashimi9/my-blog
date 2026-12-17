@@ -94,7 +94,7 @@
   --hb-radius-full: 9999px;
 
   /* Typography Stacks */
-  --hb-font-display: "Playfair Display", Georgia, serif;
+  --hb-font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --hb-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --hb-font-mono: "JetBrains Mono", "Fira Code", monospace;
 
@@ -2151,14 +2151,18 @@ body.modern-blog footer .copyright {
 }
 
 /* Scroll Reveal Classes */
-.reveal {
+.reveal,
+[data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.is-visible {
+.reveal.is-visible,
+.reveal.is-revealed,
+[data-reveal].is-visible,
+[data-reveal].is-revealed {
   opacity: 1;
   transform: translateY(0);
 }

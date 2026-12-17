@@ -1,3 +1,5 @@
+{% set page_title = post.title ~ " | " ~ profile.name %}
+{% set page_description = post.subtitle %}
 {% include "header.html" %} {% from "includes/editor.html" import editor_assets, rich_editor %}
 
 <style>
@@ -102,7 +104,7 @@
   }
 
   .post-article-title {
-    font-family: var(--hb-font-display);
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-size: clamp(2.25rem, 5vw, 3.75rem);
     font-weight: 800;
     line-height: 1.2;
@@ -542,35 +544,17 @@
           {% endif %}
         </section>
 
+        <!-- Back to Blog Link -->
+        <div class="mt-4">
+          <a href="{{ url_for('blog') }}" class="text-decoration-none small fw-semibold text-muted">
+            <i class="fas fa-arrow-left me-1" aria-hidden="true"></i> Back to All Articles
+          </a>
+        </div>
+
       </div>
     </div>
   </div>
 </article>
-
-<!-- Scroll Reveal Observer -->
-<script>
-  (function () {
-    const reveals = document.querySelectorAll("[data-reveal]");
-    if (!reveals.length) return;
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      reveals.forEach((el) => observer.observe(el));
-    } else {
-      reveals.forEach((el) => el.classList.add("is-visible"));
-    }
-  })();
-</script>
 
 {% if current_user.is_authenticated %}{{ editor_assets() }}{% endif %}
 {% include "footer.html" %}

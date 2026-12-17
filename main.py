@@ -26,6 +26,7 @@ from functools import wraps
 from werkzeug.security import generate_password_hash, check_password_hash
 from forms import RegisterForm, LoginForm, CommentForm
 from forms import CreatePostForm
+from data import PROFILE, CORE_HIGHLIGHTS, PROJECTS, SKILL_GROUPS
 import os
 
 
@@ -155,7 +156,7 @@ def ensure_author():
 
 @app.context_processor
 def inject_globals():
-    return {"now_year": datetime.now().year, "gravatar": gravatar_url}
+    return {"now_year": datetime.now().year, "gravatar": gravatar_url, "profile": PROFILE}
 
 
 @app.route('/sitemap.xml')
@@ -236,7 +237,29 @@ def get_all_posts():
         db.select(BlogPosts).order_by(BlogPosts.id.desc())
     )
     posts = result.scalars().all()
-    return render_template("index.html", all_posts=posts)
+    featured_projects = [p for p in PROJECTS if p.get("featured")]
+    return render_template(
+        "index.html",
+        all_posts=posts,
+        highlights=CORE_HIGHLIGHTS,
+        featured_projects=featured_projects,
+        total_projects=len(PROJECTS),
+        skill_groups=SKILL_GROUPS,
+    )
+
+
+@app.route("/projects")
+def projects():
+    return render_template("projects.html", projects=PROJECTS)
+
+
+@app.route("/blog")
+def blog():
+    result = db.session.execute(
+        db.select(BlogPosts).order_by(BlogPosts.id.desc())
+    )
+    posts = result.scalars().all()
+    return render_template("blog.html", all_posts=posts)
 
 
 # TODO: Allow logged-in users to comment on posts
@@ -351,7 +374,7 @@ def save_comment():
 
 @app.route("/about")
 def about():
-    return render_template("about.html")
+    return render_template("about.html", skill_groups=SKILL_GROUPS, highlights=CORE_HIGHLIGHTS)
 
 
 @app.route("/contact")
